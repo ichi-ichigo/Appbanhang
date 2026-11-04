@@ -22,7 +22,7 @@ import com.example.appbanhang.models.User;
 
 import java.util.Locale;
 
-public class LoginActivity extends AppCompatActivity {
+public class LoginActivity extends BaseActivity {
 
     private EditText etEmail;
     private EditText etPassword;

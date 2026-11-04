@@ -325,26 +325,89 @@ public class FirestoreRepository {
                     List<Voucher> vouchers = new ArrayList<>();
                     for (DocumentSnapshot doc : querySnapshot.getDocuments()) {
                         if ("_meta".equals(doc.getId())) {
-                            continue;
+                            continue; // Bỏ qua file _meta nếu có
                         }
                         try {
-                            Voucher voucher = doc.toObject(Voucher.class);
-                            if (voucher != null) {
-                                voucher.setDocId(doc.getId());
-                                if (isBlank(voucher.getCode())) {
-                                    voucher.setCode(doc.getId());
+                            Voucher voucher = new Voucher();
+                            voucher.setDocId(doc.getId());
+                            
+                            if (doc.contains("code")) voucher.setCode(doc.getString("code"));
+                            if (voucher.getCode() == null || voucher.getCode().isEmpty()) voucher.setCode(doc.getId());
+                            
+                            if (doc.contains("title")) voucher.setTitle(doc.getString("title"));
+                            if (doc.contains("discountType")) voucher.setType(doc.getString("discountType"));
+                            
+                            try {
+                                if (doc.contains("discountValue")) {
+                                    Object val = doc.get("discountValue");
+                                    if (val instanceof Number) voucher.setValue(((Number) val).doubleValue());
+                                    else if (val instanceof String) voucher.setValue(Double.parseDouble((String) val));
                                 }
-                                vouchers.add(voucher);
-                            }
-                        } catch (Exception ignored) {
-                            // Bỏ qua voucher lỗi để vẫn dùng được các voucher còn lại.
+                            } catch(Exception e){}
+                            
+                            try {
+                                if (doc.contains("minOrderAmount")) {
+                                    Object val = doc.get("minOrderAmount");
+                                    if (val instanceof Number) voucher.setMinOrder(((Number) val).doubleValue());
+                                    else if (val instanceof String) voucher.setMinOrder(Double.parseDouble((String) val));
+                                }
+                            } catch(Exception e){}
+                            
+                            try {
+                                if (doc.contains("maxDiscount")) {
+                                    Object val = doc.get("maxDiscount");
+                                    if (val instanceof Number) voucher.setMaxDiscount(((Number) val).doubleValue());
+                                    else if (val instanceof String) voucher.setMaxDiscount(Double.parseDouble((String) val));
+                                }
+                            } catch(Exception e){}
+                            
+                            try {
+                                if (doc.contains("maxUsage")) {
+                                    Object val = doc.get("maxUsage");
+                                    if (val instanceof Number) voucher.setUsageLimit(((Number) val).longValue());
+                                    else if (val instanceof String) voucher.setUsageLimit(Long.parseLong((String) val));
+                                }
+                            } catch(Exception e){}
+                            
+                            try {
+                                if (doc.contains("usageCount")) {
+                                    Object val = doc.get("usageCount");
+                                    if (val instanceof Number) voucher.setUsedCount(((Number) val).longValue());
+                                    else if (val instanceof String) voucher.setUsedCount(Long.parseLong((String) val));
+                                }
+                            } catch(Exception e){}
+                            
+                            if (doc.contains("status")) voucher.setStatus(doc.getString("status"));
+                            if (doc.contains("description")) voucher.setDescription(doc.getString("description"));
+                            
+                            try {
+                                if (doc.contains("validFrom")) {
+                                    Object vf = doc.get("validFrom");
+                                    if (vf instanceof com.google.firebase.Timestamp) voucher.setStartDate(((com.google.firebase.Timestamp) vf).toDate());
+                                    else if (vf instanceof String) voucher.setStartDate(new java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US).parse((String) vf));
+                                }
+                            } catch(Exception e){}
+                            
+                            try {
+                                if (doc.contains("validUntil")) {
+                                    Object vu = doc.get("validUntil");
+                                    if (vu instanceof com.google.firebase.Timestamp) voucher.setEndDate(((com.google.firebase.Timestamp) vu).toDate());
+                                    else if (vu instanceof String) voucher.setEndDate(new java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US).parse((String) vu));
+                                }
+                            } catch(Exception e){}
+
+                            vouchers.add(voucher);
+                        } catch (Exception e) {
+                            android.util.Log.e("VoucherParseError", "Failed to parse voucher: " + doc.getId(), e);
                         }
                     }
+
                     vouchers.sort((first, second) -> {
                         String firstCode = first.getCode() == null ? "" : first.getCode();
                         String secondCode = second.getCode() == null ? "" : second.getCode();
-                        return firstCode.compareToIgnoreCase(secondCode);
+                        return firstCode.compareTo(secondCode);
                     });
+
                     callback.onSuccess(vouchers);
                 })
                 .addOnFailureListener(e ->

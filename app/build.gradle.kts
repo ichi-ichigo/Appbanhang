@@ -54,6 +54,13 @@ dependencies {
     implementation(libs.firebase.firestore)
     implementation(libs.firebase.storage)
     implementation(libs.firebase.messaging)
+    implementation(libs.firebase.functions)
+    
+    // Location (GPS) — FusedLocationProviderClient
+    implementation("com.google.android.gms:play-services-location:21.3.0")
+
+    // Google Maps SDK for Android
+    implementation("com.google.android.gms:play-services-maps:19.0.0")
     
     // Animations
     implementation(libs.lottie)
@@ -62,4 +69,8 @@ dependencies {
     testImplementation(libs.junit)
     androidTestImplementation(libs.espresso.core)
     androidTestImplementation(libs.ext.junit)
+}
+
+tasks.withType<JavaCompile> {
+    options.encoding = "UTF-8"
 }

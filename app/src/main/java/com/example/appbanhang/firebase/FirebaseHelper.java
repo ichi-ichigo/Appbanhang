@@ -4,7 +4,9 @@ import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.storage.FirebaseStorage;
 
+import com.google.firebase.functions.FirebaseFunctions;
 public class FirebaseHelper {
+    public static FirebaseFunctions getFunctions() { return FirebaseFunctions.getInstance(); }
     private static FirebaseAuth mAuth;
     private static FirebaseFirestore mFirestore;
     private static FirebaseStorage mStorage;

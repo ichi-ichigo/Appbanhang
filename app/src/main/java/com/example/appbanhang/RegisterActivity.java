@@ -18,7 +18,7 @@ import com.example.appbanhang.database.DatabaseHelper;
 import com.example.appbanhang.managers.AuthManager;
 import com.example.appbanhang.models.User;
 
-public class RegisterActivity extends AppCompatActivity {
+public class RegisterActivity extends BaseActivity {
 
     private EditText etFullName, etEmail, etPhone, etPassword, etConfirmPassword;
     private Button btnRegister;

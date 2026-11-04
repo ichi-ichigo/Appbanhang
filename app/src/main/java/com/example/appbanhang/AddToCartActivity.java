@@ -24,7 +24,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
-public class AddToCartActivity extends AppCompatActivity {
+public class AddToCartActivity extends BaseActivity {
     private ImageView imgProduct;
     private LinearLayout thumbnailContainer;
     private TextView txtProductName;
@@ -93,7 +93,7 @@ public class AddToCartActivity extends AppCompatActivity {
         btnAddToCart = findViewById(R.id.btn_add_to_cart);
         btnMinus.setText("-");
         btnPlus.setText("+");
-        btnAddToCart.setText("Them vao gio hang");
+        
         findViewById(R.id.btn_back).setOnClickListener(v -> finish());
 
         sizeButtons.add(findViewById(R.id.btn_size_39));
@@ -176,7 +176,7 @@ public class AddToCartActivity extends AppCompatActivity {
             }
 
             cartManager.addToCart(product, quantity, selectedSize);
-            Toast.makeText(this, "Da them vao gio hang", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, getString(R.string.add_to_cart_success) != null ? getString(R.string.add_to_cart_success) : "Thêm vào giỏ hàng thành công", Toast.LENGTH_SHORT).show();
             finish();
         });
 

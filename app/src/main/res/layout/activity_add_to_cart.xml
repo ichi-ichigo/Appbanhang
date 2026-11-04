@@ -30,7 +30,7 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:gravity="center"
-            android:text="Thêm vào giỏ hàng"
+            android:text="@string/add_to_cart_title"
             android:textColor="@color/text_primary"
             android:textSize="18sp"
             android:textStyle="bold" />
@@ -87,7 +87,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="6dp"
-                android:text="Tên sản phẩm"
+                android:text="@string/product_name"
                 android:textColor="@color/text_primary"
                 android:textSize="17sp"
                 android:textStyle="bold" />
@@ -106,7 +106,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="8dp"
-                android:text="Chọn kích cỡ"
+                android:text="@string/add_to_cart_select_size"
                 android:textColor="@color/text_primary"
                 android:textSize="14sp"
                 android:textStyle="bold" />
@@ -214,7 +214,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="8dp"
-                android:text="Số lượng"
+                android:text="@string/add_to_cart_quantity"
                 android:textColor="@color/text_primary"
                 android:textSize="14sp"
                 android:textStyle="bold" />
@@ -295,7 +295,7 @@
             android:backgroundTint="@null"
             app:backgroundTint="@null"
             android:minHeight="0dp"
-            android:text="Thêm vào giỏ hàng"
+            android:text="@string/add_to_cart_button"
             android:textAllCaps="false"
             android:textColor="@color/white"
             android:textSize="16sp"

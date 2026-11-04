@@ -26,7 +26,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="Danh sách yêu thích"
+            android:text="@string/wishlist_title"
             android:textSize="18sp"
             android:textStyle="bold"
             android:textColor="@color/text_primary"
@@ -55,7 +55,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Danh sách yêu thích trống"
+            android:text="@string/wishlist_empty"
             android:textSize="16sp"
             android:textColor="@color/text_secondary" />
 
@@ -63,7 +63,7 @@
             android:id="@+id/btn_continue_shopping"
             android:layout_width="wrap_content"
             android:layout_height="40dp"
-            android:text="Tiếp tục mua sắm"
+            android:text="@string/wishlist_continue"
             android:textSize="12sp"
             android:textColor="@color/white"
             android:textAllCaps="false"

@@ -22,7 +22,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Xin chào"
+                android:text="@string/home_hello"
                 android:textSize="18sp"
                 android:textStyle="bold"
                 android:textColor="@color/text_primary" />
@@ -30,7 +30,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Chào mừng trở lại"
+                android:text="@string/home_welcome_back"
                 android:textSize="12sp"
                 android:textColor="@color/text_secondary"
                 android:layout_marginTop="4dp" />
@@ -75,7 +75,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Bộ sưu tập giày mới"
+                        android:text="@string/home_new_collection"
                         android:textSize="16sp"
                         android:textStyle="bold"
                         android:textColor="#FFFFFF" />
@@ -83,7 +83,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Giảm giá đến 15%"
+                        android:text="@string/home_discount_15"
                         android:textSize="14sp"
                         android:textColor="#FFFFFF"
                         android:layout_marginTop="4dp" />
@@ -92,7 +92,7 @@
                         android:id="@+id/btn_beli_sepatu"
                         android:layout_width="120dp"
                         android:layout_height="36dp"
-                        android:text="Mua ngay"
+                        android:text="@string/home_buy_now"
                         android:textSize="12sp"
                         android:textAllCaps="false"
                         android:textColor="@color/primary"
@@ -113,7 +113,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Thương hiệu"
+                android:text="@string/home_brands"
                 android:textSize="16sp"
                 android:textStyle="bold"
                 android:textColor="@color/text_primary"

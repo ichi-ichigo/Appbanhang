@@ -24,7 +24,7 @@ import com.example.appbanhang.models.Product;
 
 import java.util.List;
 
-public class WishlistActivity extends AppCompatActivity {
+public class WishlistActivity extends BaseActivity {
 
     private RecyclerView recyclerWishlist;
     private WishlistAdapter wishlistAdapter;

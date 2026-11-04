@@ -1,124 +1,118 @@
 package com.example.appbanhang.models;
 
+import com.google.firebase.firestore.PropertyName;
+import java.util.Date;
+
 public class Voucher {
     private String docId;
+    
+    @PropertyName("code")
     private String code;
+    
+    @PropertyName("title")
     private String title;
+    
+    @PropertyName("discountType")
     private String type;
+    
+    @PropertyName("discountValue")
     private double value;
+    
+    @PropertyName("minOrderAmount")
     private double minOrder;
+    
+    @PropertyName("maxDiscount")
     private double maxDiscount;
-    private String startDate;
-    private String endDate;
+    
+    @PropertyName("validFrom")
+    private Date startDate;
+    
+    @PropertyName("validUntil")
+    private Date endDate;
+    
+    @PropertyName("maxUsage")
     private long usageLimit;
+    
+    @PropertyName("usageCount")
     private long usedCount;
-    private boolean isActive = true;
+    
+    @PropertyName("status")
+    private String status;
+    
+    @PropertyName("description")
     private String description;
 
     public Voucher() {
     }
 
-    public String getDocId() {
-        return docId;
-    }
+    @com.google.firebase.firestore.Exclude
+    public String getDocId() { return docId; }
+    @com.google.firebase.firestore.Exclude
+    public void setDocId(String docId) { this.docId = docId; }
 
-    public void setDocId(String docId) {
-        this.docId = docId;
-    }
+    @PropertyName("code")
+    public String getCode() { return code; }
+    @PropertyName("code")
+    public void setCode(String code) { this.code = code; }
 
-    public String getCode() {
-        return code;
-    }
+    @PropertyName("title")
+    public String getTitle() { return title; }
+    @PropertyName("title")
+    public void setTitle(String title) { this.title = title; }
 
-    public void setCode(String code) {
-        this.code = code;
-    }
+    @PropertyName("discountType")
+    public String getType() { return type; }
+    @PropertyName("discountType")
+    public void setType(String type) { this.type = type; }
 
-    public String getTitle() {
-        return title;
-    }
+    @PropertyName("discountValue")
+    public double getValue() { return value; }
+    @PropertyName("discountValue")
+    public void setValue(double value) { this.value = value; }
 
-    public void setTitle(String title) {
-        this.title = title;
-    }
+    @PropertyName("minOrderAmount")
+    public double getMinOrder() { return minOrder; }
+    @PropertyName("minOrderAmount")
+    public void setMinOrder(double minOrder) { this.minOrder = minOrder; }
 
-    public String getType() {
-        return type;
-    }
+    @PropertyName("maxDiscount")
+    public double getMaxDiscount() { return maxDiscount; }
+    @PropertyName("maxDiscount")
+    public void setMaxDiscount(double maxDiscount) { this.maxDiscount = maxDiscount; }
 
-    public void setType(String type) {
-        this.type = type;
-    }
+    @PropertyName("validFrom")
+    public Date getStartDate() { return startDate; }
+    @PropertyName("validFrom")
+    public void setStartDate(Date startDate) { this.startDate = startDate; }
 
-    public double getValue() {
-        return value;
-    }
+    @PropertyName("validUntil")
+    public Date getEndDate() { return endDate; }
+    @PropertyName("validUntil")
+    public void setEndDate(Date endDate) { this.endDate = endDate; }
 
-    public void setValue(double value) {
-        this.value = value;
-    }
+    @PropertyName("maxUsage")
+    public long getUsageLimit() { return usageLimit; }
+    @PropertyName("maxUsage")
+    public void setUsageLimit(long usageLimit) { this.usageLimit = usageLimit; }
 
-    public double getMinOrder() {
-        return minOrder;
-    }
+    @PropertyName("usageCount")
+    public long getUsedCount() { return usedCount; }
+    @PropertyName("usageCount")
+    public void setUsedCount(long usedCount) { this.usedCount = usedCount; }
 
-    public void setMinOrder(double minOrder) {
-        this.minOrder = minOrder;
-    }
+    @PropertyName("status")
+    public String getStatus() { return status; }
+    @PropertyName("status")
+    public void setStatus(String status) { this.status = status; }
 
-    public double getMaxDiscount() {
-        return maxDiscount;
-    }
-
-    public void setMaxDiscount(double maxDiscount) {
-        this.maxDiscount = maxDiscount;
-    }
-
-    public String getStartDate() {
-        return startDate;
-    }
-
-    public void setStartDate(String startDate) {
-        this.startDate = startDate;
-    }
-
-    public String getEndDate() {
-        return endDate;
-    }
-
-    public void setEndDate(String endDate) {
-        this.endDate = endDate;
-    }
-
-    public long getUsageLimit() {
-        return usageLimit;
-    }
-
-    public void setUsageLimit(long usageLimit) {
-        this.usageLimit = usageLimit;
-    }
-
-    public long getUsedCount() {
-        return usedCount;
-    }
-
-    public void setUsedCount(long usedCount) {
-        this.usedCount = usedCount;
-    }
-
+    // Used by CartActivity to check if voucher is active
+    @com.google.firebase.firestore.Exclude
     public boolean isActive() {
-        return isActive;
+        return "ACTIVE".equalsIgnoreCase(this.status);
     }
 
-    public void setActive(boolean active) {
-        isActive = active;
-    }
-
-    public String getDescription() {
-        return description;
-    }
-
-    public void setDescription(String description) {
-        this.description = description;
-    }
+    @PropertyName("description")
+    public String getDescription() { return description; }
+    @PropertyName("description")
+    public void setDescription(String description) { this.description = description; }
 }

@@ -20,7 +20,7 @@ import com.example.appbanhang.managers.AuthManager;
 import com.example.appbanhang.managers.ImageManager;
 import com.example.appbanhang.models.User;
 
-public class EditProfileActivity extends AppCompatActivity {
+public class EditProfileActivity extends BaseActivity {
     private EditText etFullName;
     private EditText etPhone;
     private TextView txtEmail;

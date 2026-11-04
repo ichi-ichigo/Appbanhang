@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fragment giỏ hàng — không có header back vì nằm trong BottomNav tab -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/app_bg"
+    android:orientation="vertical">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="16dp"
+        android:text="@string/cart_title"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:textColor="@color/text_primary" />
+
+    <!-- Danh sach gio hang -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recycler_cart_items"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:paddingBottom="8dp"
+        android:scrollbars="none" />
+
+    <!-- Thong bao gio trong -->
+    <TextView
+        android:id="@+id/txt_cart_empty"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:text="@string/cart_empty"
+        android:textSize="15sp"
+        android:textColor="@color/text_secondary"
+        android:visibility="gone" />
+
+    <!-- Voucher -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp"
+        android:background="@drawable/bg_card"
+        android:layout_marginHorizontal="12dp"
+        android:layout_marginBottom="8dp">
+
+        <TextView
+            android:id="@+id/txt_voucher_status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/cart_no_voucher"
+            android:textSize="12sp"
+            android:textColor="@color/text_secondary"
+            android:layout_marginBottom="8dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <EditText
+                android:id="@+id/et_promo_code"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_weight="1"
+                android:hint="@string/cart_voucher_hint"
+                android:inputType="textCapCharacters"
+                android:padding="8dp"
+                android:background="@drawable/edittext_style"
+                android:layout_marginEnd="8dp" />
+
+            <Button
+                android:id="@+id/btn_apply_promo"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:text="@string/cart_apply"
+                android:textAllCaps="false"
+                android:textSize="13sp"
+                android:layout_marginEnd="4dp" />
+
+            <Button
+                android:id="@+id/btn_choose_voucher"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:text="@string/cart_select"
+                android:textAllCaps="false"
+                android:textSize="13sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Tong tien -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp"
+        android:background="@drawable/bg_card"
+        android:layout_marginHorizontal="12dp"
+        android:layout_marginBottom="8dp">
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginBottom="4dp">
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/cart_subtotal" android:textSize="13sp" android:textColor="@color/text_secondary" />
+            <TextView android:id="@+id/txt_subtotal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0 VND" android:textSize="13sp" android:textColor="@color/text_primary" />
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginBottom="4dp">
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/cart_shipping" android:textSize="13sp" android:textColor="@color/text_secondary" />
+            <TextView android:id="@+id/txt_shipping_fee" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0 VND" android:textSize="13sp" android:textColor="@color/text_primary" />
+        </LinearLayout>
+
+        <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/line" android:layout_marginVertical="6dp" />
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/cart_total" android:textSize="15sp" android:textStyle="bold" android:textColor="@color/text_primary" />
+            <TextView android:id="@+id/txt_total" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0 VND" android:textSize="15sp" android:textStyle="bold" android:textColor="@color/primary" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Nut thanh toan -->
+    <Button
+        android:id="@+id/btn_checkout"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:text="@string/cart_checkout"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:textColor="#FFFFFF"
+        android:textAllCaps="false"
+        android:background="@drawable/button_buy_style"
+        android:backgroundTint="@null"
+        android:layout_marginHorizontal="12dp"
+        android:layout_marginBottom="12dp" />
+
+</LinearLayout>

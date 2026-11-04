@@ -1,50 +1,642 @@
 <resources>
     <string name="app_name">Smarteshop</string>
 
-    <string name="user_avatar">Ảnh đại diện người dùng</string>
-    <string name="shoe_image">Ảnh giày</string>
-    <string name="product_image">Ảnh sản phẩm</string>
-    <string name="product_thumbnail">Ảnh thu nhỏ sản phẩm</string>
-    <string name="shopping_cart">Giỏ hàng</string>
+    <!-- Content descriptions -->
+    <string name="user_avatar">User Avatar</string>
+    <string name="shoe_image">Shoe Image</string>
+    <string name="product_image">Product Image</string>
+    <string name="product_thumbnail">Product Thumbnail</string>
+    <string name="shopping_cart">Shopping Cart</string>
 
-    <string name="nav_home">Trang chủ</string>
-    <string name="nav_search">Tìm kiếm</string>
-    <string name="nav_cart">Giỏ hàng</string>
-    <string name="nav_wishlist">Yêu thích</string>
-    <string name="nav_account">Tài khoản</string>
-    <string name="favorite">Yêu thích</string>
-    <string name="back">Quay lại</string>
-    <string name="rating">Đánh giá</string>
+    <!-- Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_search">Search</string>
+    <string name="nav_cart">Cart</string>
+    <string name="nav_wishlist">Wishlist</string>
+    <string name="nav_account">Account</string>
+    <string name="favorite">Favorite</string>
+    <string name="back">Back</string>
+    <string name="rating">Rating</string>
 
-    <string name="login_title">Đăng nhập</string>
+    <!-- Login -->
+    <string name="login_title">Login</string>
     <string name="login_email">Email</string>
-    <string name="login_email_hint">Nhập email của bạn</string>
-    <string name="login_password">Mật khẩu</string>
-    <string name="login_password_hint">Nhập mật khẩu</string>
-    <string name="login_remember_me">Ghi nhớ tôi</string>
-    <string name="login_forgot_password">Quên mật khẩu?</string>
-    <string name="login_button">Đăng nhập</string>
-    <string name="login_or">HOẶC</string>
-    <string name="login_google">Đăng nhập với Google</string>
-    <string name="login_facebook">Đăng nhập với Facebook</string>
-    <string name="login_no_account">Chưa có tài khoản?</string>
-    <string name="login_sign_up">Đăng ký</string>
+    <string name="login_email_hint">Enter your email</string>
+    <string name="login_password">Password</string>
+    <string name="login_password_hint">Enter password</string>
+    <string name="login_remember_me">Remember me</string>
+    <string name="login_forgot_password">Forgot password?</string>
+    <string name="login_button">Login</string>
+    <string name="login_or">OR</string>
+    <string name="login_google">Login with Google</string>
+    <string name="login_facebook">Login with Facebook</string>
+    <string name="login_no_account">No account yet?</string>
+    <string name="login_sign_up">Sign Up</string>
 
-    <string name="register_title">Đăng ký tài khoản</string>
-    <string name="register_full_name">Họ và tên</string>
-    <string name="register_full_name_hint">Nhập họ và tên</string>
+    <!-- Register -->
+    <string name="register_title">Register Account</string>
+    <string name="register_full_name">Full Name</string>
+    <string name="register_full_name_hint">Enter full name</string>
     <string name="register_email">Email</string>
-    <string name="register_email_hint">Nhập email</string>
-    <string name="register_phone">Số điện thoại</string>
-    <string name="register_phone_hint">Nhập số điện thoại</string>
-    <string name="register_password">Mật khẩu</string>
-    <string name="register_password_hint">Nhập mật khẩu</string>
-    <string name="register_confirm_password">Xác nhận mật khẩu</string>
-    <string name="register_confirm_password_hint">Xác nhận mật khẩu</string>
-    <string name="register_terms">Tôi đồng ý với</string>
-    <string name="register_terms_link">Điều khoản và dịch vụ</string>
-    <string name="register_button">Đăng ký</string>
-    <string name="register_have_account">Đã có tài khoản?</string>
-    <string name="register_login">Đăng nhập</string>
-    <string name="register_back">Quay lại</string>
+    <string name="register_email_hint">Enter email</string>
+    <string name="register_phone">Phone Number</string>
+    <string name="register_phone_hint">Enter phone number</string>
+    <string name="register_password">Password</string>
+    <string name="register_password_hint">Enter password</string>
+    <string name="register_confirm_password">Confirm Password</string>
+    <string name="register_confirm_password_hint">Confirm password</string>
+    <string name="register_terms">I agree with</string>
+    <string name="register_terms_link">Terms and Services</string>
+    <string name="register_button">Register</string>
+    <string name="register_have_account">Already have an account?</string>
+    <string name="register_login">Login</string>
+    <string name="register_back">Back</string>
+
+    <!-- Forgot Password -->
+    <string name="forgot_password_title">Forgot Password</string>
+    <string name="forgot_password_desc">Enter your registered email, we will send you a password reset link.</string>
+    <string name="forgot_password_hint">Email</string>
+    <string name="forgot_password_button">Send reset link</string>
+
+    <!-- Settings / Language -->
+    <string name="settings_language">Language</string>
+    <string name="settings_version">App version: 1.0</string>
+    <string name="settings_sync_info">Product, cart, order, and voucher data is synced with Firebase.</string>
+
+    <!-- Account Info screens -->
+    <string name="screen_voucher">Voucher Codes</string>
+    <string name="screen_address">Shipping Address</string>
+    <string name="screen_faq">FAQ</string>
+    <string name="screen_support">Customer Service</string>
+    <string name="screen_settings">Settings</string>
+    <string name="screen_terms">Terms of Service</string>
+    <string name="screen_info">Information</string>
+
+    <string name="content_address">Shipping address will be entered at checkout. You can update your address each time you place an order.</string>
+    <string name="content_faq">1. How to place an order?\nSelect a product, add to cart, and proceed to checkout.\n\n2. Will my cart disappear when I close the app?\nNo, your cart is saved under your account on Firebase.\n\n3. Where is the order status updated?\nOrder status is read from Firebase and changes according to admin actions.</string>
+    <string name="content_support">Hotline: 1900 0000\nEmail: support@smarteshop.local\nSupport hours: 8:00 AM – 9:00 PM daily.</string>
+    <string name="content_terms">By creating a Smarteshop account, you agree to provide accurate information, keep your password secure, and use the app only for legitimate shopping purposes.\n\nOrders will be processed based on the shipping information you enter at checkout. Voucher codes may change over time.</string>
+    <string name="content_default">Smarteshop Information</string>
+
+    <!-- Voucher -->
+    <string name="loading_vouchers">Loading voucher codes from Firebase…</string>
+    <string name="no_vouchers">No available voucher codes.</string>
+    <string name="active_vouchers">Active voucher codes:</string>
+    <string name="voucher_expiry">Expires:</string>
+    <string name="voucher_load_error">Unable to load voucher codes.</string>
+    <string name="discount">Discount</string>
+    <string name="min_order">min. order</string>
+    <string name="max_discount">max.</string>
+
+    <!-- Account -->
+    <string name="account_title">Account</string>
+    <string name="account_default_name">User</string>
+    <string name="account_edit_profile">Edit profile</string>
+    <string name="account_orders">Orders</string>
+    <string name="account_delivered">Delivered</string>
+    <string name="account_processing">Processing</string>
+    <string name="account_my_orders">My Orders</string>
+    <string name="account_admin">🛡️ Admin Dashboard</string>
+    <string name="account_voucher">Voucher Codes</string>
+    <string name="account_shipping">Shipping Address</string>
+    <string name="account_faq">FAQ</string>
+    <string name="account_customer_service">Customer Service</string>
+    <string name="account_settings">Settings</string>
+    <string name="account_logout">Logout</string>
+    <string name="account_please_login">Please log in</string>
+    <string name="account_not_logged_in">Not logged in</string>
+    <string name="account_login_to_view">Log in to view information</string>
+
+    <!-- Home -->
+    <string name="home_hello">Hello</string>
+    <string name="home_welcome_back">Welcome back</string>
+    <string name="home_new_collection">New Shoe Collection</string>
+    <string name="home_discount_15">Up to 15% off</string>
+    <string name="home_buy_now">Buy Now</string>
+    <string name="home_brands">Brands</string>
+    <string name="home_featured_products">Featured Products</string>
+    <string name="home_prev">Prev</string>
+    <string name="home_next">Next</string>
+    <string name="home_page_info">Page 1/1</string>
+
+    <!-- Product Detail -->
+    <string name="product_detail_title">Product Details</string>
+    <string name="product_name">Product Name</string>
+    <string name="product_category">Category</string>
+    <string name="product_rating_format">Rating: %1$.1f/5 (%2$d reviews)</string>
+    <string name="product_rating_label">Rating</string>
+    <string name="product_available_sizes">Available Sizes</string>
+    <string name="product_description">Description</string>
+    <string name="product_description_text">Product Description</string>
+    <string name="product_reviews">Product Reviews</string>
+    <string name="product_review_hint">Write your review…</string>
+    <string name="product_submit_review">Submit Review</string>
+    <string name="product_review_comments">Review Comments</string>
+    <string name="product_no_reviews">No reviews for this product yet.</string>
+    <string name="product_add_to_cart">Add to Cart</string>
+    <string name="product_new">New</string>
+
+    <!-- Add To Cart -->
+    <string name="add_to_cart_title">Add to Cart</string>
+    <string name="add_to_cart_select_size">Select Size</string>
+    <string name="add_to_cart_quantity">Quantity</string>
+    <string name="add_to_cart_button">Add to Cart</string>
+    <string name="add_to_cart_out_of_stock">Product is out of stock</string>
+    <string name="add_to_cart_limited_stock">Only %1$d items left in stock</string>
+    <string name="add_to_cart_success">Added to cart</string>
+
+    <!-- Cart -->
+    <string name="cart_title">Shopping Cart</string>
+    <string name="cart_voucher_hint">Enter voucher code</string>
+    <string name="cart_apply">Apply</string>
+    <string name="cart_select_voucher">Select voucher</string>
+    <string name="cart_loading_voucher">Loading vouchers…</string>
+    <string name="cart_subtotal">Subtotal</string>
+    <string name="cart_shipping">Shipping</string>
+    <string name="cart_total">Total</string>
+    <string name="cart_checkout">Checkout</string>
+    <string name="cart_empty">🛒 Cart is empty\nAdd products to continue</string>
+    <string name="cart_no_voucher">No voucher</string>
+    <string name="cart_select">Select</string>
+    <string name="cart_size_format">Size: %1$s</string>
+    <string name="cart_delete">Delete</string>
+
+    <!-- Billing Address -->
+    <string name="billing_title">Shipping Address</string>
+    <string name="billing_step_address">Address</string>
+    <string name="billing_step_payment">Payment</string>
+    <string name="billing_step_done">Complete</string>
+    <string name="billing_receiver_info">Receiver Information</string>
+    <string name="billing_name_hint">Full name</string>
+    <string name="billing_address_hint">Address</string>
+    <string name="billing_use_location">📍 Use current location</string>
+    <string name="billing_postal_hint">Postal code</string>
+    <string name="billing_country">Country</string>
+    <string name="billing_shipping_options">Shipping Options</string>
+    <string name="billing_notify_shipping">Receive notification when order is shipped</string>
+    <string name="billing_continue">Continue</string>
+
+    <!-- Order Success -->
+    <string name="order_success_title">Order Successful</string>
+    <string name="order_success_message">Thank you for your order.\nYour order will be processed within 3-5 business days.</string>
+    <string name="order_continue_shopping">Continue Shopping</string>
+
+    <!-- Order History -->
+    <string name="order_history_title">My Orders</string>
+    <string name="order_history_loading">Loading orders…</string>
+    <string name="order_history_empty">You have no orders yet</string>
+
+    <!-- Order Detail (Customer) -->
+    <string name="order_detail_title">Order Details</string>
+    <string name="order_detail_order_id">Order ID</string>
+    <string name="order_detail_status">Status</string>
+    <string name="order_detail_date">Order Date</string>
+    <string name="order_detail_progress">ORDER PROGRESS</string>
+    <string name="order_detail_products">PURCHASED PRODUCTS</string>
+    <string name="order_detail_payment">PAYMENT</string>
+    <string name="order_detail_subtotal">Subtotal</string>
+    <string name="order_detail_shipping_fee">Shipping Fee</string>
+    <string name="order_detail_voucher_discount">Discount (Voucher)</string>
+    <string name="order_detail_total">Total</string>
+    <string name="order_detail_payment_method">Payment Method</string>
+    <string name="order_detail_shipping_address">SHIPPING ADDRESS</string>
+    <string name="order_detail_cancel">Cancel Order</string>
+
+    <!-- Item Order -->
+    <string name="item_order_processing">Processing</string>
+    <string name="item_order_date">Order Date</string>
+    <string name="item_order_payment">Payment</string>
+    <string name="item_order_progress">Order - Confirm - Shipping - Delivered</string>
+    <string name="item_order_address">Shipping address</string>
+    <string name="item_order_summary">Subtotal / shipping / discount</string>
+    <string name="item_order_products">Products in order</string>
+
+    <!-- Wishlist -->
+    <string name="wishlist_title">Wishlist</string>
+    <string name="wishlist_empty">Wishlist is empty</string>
+    <string name="wishlist_continue">Continue Shopping</string>
+    <string name="wishlist_buy_now">Buy Now</string>
+    <string name="wishlist_no_items">💛 No favorite products yet\nTap ♡ on a product to save it</string>
+
+    <!-- Edit Profile -->
+    <string name="edit_profile_title">Edit Profile</string>
+    <string name="edit_profile_choose_avatar">Choose Avatar</string>
+    <string name="edit_profile_name_hint">Full name</string>
+    <string name="edit_profile_phone_hint">Phone number</string>
+    <string name="edit_profile_save">Save Profile</string>
+
+    <!-- Search -->
+    <string name="search_hint">🔍 Search shoes, brands…</string>
+    <string name="search_load_error">Failed to load products: %1$s</string>
+
+    <!-- Banner -->
+    <string name="banner_summer_collection">Summer Collection</string>
+    <string name="banner_hot_deals">Hot Deals</string>
+
+    <!-- Widget -->
+    <string name="widget_products_count">products</string>
+    <string name="widget_no_orders">No orders</string>
+    <string name="widget_no_vouchers">No active vouchers</string>
+    <string name="widget_vouchers_format">%1$d vouchers available</string>
+    <string name="widget_open_app">Open App</string>
+
+    <!-- Item Cart -->
+    <string name="item_cart_size">Size: 41</string>
+
+    <!-- Item Product -->
+    <string name="item_product_new">New</string>
+    <string name="item_product_category">Category</string>
+
+    <!-- Item Wishlist -->
+    <string name="item_wishlist_name">Product Name</string>
+    <string name="item_wishlist_category">Category</string>
+
+    <!-- Admin Dashboard -->
+    <string name="admin_area">Admin Area</string>
+    <string name="admin_overview">Operations Overview</string>
+    <string name="admin_pending_orders">Pending Orders</string>
+    <string name="admin_processing_orders">Orders Shipping</string>
+    <string name="admin_estimated_revenue">Estimated Revenue</string>
+    <string name="admin_low_stock">Low Stock Products</string>
+    <string name="admin_quick_manage">Quick Management</string>
+    <string name="admin_manage_orders">📦 Quản lý đơn hàng</string>
+    <string name="admin_manage_users">👥 Quản lý người dùng</string>
+    <string name="admin_manage_products">🛒 Quản lý sản phẩm &amp; kho</string>
+    <string name="admin_btn_lock">Khóa</string>
+    <string name="admin_btn_unlock">Mở khóa</string>
+    <string name="admin_btn_delete">Xóa</string>
+    <string name="admin_btn_grant_admin">Cấp Admin</string>
+    <string name="admin_user_unnamed">Chưa có tên</string>
+    <string name="admin_user_locked_status">Trạng thái: BỊ KHÓA</string>
+    <string name="admin_user_lock_success">Đã khóa người dùng</string>
+    <string name="admin_user_unlock_success">Đã mở khóa người dùng</string>
+    <string name="admin_user_delete_success">Đã xóa người dùng</string>
+    <string name="admin_user_delete_title">Xóa tài khoản</string>
+    <string name="admin_user_delete_msg">Bạn có chắc muốn xóa dữ liệu người dùng này? Họ sẽ không thể đăng nhập mua hàng nữa.</string>
+    <string name="admin_user_grant_title">Cấp quyền Admin</string>
+    <string name="admin_user_grant_msg">Cấp quyền quản trị viên (Admin) cho người này?</string>
+    <string name="admin_user_grant_success">Thành công!</string>
+    <string name="admin_manage_promotions">🎟️ Quản lý khuyến mãi</string>
+    <string name="admin_audit_logs">🛡️ Lịch sử hệ thống (Audit Logs)</string>
+    <string name="admin_audit_notice">ℹ️ Mọi thao tác thay đổi dữ liệu đều được ghi lại trong lịch sử và không thể bị xóa.</string>
+    <string name="admin_loading">Loading…</string>
+    <string name="admin_no_permission">No permission</string>
+    <string name="admin_load_error">Failed to load</string>
+    <string name="admin_no_admin_access">This account does not have admin access.</string>
+
+    <!-- Admin Order List -->
+    <string name="admin_order_list_title">Order Management</string>
+    <string name="admin_order_search_hint">Search order ID (ORD-…)</string>
+    <string name="admin_order_empty">No orders</string>
+    <string name="admin_order_all_status">All statuses</string>
+    <string name="admin_order_no_permission">No permission to view orders.</string>
+    <string name="admin_order_load_error">Error loading orders: %1$s</string>
+
+    <!-- Admin Order Detail -->
+    <string name="admin_order_detail_title">Order Details</string>
+    <string name="admin_order_detail_info">ORDER INFORMATION</string>
+    <string name="admin_order_detail_id">Order ID</string>
+    <string name="admin_order_detail_status">Status</string>
+    <string name="admin_order_detail_payment_status">Payment</string>
+    <string name="admin_order_detail_date">Order Date</string>
+    <string name="admin_order_detail_address">Shipping Address</string>
+    <string name="admin_order_detail_payment_method">Payment Method</string>
+    <string name="admin_order_detail_products">PRODUCTS</string>
+    <string name="admin_order_detail_payment">PAYMENT</string>
+    <string name="admin_order_detail_subtotal">Subtotal</string>
+    <string name="admin_order_detail_shipping">Shipping Fee</string>
+    <string name="admin_order_detail_discount">Discount</string>
+    <string name="admin_order_detail_total">Total</string>
+    <string name="admin_order_detail_status_history">STATUS HISTORY</string>
+    <string name="admin_order_detail_actions">ACTIONS</string>
+    <string name="admin_order_detail_tracking_hint">Tracking number (for shipping)</string>
+    <string name="admin_order_detail_confirm">✓ Confirm Order</string>
+    <string name="admin_order_detail_packing">📦 Start Packing</string>
+    <string name="admin_order_detail_shipped">🚚 Shipped</string>
+    <string name="admin_order_detail_delivered">✅ Delivered Successfully</string>
+    <string name="admin_order_detail_cancel">✕ Cancel Order</string>
+    <string name="admin_order_not_found">Order not found.</string>
+    <string name="admin_order_no_view_permission">No permission to view order.</string>
+    <string name="admin_order_load_error_detail">Error loading order: %1$s</string>
+    <string name="admin_order_deleted">Order no longer exists.</string>
+    <string name="admin_order_voucher_code">Code: %1$s</string>
+    <string name="admin_order_price_each">%1$s/ea</string>
+    <string name="admin_order_confirm_title">Confirm</string>
+    <string name="admin_order_confirm_message">Change order status to: %1$s?</string>
+    <string name="admin_order_confirm_button">Confirm</string>
+    <string name="admin_order_cancel_button">Cancel</string>
+    <string name="admin_order_cancel_reason_hint">Reason for cancellation</string>
+    <string name="admin_order_cancel_title">Cancel Order</string>
+    <string name="admin_order_cancel_confirm">Cancel Order</string>
+    <string name="admin_order_close">Close</string>
+    <string name="admin_order_status_change">Changed to %1$s</string>
+    <string name="admin_order_ship_note">Shipped to carrier</string>
+    <string name="admin_order_updated">Updated: %1$s</string>
+    <string name="admin_order_update_error">Error updating status: %1$s</string>
+    <string name="currency_suffix"> VND</string>
+
+    <!-- Admin Product List -->
+    <string name="admin_product_list_title">Product Management</string>
+    <string name="admin_product_search_hint">Search products…</string>
+    <string name="admin_product_empty">No products found</string>
+    <string name="admin_product_no_permission">No permission to manage products.</string>
+    <string name="admin_product_load_error">Error loading data: %1$s</string>
+    <string name="admin_product_all_status">All statuses</string>
+
+    <!-- Admin Product Detail -->
+    <string name="admin_product_detail_title">Product Details</string>
+    <string name="admin_product_add_title">Add New Product</string>
+    <string name="admin_product_edit_title">Edit Product</string>
+    <string name="admin_product_basic_info">BASIC INFORMATION</string>
+    <string name="admin_product_name_label">Product Name *</string>
+    <string name="admin_product_category">Category</string>
+    <string name="admin_product_brand">Brand</string>
+    <string name="admin_product_base_price">Base Price (VND) *</string>
+    <string name="admin_product_status">Status *</string>
+    <string name="admin_product_description">Product Description</string>
+    <string name="admin_product_images">PRODUCT IMAGES</string>
+    <string name="admin_product_upload_image">Upload Image</string>
+    <string name="admin_product_sku_management">INVENTORY / SKU MANAGEMENT</string>
+    <string name="admin_product_add_sku">+ Add SKU</string>
+    <string name="admin_product_no_sku">No variants yet</string>
+    <string name="admin_product_save">Save Product</string>
+    <string name="admin_product_saving">Saving…</string>
+    <string name="admin_product_no_manage_permission">No permission to manage products.</string>
+    <string name="admin_product_not_found">Product not found.</string>
+    <string name="admin_product_load_sp_error">Error loading product: %1$s</string>
+    <string name="admin_product_color_label"> | Color: %1$s</string>
+    <string name="admin_product_sku_price_stock">Price: %1$s VND | Stock: %2$d</string>
+    <string name="admin_product_sku_edit">Edit</string>
+    <string name="admin_product_sku_stock_adjust">In/Out</string>
+    <string name="admin_product_save_name_price">Please enter name and price.</string>
+    <string name="admin_product_upload_error">Upload error: %1$s</string>
+    <string name="admin_product_saved">Product saved.</string>
+    <string name="admin_product_save_error">Error saving product: %1$s</string>
+    <string name="admin_product_sku_color_hint">Color (optional)</string>
+    <string name="admin_product_sku_price_hint">Price (VND)</string>
+    <string name="admin_product_sku_add_title">Add SKU</string>
+    <string name="admin_product_sku_edit_title">Edit SKU</string>
+    <string name="admin_product_sku_save">Save</string>
+    <string name="admin_product_sku_missing">Missing Size or Price</string>
+    <string name="admin_product_sku_save_error">Error saving SKU: %1$s</string>
+    <string name="admin_product_sku_cancel">Cancel</string>
+    <string name="admin_product_stock_in">Import (IN)</string>
+    <string name="admin_product_stock_out">Export (OUT)</string>
+    <string name="admin_product_stock_adjust">Adjustment (ADJUSTMENT)</string>
+    <string name="admin_product_stock_qty_hint">Quantity (e.g. Import 10, Export -5)</string>
+    <string name="admin_product_stock_reason_hint">Reason (Required)</string>
+    <string name="admin_product_stock_title">Adjust Inventory</string>
+    <string name="admin_product_stock_execute">Execute</string>
+    <string name="admin_product_stock_fill_required">Please fill in quantity and reason</string>
+    <string name="admin_product_stock_success">Adjustment successful!</string>
+    <string name="admin_product_stock_error">Error: %1$s</string>
+    <string name="admin_product_no_name">Unnamed product</string>
+    <string name="admin_product_total_stock">Total stock: %1$d</string>
+    <string name="admin_product_total_stock_zero">Total stock: 0</string>
+    <string name="admin_product_status_label">Status: </string>
+    <string name="admin_product_price_label">Price:</string>
+
+    <!-- Admin Voucher List -->
+    <string name="admin_voucher_list_title">Promotion Management (Voucher)</string>
+    <string name="admin_voucher_search_hint">Search voucher codes…</string>
+    <string name="admin_voucher_empty">No voucher codes found</string>
+
+    <!-- Admin Voucher Detail -->
+    <string name="admin_voucher_detail_title">Voucher Details</string>
+    <string name="admin_voucher_add_title">Add New Voucher</string>
+    <string name="admin_voucher_edit_title">Edit Voucher</string>
+    <string name="admin_voucher_basic_info">BASIC INFORMATION</string>
+    <string name="admin_voucher_code_label">Code *</string>
+    <string name="admin_voucher_code_hint">e.g. SUMMER2026</string>
+    <string name="admin_voucher_status">Status *</string>
+    <string name="admin_voucher_discount_config">DISCOUNT CONFIGURATION</string>
+    <string name="admin_voucher_type">Discount Type *</string>
+    <string name="admin_voucher_value">Discount Value *</string>
+    <string name="admin_voucher_value_hint">e.g. 10 (for %) or 50000</string>
+    <string name="admin_voucher_max_discount">Max Discount (VND)</string>
+    <string name="admin_voucher_optional">Optional</string>
+    <string name="admin_voucher_min_order">Min. Order to Apply (VND)</string>
+    <string name="admin_voucher_time_limit">TIME &amp; LIMITS</string>
+    <string name="admin_voucher_max_usage">Max Usage Count</string>
+    <string name="admin_voucher_start_date">Start Date (Optional)</string>
+    <string name="admin_voucher_select_date">Select Date</string>
+    <string name="admin_voucher_end_date">End Date (Optional)</string>
+    <string name="admin_voucher_save">Save Voucher</string>
+    <string name="admin_voucher_type_fixed">Fixed (FIXED)</string>
+    <string name="admin_voucher_type_percent">Percentage (PERCENT)</string>
+    <string name="admin_voucher_no_permission">No permission.</string>
+    <string name="admin_voucher_not_found">Voucher not found.</string>
+    <string name="admin_voucher_error">Error: %1$s</string>
+    <string name="admin_voucher_saved">Voucher saved.</string>
+    <string name="admin_voucher_save_error">Error saving: %1$s</string>
+    <string name="admin_voucher_saving">Saving…</string>
+    <string name="admin_voucher_no_manage_permission">No permission to manage vouchers.</string>
+    <string name="admin_voucher_load_error">Error loading data: %1$s</string>
+    <string name="admin_voucher_discount_percent">Discount %1$d%%</string>
+    <string name="admin_voucher_discount_fixed">Discount %1$s VND</string>
+    <string name="admin_voucher_unknown_type">Unknown discount type</string>
+    <string name="admin_voucher_usage">Used: %1$d</string>
+    <string name="admin_voucher_usage_limit">Used: %1$d / %2$d</string>
+    <string name="admin_voucher_expiry">Exp: %1$s</string>
+    <string name="admin_voucher_no_expiry">Exp: Unlimited</string>
+
+    <!-- Admin Audit Log -->
+    <string name="admin_audit_title">Activity History (Audit Log)</string>
+    <string name="admin_audit_permission_notice">Only Super Admin or Admin can view system security activity history.</string>
+    <string name="admin_audit_empty">No activity records yet</string>
+    <string name="admin_audit_no_permission">Only Admin or Super Admin can view Audit Logs.</string>
+    <string name="admin_audit_load_error">Error loading log: %1$s</string>
+    <string name="admin_audit_account">Account: </string>
+    <string name="admin_audit_target">Target: </string>
+
+    <!-- Payment -->
+    <string name="payment_cod">Cash on Delivery (COD)</string>
+    <string name="payment_bank">Bank Transfer</string>
+    <string name="payment_momo">MoMo Wallet</string>
+    <string name="payment_card">Credit/Debit Card</string>
+
+    <!-- Fragment Account -->
+    <string name="frag_account_total_orders">Total orders</string>
+    <string name="frag_account_delivered">Delivered</string>
+    <string name="frag_account_my_orders">📦  My Orders</string>
+    <string name="frag_account_order_history">🕐  Order History</string>
+    <string name="frag_account_edit_profile">✏️  Edit Profile</string>
+    <string name="frag_account_admin">🛡️  Admin Dashboard</string>
+
+    <!-- Common -->
+    <string name="loading">Loading…</string>
+    <string name="error_prefix">Error: %1$s</string>
+    <string name="vnd_format">%1$s VND</string>
+
+    <!-- MainActivity hardcoded strings -->
+    <string name="main_hello_user">Hello, %1$s</string>
+    <string name="main_page_format">Page %1$d/%2$d</string>
+    <string name="main_no_products">No products to display.</string>
+    <string name="main_load_error">Error loading data.</string>
+    <string name="main_order_notification">New order update!</string>
+
+    <!-- Various Toast / Java strings -->
+    <string name="please_login">Please log in</string>
+    <string name="default_status">Processing</string>
+
+    <!-- CartActivity Java strings -->
+    <string name="cart_voucher_applied">Voucher applied: -%1$s</string>
+    <string name="cart_voucher_removed">Voucher removed</string>
+    <string name="cart_voucher_invalid">Invalid voucher code</string>
+    <string name="cart_voucher_min_order">Min. order %1$s for this voucher</string>
+    <string name="cart_empty_message">Your cart is empty</string>
+
+    <!-- BillingAddressActivity Java strings -->
+    <string name="billing_fill_required">Please fill in name and address</string>
+    <string name="billing_select_country">Please select a country</string>
+    <string name="billing_location_not_available">Location not available</string>
+
+    <!-- PaymentActivity Java strings -->
+    <string name="payment_select_method">Please select a payment method</string>
+    <string name="payment_order_success">Order placed successfully!</string>
+    <string name="payment_order_error">Error placing order: %1$s</string>
+
+    <!-- EditProfileActivity Java strings -->
+    <string name="edit_profile_fill_name">Please enter your name</string>
+    <string name="edit_profile_saved">Profile saved</string>
+    <string name="edit_profile_save_error">Error saving profile: %1$s</string>
+    <string name="edit_profile_avatar_error">Error uploading avatar: %1$s</string>
+
+    <!-- SearchActivity Java strings -->
+    <string name="search_no_results">No results found</string>
+    <string name="search_error">Search error: %1$s</string>
+    <string name="search_matching_products">Matching products: %1$d</string>
+    <string name="search_filter_all">All</string>
+    <string name="search_page_format">Page %1$d/%2$d</string>
+    <string name="search_loading_products">Loading products…</string>
+    <string name="search_no_products">No products found</string>
+
+    <!-- WishlistActivity Java strings -->
+    <string name="wishlist_removed">Removed from wishlist</string>
+    <string name="wishlist_added">Added to wishlist</string>
+
+    <!-- OrderHistoryActivity Java strings -->
+    <string name="order_cancel_confirm_title">Cancel Order</string>
+    <string name="order_cancel_confirm_message">Are you sure you want to cancel this order?</string>
+    <string name="order_cancel_yes">Yes</string>
+    <string name="order_cancel_no">No</string>
+    <string name="order_cancelled">Order cancelled</string>
+    <string name="order_cancel_error">Error cancelling order: %1$s</string>
+    <string name="order_history_load_error">Failed to load orders from Firebase: %1$s</string>
+    <string name="order_subtotal">Subtotal</string>
+    <string name="order_shipping_fee">Shipping Fee</string>
+    <string name="order_discount">Discount</string>
+    <string name="order_promo_code">Promo Code</string>
+    <string name="order_none">None</string>
+    <string name="order_not_available">Not available</string>
+    <string name="order_items_header">Products in order:</string>
+    <string name="order_no_detail_data">No detailed data available</string>
+    <string name="order_timeline_cancelled">Ordered -&gt; Cancelled</string>
+    <string name="order_timeline_delivered">Ordered -&gt; Confirmed -&gt; Shipping -&gt; Delivered</string>
+    <string name="order_timeline_shipped">Ordered -&gt; Confirmed -&gt; Shipping</string>
+    <string name="order_timeline_confirmed">Ordered -&gt; Confirmed</string>
+    <string name="order_timeline_pending">Ordered -&gt; Awaiting Confirmation</string>
+
+    <!-- ForgotPasswordActivity Java strings -->
+    <string name="forgot_email_required">Please enter your email</string>
+    <string name="forgot_email_sent">Reset link sent to your email</string>
+    <string name="forgot_email_error">Error: %1$s</string>
+    <string name="sort_default">Default</string>
+    <string name="sort_low_high">Price: Low to High</string>
+    <string name="sort_high_low">Price: High to Low</string>
+
+    <!-- Common strings -->
+    <string name="close">Close</string>
+
+    <!-- MapPickerActivity strings -->
+    <string name="map_finding_address">Đang tìm địa chỉ…</string>
+    <string name="map_dragging">Đang kéo ghim…</string>
+    <string name="map_geocode_error">Không thể xác định địa chỉ</string>
+    <string name="map_address_unknown">Không tìm thấy tên đường (vẫn có thể xác nhận)</string>
+    <string name="map_address_not_found">Địa chỉ không xác định được</string>
+    <string name="map_open_picker">🗺️ Chọn trên bản đồ</string>
+
+    <!-- CartFragment strings -->
+    <string name="cart_checking_voucher">Checking…</string>
+    <string name="cart_validating_voucher">Validating…</string>
+    <string name="cart_voucher_applied_format">✅ Code %1$s - %2$s off</string>
+    <string name="cart_voucher_applied_toast">Voucher applied!</string>
+    <string name="cart_auth_error">Validation error: %1$s</string>
+    <string name="cart_no_vouchers_available">No vouchers available</string>
+    <string name="cart_using_voucher_format">Using: %1$s - %2$s</string>
+    <string name="cart_applied_voucher_code">Applied %1$s</string>
+    <string name="cart_voucher_inactive">Voucher is inactive</string>
+    <string name="cart_voucher_limit_reached">Voucher usage limit reached</string>
+    <string name="cart_voucher_not_started">Voucher has not started yet</string>
+    <string name="cart_voucher_expired">Voucher has expired</string>
+    <string name="cart_voucher_min_order_format">Minimum order %1$s required</string>
+    <string name="cart_using_voucher_simple">Using: %1$s</string>
+    <string name="cart_vouchers_available_format">%1$d vouchers available</string>
+    <string name="cart_discount_fixed_format">Discount %1$s</string>
+    <string name="cart_discount_percent_format">Discount %1$.0f%%</string>
+    <string name="cart_min_order_suffix">, min. order %1$s</string>
+
+    <!-- CartAdapter strings -->
+    <string name="cart_max_stock_reached">Maximum stock limit reached</string>
+
+    <!-- ProductDetailActivity strings -->
+    <string name="product_id_not_found">Product ID not found</string>
+    <string name="product_default_name">Product</string>
+    <string name="product_category_format">Category: %1$s</string>
+    <string name="product_loading_retry">Product is loading, please try again</string>
+    <string name="product_review_login_required">Please log in to review</string>
+    <string name="product_already_reviewed">You have already reviewed this product</string>
+    <string name="product_review_comment_required">Please write a review comment</string>
+    <string name="product_review_check_error">Error checking review: %1$s</string>
+    <string name="product_review_submit_error">Error submitting review: %1$s</string>
+    <string name="product_review_submitted">Review submitted</string>
+    <string name="product_review_saved_rating_error">Comment saved, but rating could not be updated</string>
+    <string name="product_review_load_error">Unable to load reviews.</string>
+    <string name="product_review_no_comment">No comment</string>
+    <string name="product_review_status_login">Log in to submit a review.</string>
+    <string name="product_review_status_already">You have already reviewed this product. Only 1 review per user.</string>
+
+    <!-- BillingAddressActivity strings -->
+    <string name="billing_location_permission_required">Location permission required</string>
+    <string name="billing_province_other">Other</string>
+    <string name="billing_shipping_standard">Standard</string>
+    <string name="billing_shipping_express">Express</string>
+    <string name="billing_shipping_instant">Instant</string>
+    <string name="billing_getting_location">Getting location…</string>
+    <string name="billing_geocode_error">Address geocoding error</string>
+    <string name="billing_geocode_network_error">Network error while geocoding address</string>
+    <string name="billing_location_success">Location retrieved successfully</string>
+    <string name="billing_address_not_found">Specific address not found</string>
+    <string name="billing_fill_name">Please enter full name</string>
+    <string name="billing_fill_address">Please enter address</string>
+    <string name="billing_fill_postal_code">Please enter postal code</string>
+    <string name="country_vietnam">Vietnam</string>
+    <string name="product_out_of_stock">Product is out of stock</string>
+    <string name="product_stock_limit">Only %d items left in stock</string>
+    <string name="cart_added_success">Added to cart successfully</string>
+    <string name="status_pending_payment">Chờ thanh toán</string>
+    <string name="status_confirmed">Đã xác nhận</string>
+    <string name="status_packing">Đang đóng gói</string>
+    <string name="status_shipped">Đang giao</string>
+    <string name="status_delivered">Giao thành công</string>
+    <string name="status_payment_failed">Thanh toán lỗi</string>
+    <string name="status_cancelled">Đã hủy</string>
+    <string name="status_return_requested">Yêu cầu hoàn trả</string>
+    <string name="status_returned">Đã hoàn trả</string>
+    <string name="payment_unpaid">Unpaid</string>
+    <string name="payment_pending">Payment Processing</string>
+    <string name="payment_paid">Paid</string>
+    <string name="payment_failed">Payment Failed</string>
+    <string name="payment_refunded">Refunded</string>
+    <string name="payment_partially_refunded">Partially Refunded</string>
+    <string name="product_status_draft">Draft</string>
+    <string name="product_status_active">Active</string>
+    <string name="product_status_hidden">Hidden</string>
+    <string name="product_status_archived">Archived</string>
+    <string name="widget_product_singular">product</string>
 </resources>
+
+
+
+
+

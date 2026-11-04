@@ -30,7 +30,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
-public class OrderHistoryActivity extends AppCompatActivity {
+public class OrderHistoryActivity extends BaseActivity {
     private LinearLayout orderContainer;
     private TextView txtEmptyOrders;
     private TextView txtOrderLoading;
@@ -65,6 +65,8 @@ public class OrderHistoryActivity extends AppCompatActivity {
     }
 
     // Tai don hang.
+    private com.google.firebase.firestore.ListenerRegistration orderListener;
+
     private void loadOrders() {
         FirebaseUser firebaseUser = FirebaseHelper.getAuth().getCurrentUser();
         if (firebaseUser == null) {
@@ -74,30 +76,38 @@ public class OrderHistoryActivity extends AppCompatActivity {
 
         txtEmptyOrders.setVisibility(View.GONE);
         txtOrderLoading.setVisibility(View.VISIBLE);
-        orderContainer.removeAllViews();
 
-        FirebaseHelper.getFirestore()
+        if (orderListener != null) {
+            orderListener.remove();
+        }
+
+        orderListener = FirebaseHelper.getFirestore()
                 .collection("orders")
                 .whereEqualTo("userUid", firebaseUser.getUid())
-                .get()
-                .addOnSuccessListener(querySnapshot -> {
-                    List<Order> orders = new ArrayList<>();
-                    for (DocumentSnapshot document : querySnapshot.getDocuments()) {
-                        orders.add(toOrder(document));
+                .addSnapshotListener((querySnapshot, error) -> {
+                    if (error != null) {
+                        txtOrderLoading.setVisibility(View.GONE);
+                        Toast.makeText(this, "Loi tai don hang", Toast.LENGTH_SHORT).show();
+                        displayOrders(getLocalOrders());
+                        return;
                     }
-                    orders.sort(Comparator.comparing(Order::getOrderDate).reversed());
-
-                    if (orders.isEmpty()) {
-                        orders = getLocalOrders();
+                    if (querySnapshot != null) {
+                        List<Order> orders = new ArrayList<>();
+                        for (DocumentSnapshot document : querySnapshot.getDocuments()) {
+                            orders.add(toOrder(document));
+                        }
+                        orders.sort(Comparator.comparing(Order::getOrderDate).reversed());
+                        displayOrders(orders);
                     }
-                    displayOrders(orders);
-                })
-                .addOnFailureListener(error -> {
-                    Toast.makeText(this,
-                            "Khong tai duoc don hang Firebase: " + error.getMessage(),
-                            Toast.LENGTH_SHORT).show();
-                    displayOrders(getLocalOrders());
                 });
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        if (orderListener != null) {
+            orderListener.remove();
+        }
     }
 
     // Lay don hang local.
@@ -123,7 +133,7 @@ public class OrderHistoryActivity extends AppCompatActivity {
             LinearLayout detailContainer = row.findViewById(R.id.order_detail_container);
             boolean expanded = expandedOrderId == order.getOrderId();
 
-            ((TextView) row.findViewById(R.id.txt_order_id)).setText("#" + order.getOrderId());
+            ((TextView) row.findViewById(R.id.txt_order_id)).setText("ORD-" + order.getOrderId());
             statusView.setText(status);
             statusView.setTextColor(getStatusColor(status));
             ((TextView) row.findViewById(R.id.txt_order_date)).setText(

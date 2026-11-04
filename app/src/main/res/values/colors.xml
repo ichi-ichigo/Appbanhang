@@ -21,4 +21,8 @@
     <color name="admin_blue_dark">#0D47A1</color>
     <color name="admin_blue_soft">#EAF3FF</color>
     <color name="admin_blue_line">#BBD7FF</color>
+    <color name="success">#2E7D32</color>
+    <color name="error">#C62828</color>
+    <color name="bottom_nav_active">#1565D8</color>
+    <color name="bottom_nav_inactive">#6E7A80</color>
 </resources>

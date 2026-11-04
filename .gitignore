@@ -13,3 +13,21 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# Decompilation & Binary files
+jadx/
+jadx_out/
+jadx.zip
+app_decompiled/
+dex_decompiled/
+extracted_jars/
+pulled.apk
+*.apk
+img.png
+
+# Dependencies
+**/node_modules/
+
+# Editor & Scratch
+.vscode/
+antigravity-skills/

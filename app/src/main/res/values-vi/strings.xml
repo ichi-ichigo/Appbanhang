@@ -1,0 +1,548 @@
+<resources>
+    <string name="app_name">Smarteshop</string>
+
+    <!-- Content descriptions -->
+    <string name="user_avatar">Ảnh đại diện người dùng</string>
+    <string name="shoe_image">Ảnh giày</string>
+    <string name="product_image">Ảnh sản phẩm</string>
+    <string name="product_thumbnail">Ảnh thu nhỏ sản phẩm</string>
+    <string name="shopping_cart">Giỏ hàng</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Trang chủ</string>
+    <string name="nav_search">Tìm kiếm</string>
+    <string name="nav_cart">Giỏ hàng</string>
+    <string name="nav_wishlist">Yêu thích</string>
+    <string name="nav_account">Tài khoản</string>
+    <string name="favorite">Yêu thích</string>
+    <string name="back">Quay lại</string>
+    <string name="rating">Đánh giá</string>
+
+    <!-- Login -->
+    <string name="login_title">Đăng nhập</string>
+    <string name="login_email">Email</string>
+    <string name="login_email_hint">Nhập email của bạn</string>
+    <string name="login_password">Mật khẩu</string>
+    <string name="login_password_hint">Nhập mật khẩu</string>
+    <string name="login_remember_me">Ghi nhớ tôi</string>
+    <string name="login_forgot_password">Quên mật khẩu?</string>
+    <string name="login_button">Đăng nhập</string>
+    <string name="login_or">HOẶC</string>
+    <string name="login_google">Đăng nhập với Google</string>
+    <string name="login_facebook">Đăng nhập với Facebook</string>
+    <string name="login_no_account">Chưa có tài khoản?</string>
+    <string name="login_sign_up">Đăng ký</string>
+
+    <!-- Register -->
+    <string name="register_title">Đăng ký tài khoản</string>
+    <string name="register_full_name">Họ và tên</string>
+    <string name="register_full_name_hint">Nhập họ và tên</string>
+    <string name="register_email">Email</string>
+    <string name="register_email_hint">Nhập email</string>
+    <string name="register_phone">Số điện thoại</string>
+    <string name="register_phone_hint">Nhập số điện thoại</string>
+    <string name="register_password">Mật khẩu</string>
+    <string name="register_password_hint">Nhập mật khẩu</string>
+    <string name="register_confirm_password">Xác nhận mật khẩu</string>
+    <string name="register_confirm_password_hint">Xác nhận mật khẩu</string>
+    <string name="register_terms">Tôi đồng ý với</string>
+    <string name="register_terms_link">Điều khoản và dịch vụ</string>
+    <string name="register_button">Đăng ký</string>
+    <string name="register_have_account">Đã có tài khoản?</string>
+    <string name="register_login">Đăng nhập</string>
+    <string name="register_back">Quay lại</string>
+
+    <!-- Forgot Password -->
+    <string name="forgot_password_title">Quên mật khẩu</string>
+    <string name="forgot_password_desc">Nhập email đã đăng ký, chúng tôi sẽ gửi liên kết đặt lại mật khẩu cho bạn.</string>
+    <string name="forgot_password_hint">Email</string>
+    <string name="forgot_password_button">Gửi liên kết đặt lại mật khẩu</string>
+
+    <!-- Cai dat / Ngon ngu -->
+    <string name="settings_language">Ngôn ngữ</string>
+    <string name="settings_version">Phiên bản ứng dụng: 1.0</string>
+    <string name="settings_sync_info">Dữ liệu sản phẩm, giỏ hàng, đơn hàng và mã giảm giá được đồng bộ với Firebase.</string>
+
+    <!-- Man hinh thong tin -->
+    <string name="screen_voucher">Mã giảm giá</string>
+    <string name="screen_address">Địa chỉ giao hàng</string>
+    <string name="screen_faq">Câu hỏi thường gặp</string>
+    <string name="screen_support">Dịch vụ khách hàng</string>
+    <string name="screen_settings">Cài đặt</string>
+    <string name="screen_terms">Điều khoản dịch vụ</string>
+    <string name="screen_info">Thông tin</string>
+
+    <string name="content_address">Địa chỉ giao hàng sẽ được nhập tại bước thanh toán. Bạn có thể cập nhật địa chỉ mới mỗi khi đặt hàng.</string>
+    <string name="content_faq">1. Đặt hàng như thế nào?\nChọn sản phẩm, thêm vào giỏ hàng và thanh toán.\n\n2. Giỏ hàng có bị mất khi đóng app?\nKhông, giỏ hàng được lưu theo tài khoản trên Firebase.\n\n3. Trạng thái đơn hàng cập nhật ở đâu?\nTrạng thái đơn hàng được đọc từ Firebase và thay đổi theo thao tác của admin.</string>
+    <string name="content_support">Hotline: 1900 0000\nEmail: support@smarteshop.local\nThời gian hỗ trợ: 8:00 - 21:00 hàng ngày.</string>
+    <string name="content_terms">Khi tạo tài khoản Smarteshop, bạn đồng ý cung cấp thông tin chính xác, bảo mật mật khẩu và chỉ sử dụng ứng dụng cho mục đích mua sắm hợp pháp.\n\nĐơn hàng sẽ được xử lý theo thông tin giao hàng bạn nhập tại bước thanh toán. Mã giảm giá có thể thay đổi theo từng thời điểm.</string>
+    <string name="content_default">Thông tin Smarteshop</string>
+
+    <!-- Voucher -->
+    <string name="loading_vouchers">Đang tải mã giảm giá từ Firebase…</string>
+    <string name="no_vouchers">Chưa có mã giảm giá khả dụng.</string>
+    <string name="active_vouchers">Mã giảm giá đang hoạt động:</string>
+    <string name="voucher_expiry">Hạn dùng:</string>
+    <string name="voucher_load_error">Không tải được mã giảm giá.</string>
+    <string name="discount">Giảm</string>
+    <string name="min_order">đơn từ</string>
+    <string name="max_discount">tối đa</string>
+
+    <!-- Tai khoan -->
+    <string name="account_title">Tài khoản</string>
+    <string name="account_default_name">Người dùng</string>
+    <string name="account_edit_profile">Chỉnh sửa hồ sơ</string>
+    <string name="account_orders">Đơn hàng</string>
+    <string name="account_delivered">Đã giao</string>
+    <string name="account_processing">Đang xử lý</string>
+    <string name="account_my_orders">Đơn hàng của tôi</string>
+    <string name="account_admin">🛡️ Quản trị Admin</string>
+    <string name="account_voucher">Mã giảm giá</string>
+    <string name="account_shipping">Địa chỉ giao hàng</string>
+    <string name="account_faq">Câu hỏi thường gặp</string>
+    <string name="account_customer_service">Dịch vụ khách hàng</string>
+    <string name="account_settings">Cài đặt</string>
+    <string name="account_logout">Đăng xuất</string>
+    <string name="account_please_login">Vui lòng đăng nhập</string>
+    <string name="account_not_logged_in">Chưa đăng nhập</string>
+    <string name="account_login_to_view">Đăng nhập để xem thông tin</string>
+
+    <!-- Home -->
+    <string name="home_hello">Xin chào</string>
+    <string name="home_welcome_back">Chào mừng trở lại</string>
+    <string name="home_new_collection">Bộ sưu tập giày mới</string>
+    <string name="home_discount_15">Giảm giá đến 15%</string>
+    <string name="home_buy_now">Mua ngay</string>
+    <string name="home_brands">Thương hiệu</string>
+    <string name="home_featured_products">Sản phẩm nổi bật</string>
+    <string name="home_prev">Trước</string>
+    <string name="home_next">Sau</string>
+    <string name="home_page_info">Trang 1/1</string>
+
+    <!-- Product Detail -->
+    <string name="product_detail_title">Chi tiết sản phẩm</string>
+    <string name="product_name">Tên sản phẩm</string>
+    <string name="product_category">Danh mục</string>
+    <string name="product_rating_format">Đánh giá: %1$.1f/5 (%2$d đánh giá)</string>
+    <string name="product_rating_label">Đánh giá</string>
+    <string name="product_available_sizes">Kích cỡ có sẵn</string>
+    <string name="product_description">Mô tả</string>
+    <string name="product_description_text">Mô tả sản phẩm</string>
+    <string name="product_reviews">Đánh giá sản phẩm</string>
+    <string name="product_review_hint">Viết bình luận của bạn…</string>
+    <string name="product_submit_review">Gửi đánh giá</string>
+    <string name="product_review_comments">Bình luận đánh giá</string>
+    <string name="product_no_reviews">Chưa có đánh giá nào cho sản phẩm này.</string>
+    <string name="product_add_to_cart">Thêm vào giỏ hàng</string>
+    <string name="product_new">Mới</string>
+
+    <!-- Add To Cart -->
+    <string name="add_to_cart_title">Thêm vào giỏ hàng</string>
+    <string name="add_to_cart_select_size">Chọn kích cỡ</string>
+    <string name="add_to_cart_quantity">Số lượng</string>
+    <string name="add_to_cart_button">Thêm vào giỏ hàng</string>
+    <string name="add_to_cart_out_of_stock">Sản phẩm đã hết hàng</string>
+    <string name="add_to_cart_limited_stock">Chỉ còn %1$d sản phẩm trong kho</string>
+    <string name="add_to_cart_success">Đã thêm vào giỏ hàng</string>
+
+    <!-- Cart -->
+    <string name="cart_title">Giỏ hàng</string>
+    <string name="cart_voucher_hint">Nhập mã giảm giá</string>
+    <string name="cart_apply">Áp dụng</string>
+    <string name="cart_select_voucher">Chọn voucher</string>
+    <string name="cart_loading_voucher">Đang tải voucher…</string>
+    <string name="cart_subtotal">Tạm tính</string>
+    <string name="cart_shipping">Phí vận chuyển</string>
+    <string name="cart_total">Tổng cộng</string>
+    <string name="cart_checkout">Thanh toán</string>
+    <string name="cart_empty">🛒 Giỏ hàng đang trống\nThêm sản phẩm để tiếp tục</string>
+    <string name="cart_no_voucher">Chưa có voucher</string>
+    <string name="cart_select">Chọn</string>
+    <string name="cart_size_format">Kích cỡ: %1$s</string>
+    <string name="cart_delete">Xóa</string>
+
+    <!-- Billing Address -->
+    <string name="billing_title">Địa chỉ giao hàng</string>
+    <string name="billing_step_address">Địa chỉ</string>
+    <string name="billing_step_payment">Thanh toán</string>
+    <string name="billing_step_done">Hoàn tất</string>
+    <string name="billing_receiver_info">Thông tin nhận hàng</string>
+    <string name="billing_name_hint">Họ và tên</string>
+    <string name="billing_address_hint">Địa chỉ</string>
+    <string name="billing_use_location">📍 Dùng vị trí hiện tại</string>
+    <string name="billing_postal_hint">Mã bưu điện</string>
+    <string name="billing_country">Quốc gia</string>
+    <string name="billing_shipping_options">Tùy chọn vận chuyển</string>
+    <string name="billing_notify_shipping">Nhận thông báo khi đơn hàng được vận chuyển</string>
+    <string name="billing_continue">Tiếp tục</string>
+
+    <!-- Order Success -->
+    <string name="order_success_title">Đơn hàng thành công</string>
+    <string name="order_success_message">Cảm ơn bạn đã đặt hàng.\nĐơn hàng sẽ được xử lý trong 3-5 ngày làm việc.</string>
+    <string name="order_continue_shopping">Tiếp tục mua sắm</string>
+
+    <!-- Order History -->
+    <string name="order_history_title">Đơn hàng của tôi</string>
+    <string name="order_history_loading">Đang tải đơn hàng…</string>
+    <string name="order_history_empty">Bạn chưa có đơn hàng nào</string>
+
+    <!-- Order Detail (Customer) -->
+    <string name="order_detail_title">Chi tiết Đơn hàng</string>
+    <string name="order_detail_order_id">Mã đơn hàng</string>
+    <string name="order_detail_status">Trạng thái</string>
+    <string name="order_detail_date">Ngày đặt</string>
+    <string name="order_detail_progress">TIẾN TRÌNH ĐƠN HÀNG</string>
+    <string name="order_detail_products">SẢN PHẨM ĐÃ MUA</string>
+    <string name="order_detail_payment">THANH TOÁN</string>
+    <string name="order_detail_subtotal">Tạm tính</string>
+    <string name="order_detail_shipping_fee">Phí vận chuyển</string>
+    <string name="order_detail_voucher_discount">Giảm giá (Voucher)</string>
+    <string name="order_detail_total">Tổng cộng</string>
+    <string name="order_detail_payment_method">Phương thức thanh toán</string>
+    <string name="order_detail_shipping_address">ĐỊA CHỈ GIAO HÀNG</string>
+    <string name="order_detail_cancel">Hủy đơn hàng</string>
+
+    <!-- Item Order -->
+    <string name="item_order_processing">Đang xử lý</string>
+    <string name="item_order_date">Ngày đặt</string>
+    <string name="item_order_payment">Thanh toán</string>
+    <string name="item_order_progress">Đặt hàng - Xác nhận - Đang giao - Đã giao</string>
+    <string name="item_order_address">Địa chỉ giao hàng</string>
+    <string name="item_order_summary">Tạm tính / phí ship / giảm giá</string>
+    <string name="item_order_products">Sản phẩm trong đơn</string>
+
+    <!-- Wishlist -->
+    <string name="wishlist_title">Danh sách yêu thích</string>
+    <string name="wishlist_empty">Danh sách yêu thích trống</string>
+    <string name="wishlist_continue">Tiếp tục mua sắm</string>
+    <string name="wishlist_buy_now">Mua ngay</string>
+    <string name="wishlist_no_items">💛 Chưa có sản phẩm yêu thích\nBấm ♡ trên sản phẩm để lưu lại</string>
+
+    <!-- Edit Profile -->
+    <string name="edit_profile_title">Chỉnh sửa hồ sơ</string>
+    <string name="edit_profile_choose_avatar">Chọn ảnh đại diện</string>
+    <string name="edit_profile_name_hint">Họ và tên</string>
+    <string name="edit_profile_phone_hint">Số điện thoại</string>
+    <string name="edit_profile_save">Lưu hồ sơ</string>
+
+    <!-- Search -->
+    <string name="search_hint">🔍 Tìm kiếm giày, thương hiệu…</string>
+    <string name="search_load_error">Lỗi tải sản phẩm: %1$s</string>
+
+    <!-- Banner -->
+    <string name="banner_summer_collection">Bộ sưu tập mùa hè</string>
+    <string name="banner_hot_deals">Ưu đãi hot</string>
+
+    <!-- Widget -->
+    <string name="widget_products_count">sản phẩm</string>
+    <string name="widget_no_orders">Chưa có đơn hàng</string>
+    <string name="widget_no_vouchers">Không có voucher đang chạy</string>
+    <string name="widget_vouchers_format">%1$d voucher khả dụng</string>
+    <string name="widget_open_app">Mở ứng dụng</string>
+
+    <!-- Item Cart -->
+    <string name="item_cart_size">Kích cỡ: 41</string>
+
+    <!-- Item Product -->
+    <string name="item_product_new">Mới</string>
+    <string name="item_product_category">Danh mục</string>
+
+    <!-- Item Wishlist -->
+    <string name="item_wishlist_name">Tên sản phẩm</string>
+    <string name="item_wishlist_category">Danh mục</string>
+
+    <!-- Admin Dashboard -->
+    <string name="admin_area">Khu vực quản trị</string>
+    <string name="admin_overview">Tổng quan vận hành</string>
+    <string name="admin_pending_orders">Đơn chờ xử lý</string>
+    <string name="admin_processing_orders">Đơn đang giao</string>
+    <string name="admin_estimated_revenue">Doanh thu tạm tính</string>
+    <string name="admin_low_stock">Sản phẩm tồn thấp</string>
+    <string name="admin_quick_manage">Quản lý nhanh</string>
+    <string name="admin_manage_orders">📦  Quản lý đơn hàng</string>
+    <string name="admin_manage_products">🛒  Quản lý sản phẩm &amp; kho</string>
+    <string name="admin_manage_promotions">🎟️  Quản lý khuyến mãi</string>
+    <string name="admin_audit_logs">🛡️  Lịch sử hệ thống (Audit Logs)</string>
+    <string name="admin_audit_notice">ℹ️  Mọi thao tác thay đổi dữ liệu (đơn hàng, kho, phân quyền, v.v.) đều được hệ thống tự động ghi nhận vào Audit Logs không thể xóa.</string>
+    <string name="admin_loading">Đang tải…</string>
+    <string name="admin_no_permission">Không có quyền</string>
+    <string name="admin_load_error">Không tải được</string>
+    <string name="admin_no_admin_access">Tài khoản này không có quyền quản trị.</string>
+
+    <!-- Admin Order List -->
+    <string name="admin_order_list_title">Quản lý đơn hàng</string>
+    <string name="admin_order_search_hint">Tìm mã đơn (ORD-…)</string>
+    <string name="admin_order_empty">Không có đơn hàng nào</string>
+    <string name="admin_order_all_status">Tất cả trạng thái</string>
+    <string name="admin_order_no_permission">Không có quyền xem đơn hàng.</string>
+    <string name="admin_order_load_error">Lỗi tải đơn hàng: %1$s</string>
+
+    <!-- Admin Order Detail -->
+    <string name="admin_order_detail_title">Chi tiết đơn hàng</string>
+    <string name="admin_order_detail_info">THÔNG TIN ĐƠN</string>
+    <string name="admin_order_detail_id">Mã đơn</string>
+    <string name="admin_order_detail_status">Trạng thái</string>
+    <string name="admin_order_detail_payment_status">Thanh toán</string>
+    <string name="admin_order_detail_date">Ngày đặt</string>
+    <string name="admin_order_detail_address">Địa chỉ giao hàng</string>
+    <string name="admin_order_detail_payment_method">Hình thức TT</string>
+    <string name="admin_order_detail_products">SẢN PHẨM</string>
+    <string name="admin_order_detail_payment">THANH TOÁN</string>
+    <string name="admin_order_detail_subtotal">Tạm tính</string>
+    <string name="admin_order_detail_shipping">Phí giao hàng</string>
+    <string name="admin_order_detail_discount">Giảm giá</string>
+    <string name="admin_order_detail_total">Tổng cộng</string>
+    <string name="admin_order_detail_status_history">LỊCH SỬ TRẠNG THÁI</string>
+    <string name="admin_order_detail_actions">HÀNH ĐỘNG</string>
+    <string name="admin_order_detail_tracking_hint">Mã vận đơn (khi giao)</string>
+    <string name="admin_order_detail_confirm">✓ Xác nhận đơn</string>
+    <string name="admin_order_detail_packing">📦 Bắt đầu đóng gói</string>
+    <string name="admin_order_detail_shipped">🚚 Đã giao vận chuyển</string>
+    <string name="admin_order_detail_delivered">✅ Giao thành công</string>
+    <string name="admin_order_detail_cancel">✕ Hủy đơn</string>
+    <string name="admin_order_not_found">Không tìm thấy đơn hàng.</string>
+    <string name="admin_order_no_view_permission">Không có quyền xem đơn hàng.</string>
+    <string name="admin_order_load_error_detail">Lỗi tải đơn hàng: %1$s</string>
+    <string name="admin_order_deleted">Đơn hàng không còn tồn tại.</string>
+    <string name="admin_order_voucher_code">Mã: %1$s</string>
+    <string name="admin_order_price_each">%1$s đ/cái</string>
+    <string name="admin_order_confirm_title">Xác nhận</string>
+    <string name="admin_order_confirm_message">Chuyển đơn sang trạng thái: %1$s?</string>
+    <string name="admin_order_confirm_button">Xác nhận</string>
+    <string name="admin_order_cancel_button">Huỷ</string>
+    <string name="admin_order_cancel_reason_hint">Lý do hủy đơn</string>
+    <string name="admin_order_cancel_title">Hủy đơn hàng</string>
+    <string name="admin_order_cancel_confirm">Hủy đơn</string>
+    <string name="admin_order_close">Đóng</string>
+    <string name="admin_order_status_change">Chuyển sang %1$s</string>
+    <string name="admin_order_ship_note">Xuất kho và giao cho vận chuyển</string>
+    <string name="admin_order_updated">Đã cập nhật: %1$s</string>
+    <string name="admin_order_update_error">Lỗi cập nhật trạng thái: %1$s</string>
+    <string name="currency_suffix"> VND</string>
+
+    <!-- Admin Product List -->
+    <string name="admin_product_list_title">Quản lý Sản phẩm</string>
+    <string name="admin_product_search_hint">Tìm kiếm sản phẩm…</string>
+    <string name="admin_product_empty">Không tìm thấy sản phẩm</string>
+    <string name="admin_product_no_permission">Không có quyền quản lý sản phẩm.</string>
+    <string name="admin_product_load_error">Lỗi tải dữ liệu: %1$s</string>
+    <string name="admin_product_all_status">Tất cả trạng thái</string>
+
+    <!-- Admin Product Detail -->
+    <string name="admin_product_detail_title">Chi tiết Sản phẩm</string>
+    <string name="admin_product_add_title">Thêm Sản phẩm mới</string>
+    <string name="admin_product_edit_title">Chỉnh sửa Sản phẩm</string>
+    <string name="admin_product_basic_info">THÔNG TIN CƠ BẢN</string>
+    <string name="admin_product_name_label">Tên sản phẩm *</string>
+    <string name="admin_product_category">Danh mục</string>
+    <string name="admin_product_brand">Thương hiệu</string>
+    <string name="admin_product_base_price">Giá cơ bản (VND) *</string>
+    <string name="admin_product_status">Trạng thái *</string>
+    <string name="admin_product_description">Mô tả sản phẩm</string>
+    <string name="admin_product_images">HÌNH ẢNH SẢN PHẨM</string>
+    <string name="admin_product_upload_image">Tải ảnh lên</string>
+    <string name="admin_product_sku_management">QUẢN LÝ TỒN KHO / PHÂN LOẠI (SKU)</string>
+    <string name="admin_product_add_sku">+ Thêm SKU</string>
+    <string name="admin_product_no_sku">Chưa có phân loại nào</string>
+    <string name="admin_product_save">Lưu sản phẩm</string>
+    <string name="admin_product_saving">Đang lưu…</string>
+    <string name="admin_product_no_manage_permission">Không có quyền quản lý sản phẩm.</string>
+    <string name="admin_product_not_found">Sản phẩm không tồn tại.</string>
+    <string name="admin_product_load_sp_error">Lỗi tải SP: %1$s</string>
+    <string name="admin_product_color_label"> | Màu: %1$s</string>
+    <string name="admin_product_sku_price_stock">Giá: %1$s đ | Tồn: %2$d</string>
+    <string name="admin_product_sku_edit">Sửa</string>
+    <string name="admin_product_sku_stock_adjust">Nhập/Xuất</string>
+    <string name="admin_product_save_name_price">Vui lòng nhập tên và giá.</string>
+    <string name="admin_product_upload_error">Lỗi tải ảnh: %1$s</string>
+    <string name="admin_product_saved">Đã lưu sản phẩm.</string>
+    <string name="admin_product_save_error">Lỗi lưu SP: %1$s</string>
+    <string name="admin_product_sku_color_hint">Màu sắc (tùy chọn)</string>
+    <string name="admin_product_sku_price_hint">Giá (VND)</string>
+    <string name="admin_product_sku_add_title">Thêm SKU</string>
+    <string name="admin_product_sku_edit_title">Sửa thông tin SKU</string>
+    <string name="admin_product_sku_save">Lưu</string>
+    <string name="admin_product_sku_missing">Thiếu Size hoặc Giá</string>
+    <string name="admin_product_sku_save_error">Lỗi lưu SKU: %1$s</string>
+    <string name="admin_product_sku_cancel">Hủy</string>
+    <string name="admin_product_stock_in">Nhập kho (IN)</string>
+    <string name="admin_product_stock_out">Xuất kho (OUT)</string>
+    <string name="admin_product_stock_adjust">Điều chỉnh (ADJUSTMENT)</string>
+    <string name="admin_product_stock_qty_hint">Số lượng (vd: Nhập 10, Xuất -5)</string>
+    <string name="admin_product_stock_reason_hint">Lý do (Bắt buộc)</string>
+    <string name="admin_product_stock_title">Điều chỉnh tồn kho</string>
+    <string name="admin_product_stock_execute">Thực hiện</string>
+    <string name="admin_product_stock_fill_required">Vui lòng điền đủ số lượng và lý do</string>
+    <string name="admin_product_stock_success">Điều chỉnh thành công!</string>
+    <string name="admin_product_stock_error">Lỗi: %1$s</string>
+    <string name="admin_product_no_name">Sản phẩm chưa có tên</string>
+    <string name="admin_product_total_stock">Tổng tồn kho: %1$d</string>
+    <string name="admin_product_total_stock_zero">Tổng tồn kho: 0</string>
+    <string name="admin_product_status_label">Trạng thái: </string>
+    <string name="admin_product_price_label">Giá:</string>
+
+    <!-- Admin Voucher List -->
+    <string name="admin_voucher_list_title">Quản lý Khuyến mãi (Voucher)</string>
+    <string name="admin_voucher_search_hint">Tìm mã giảm giá…</string>
+    <string name="admin_voucher_empty">Không tìm thấy mã giảm giá nào</string>
+
+    <!-- Admin Voucher Detail -->
+    <string name="admin_voucher_detail_title">Chi tiết Voucher</string>
+    <string name="admin_voucher_add_title">Thêm Voucher mới</string>
+    <string name="admin_voucher_edit_title">Sửa thông tin Voucher</string>
+    <string name="admin_voucher_basic_info">THÔNG TIN CƠ BẢN</string>
+    <string name="admin_voucher_code_label">Mã Code *</string>
+    <string name="admin_voucher_code_hint">VD: SUMMER2026</string>
+    <string name="admin_voucher_status">Trạng thái *</string>
+    <string name="admin_voucher_discount_config">CẤU HÌNH GIẢM GIÁ</string>
+    <string name="admin_voucher_type">Loại giảm giá *</string>
+    <string name="admin_voucher_value">Giá trị giảm *</string>
+    <string name="admin_voucher_value_hint">VD: 10 (nếu là %) hoặc 50000</string>
+    <string name="admin_voucher_max_discount">Giảm tối đa (VND)</string>
+    <string name="admin_voucher_optional">Tùy chọn</string>
+    <string name="admin_voucher_min_order">Đơn tối thiểu để áp dụng (VND)</string>
+    <string name="admin_voucher_time_limit">THỜI HẠN VÀ GIỚI HẠN</string>
+    <string name="admin_voucher_max_usage">Số lượt sử dụng tối đa</string>
+    <string name="admin_voucher_start_date">Ngày bắt đầu (Tùy chọn)</string>
+    <string name="admin_voucher_select_date">Chọn ngày</string>
+    <string name="admin_voucher_end_date">Ngày hết hạn (Tùy chọn)</string>
+    <string name="admin_voucher_save">Lưu Voucher</string>
+    <string name="admin_voucher_type_fixed">Cố định (FIXED)</string>
+    <string name="admin_voucher_type_percent">Phần trăm (PERCENT)</string>
+    <string name="admin_voucher_no_permission">Không có quyền.</string>
+    <string name="admin_voucher_not_found">Voucher không tồn tại.</string>
+    <string name="admin_voucher_error">Lỗi: %1$s</string>
+    <string name="admin_voucher_saved">Đã lưu voucher.</string>
+    <string name="admin_voucher_save_error">Lỗi lưu: %1$s</string>
+    <string name="admin_voucher_saving">Đang lưu…</string>
+    <string name="admin_voucher_no_manage_permission">Không có quyền quản lý voucher.</string>
+    <string name="admin_voucher_load_error">Lỗi tải dữ liệu: %1$s</string>
+    <string name="admin_voucher_discount_percent">Giảm %1$d%%</string>
+    <string name="admin_voucher_discount_fixed">Giảm %1$s đ</string>
+    <string name="admin_voucher_unknown_type">Không rõ loại giảm giá</string>
+    <string name="admin_voucher_usage">Đã dùng: %1$d</string>
+    <string name="admin_voucher_usage_limit">Đã dùng: %1$d / %2$d</string>
+    <string name="admin_voucher_expiry">HSD: %1$s</string>
+    <string name="admin_voucher_no_expiry">HSD: Vô thời hạn</string>
+
+    <!-- Admin Audit Log -->
+    <string name="admin_audit_title">Lịch sử Hoạt động (Audit Log)</string>
+    <string name="admin_audit_permission_notice">Chỉ Quản trị viên cấp cao (Super Admin) hoặc Admin mới có quyền xem lịch sử hoạt động bảo mật hệ thống.</string>
+    <string name="admin_audit_empty">Chưa có bản ghi hoạt động nào</string>
+    <string name="admin_audit_no_permission">Chỉ Admin hoặc Super Admin mới có quyền xem Audit Logs.</string>
+    <string name="admin_audit_load_error">Lỗi tải log: %1$s</string>
+    <string name="admin_audit_account">Tài khoản: </string>
+    <string name="admin_audit_target">Đối tượng: </string>
+
+    <!-- Payment -->
+    <string name="payment_cod">Thanh toán khi nhận hàng (COD)</string>
+    <string name="payment_bank">Chuyển khoản ngân hàng</string>
+    <string name="payment_momo">Ví MoMo</string>
+    <string name="payment_card">Thẻ tín dụng/ghi nợ</string>
+
+    <!-- Fragment Account -->
+    <string name="frag_account_total_orders">Tổng đơn</string>
+    <string name="frag_account_delivered">Đã giao</string>
+    <string name="frag_account_my_orders">📦  Đơn hàng của tôi</string>
+    <string name="frag_account_order_history">🕐  Lịch sử đơn hàng</string>
+    <string name="frag_account_edit_profile">✏️  Chỉnh sửa hồ sơ</string>
+    <string name="frag_account_admin">🛡️  Quản trị Admin</string>
+
+    <!-- Common -->
+    <string name="loading">Đang tải…</string>
+    <string name="error_prefix">Lỗi: %1$s</string>
+    <string name="vnd_format">%1$s VND</string>
+
+    <!-- MainActivity hardcoded strings -->
+    <string name="main_hello_user">Xin chào, %1$s</string>
+    <string name="main_page_format">Trang %1$d/%2$d</string>
+    <string name="main_no_products">Không có sản phẩm để hiển thị.</string>
+    <string name="main_load_error">Lỗi tải dữ liệu.</string>
+    <string name="main_order_notification">Có cập nhật đơn hàng mới!</string>
+
+    <!-- Various Toast / Java strings -->
+    <string name="please_login">Vui lòng đăng nhập</string>
+    <string name="default_status">Đang xử lý</string>
+
+    <!-- CartActivity Java strings -->
+    <string name="cart_voucher_applied">Đã áp dụng voucher: -%1$s</string>
+    <string name="cart_voucher_removed">Đã xóa voucher</string>
+    <string name="cart_voucher_invalid">Mã giảm giá không hợp lệ</string>
+    <string name="cart_voucher_min_order">Đơn tối thiểu %1$s cho voucher này</string>
+    <string name="cart_empty_message">Giỏ hàng trống</string>
+
+    <!-- BillingAddressActivity Java strings -->
+    <string name="billing_fill_required">Vui lòng nhập tên và địa chỉ</string>
+    <string name="billing_select_country">Vui lòng chọn quốc gia</string>
+    <string name="billing_location_not_available">Không thể lấy vị trí</string>
+
+    <!-- PaymentActivity Java strings -->
+    <string name="payment_select_method">Vui lòng chọn phương thức thanh toán</string>
+    <string name="payment_order_success">Đặt hàng thành công!</string>
+    <string name="payment_order_error">Lỗi đặt hàng: %1$s</string>
+
+    <!-- EditProfileActivity Java strings -->
+    <string name="edit_profile_fill_name">Vui lòng nhập tên</string>
+    <string name="edit_profile_saved">Đã lưu hồ sơ</string>
+    <string name="edit_profile_save_error">Lỗi lưu hồ sơ: %1$s</string>
+    <string name="edit_profile_avatar_error">Lỗi tải ảnh đại diện: %1$s</string>
+
+    <!-- SearchActivity Java strings -->
+    <string name="search_no_results">Không tìm thấy kết quả</string>
+    <string name="search_error">Lỗi tìm kiếm: %1$s</string>
+    <string name="search_matching_products">Sản phẩm phù hợp: %1$d</string>
+    <string name="search_filter_all">Tất cả</string>
+    <string name="search_page_format">Trang %1$d/%2$d</string>
+    <string name="search_loading_products">Đang tải sản phẩm…</string>
+    <string name="search_no_products">Không tìm thấy sản phẩm</string>
+
+    <!-- WishlistActivity Java strings -->
+    <string name="wishlist_removed">Đã xóa khỏi yêu thích</string>
+    <string name="wishlist_added">Đã thêm vào yêu thích</string>
+
+    <!-- OrderHistoryActivity Java strings -->
+    <string name="order_cancel_confirm_title">Hủy đơn hàng</string>
+    <string name="order_cancel_confirm_message">Bạn có chắc chắn muốn hủy đơn hàng này?</string>
+    <string name="order_cancel_yes">Có</string>
+    <string name="order_cancel_no">Không</string>
+    <string name="order_cancelled">Đã hủy đơn hàng</string>
+    <string name="order_cancel_error">Lỗi hủy đơn: %1$s</string>
+
+    <!-- ForgotPasswordActivity Java strings -->
+    <string name="forgot_email_required">Vui lòng nhập email</string>
+    <string name="forgot_email_sent">Đã gửi liên kết đặt lại mật khẩu</string>
+    <string name="forgot_email_error">Lỗi: %1$s</string>
+    <string name="sort_default">Mặc định</string>
+    <string name="sort_low_high">Giá thấp-cao</string>
+    <string name="sort_high_low">Giá cao-thấp</string>
+    <string name="product_out_of_stock">sản phẩm �? h?t h�ng</string>
+    <string name="product_stock_limit">Ch? c?n %d sản phẩm trong kho</string>
+    <string name="cart_added_success">�? th�m v�o gi? h�ng</string>
+    <string name="status_pending_payment">Chờ thanh toán</string>
+    <string name="status_confirmed">Đã xác nhận</string>
+    <string name="status_packing">Đang đóng gói</string>
+    <string name="status_shipped">Đang giao hàng</string>
+    <string name="status_delivered">Đã giao hàng</string>
+    <string name="status_payment_failed">Thanh toán thất bại</string>
+    <string name="status_cancelled">Đã hủy</string>
+    <string name="status_return_requested">Yêu cầu trả hàng</string>
+    <string name="status_returned">Đã hoàn trả</string>
+    <string name="payment_unpaid">Chưa thanh toán</string>
+    <string name="payment_pending">Đang xử lý thanh toán</string>
+    <string name="payment_paid">Đã thanh toán</string>
+    <string name="payment_failed">Thanh toán thất bại</string>
+    <string name="payment_refunded">Đã hoàn tiền</string>
+    <string name="payment_partially_refunded">Hoàn tiền một phần</string>
+    <string name="product_status_draft">Bản nháp</string>
+    <string name="product_status_active">Đang bán</string>
+    <string name="product_status_hidden">Tạm ẩn</string>
+    <string name="product_status_archived">Đã ngừng bán</string>
+    <string name="widget_product_singular">sản phẩm</string>
+</resources>
+
+
+
+
+
+
+

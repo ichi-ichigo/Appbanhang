@@ -28,7 +28,7 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:gravity="center"
-            android:text="Tài khoản"
+            android:text="@string/account_title"
             android:textColor="@color/text_primary"
             android:textSize="18sp"
             android:textStyle="bold" />
@@ -61,7 +61,7 @@
             android:id="@+id/txt_account_name"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Người dùng"
+            android:text="@string/account_default_name"
             android:textSize="18sp"
             android:textStyle="bold"
             android:textColor="@color/text_primary"
@@ -71,7 +71,7 @@
             android:id="@+id/txt_account_email"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Chỉnh sửa hồ sơ"
+            android:text="@string/account_edit_profile"
             android:textSize="12sp"
             android:textColor="@color/primary" />
 
@@ -115,7 +115,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Đơn hàng"
+                        android:text="@string/account_orders"
                         android:textSize="12sp"
                         android:textColor="@color/text_secondary"
                         android:layout_marginTop="4dp" />
@@ -143,7 +143,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Đã giao"
+                        android:text="@string/account_delivered"
                         android:textSize="12sp"
                         android:textColor="@color/text_secondary"
                         android:layout_marginTop="4dp" />
@@ -171,7 +171,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Đang xử lý"
+                        android:text="@string/account_processing"
                         android:textSize="12sp"
                         android:textColor="@color/text_secondary"
                         android:layout_marginTop="4dp" />
@@ -200,9 +200,39 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="Đơn hàng của tôi"
+                        android:text="@string/account_my_orders"
                         android:textSize="14sp"
                         android:textColor="@color/text_primary" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text=">"
+                        android:textSize="18sp"
+                        android:textColor="@color/text_secondary" />
+
+                </LinearLayout>
+
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/line" />
+
+                <LinearLayout
+                    android:id="@+id/menu_admin"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:paddingHorizontal="16dp"
+                    android:visibility="gone"
+                    android:background="?attr/selectableItemBackground">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/account_admin"
+                        android:textSize="14sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/primary" />
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -228,7 +258,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="Mã giảm giá"
+                        android:text="@string/account_voucher"
                         android:textSize="14sp"
                         android:textColor="@color/text_primary" />
 
@@ -254,7 +284,7 @@
                     android:paddingHorizontal="16dp"
                     android:background="?attr/selectableItemBackground">
 
-                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Địa chỉ giao hàng" android:textSize="14sp" android:textColor="@color/text_primary" />
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/account_shipping" android:textSize="14sp" android:textColor="@color/text_primary" />
                     <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text=">" android:textSize="18sp" android:textColor="@color/text_secondary" />
 
                 </LinearLayout>
@@ -270,7 +300,7 @@
                     android:paddingHorizontal="16dp"
                     android:background="?attr/selectableItemBackground">
 
-                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Câu hỏi thường gặp" android:textSize="14sp" android:textColor="@color/text_primary" />
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/account_faq" android:textSize="14sp" android:textColor="@color/text_primary" />
                     <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text=">" android:textSize="18sp" android:textColor="@color/text_secondary" />
 
                 </LinearLayout>
@@ -293,7 +323,7 @@
                     android:paddingHorizontal="16dp"
                     android:background="?attr/selectableItemBackground">
 
-                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Dịch vụ khách hàng" android:textSize="14sp" android:textColor="@color/text_primary" />
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/account_customer_service" android:textSize="14sp" android:textColor="@color/text_primary" />
                     <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text=">" android:textSize="18sp" android:textColor="@color/text_secondary" />
 
                 </LinearLayout>
@@ -309,7 +339,7 @@
                     android:paddingHorizontal="16dp"
                     android:background="?attr/selectableItemBackground">
 
-                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Cài đặt" android:textSize="14sp" android:textColor="@color/text_primary" />
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/account_settings" android:textSize="14sp" android:textColor="@color/text_primary" />
                     <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text=">" android:textSize="18sp" android:textColor="@color/text_secondary" />
 
                 </LinearLayout>
@@ -323,7 +353,7 @@
                 android:layout_marginTop="4dp"
                 android:background="@drawable/button_buy_style"
                 android:backgroundTint="@null"
-                android:text="Đăng xuất"
+                android:text="@string/account_logout"
                 android:textColor="#FFFFFF"
                 android:textSize="14sp"
                 android:textAllCaps="false"

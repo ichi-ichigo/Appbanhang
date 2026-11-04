@@ -23,7 +23,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
-        android:text="Chỉnh sửa hồ sơ"
+        android:text="@string/edit_profile_title"
         android:textColor="@color/text_primary"
         android:textSize="24sp"
         android:textStyle="bold" />
@@ -55,7 +55,7 @@
             android:minWidth="0dp"
             android:paddingStart="16dp"
             android:paddingEnd="16dp"
-            android:text="Chọn ảnh đại diện"
+            android:text="@string/edit_profile_choose_avatar"
             android:textAllCaps="false"
             android:textColor="@color/white"
             android:textStyle="bold" />
@@ -75,7 +75,7 @@
         android:layout_height="48dp"
         android:layout_marginTop="24dp"
         android:background="@drawable/edittext_style"
-        android:hint="Họ và tên"
+        android:hint="@string/edit_profile_name_hint"
         android:inputType="textPersonName"
         android:paddingStart="12dp"
         android:paddingEnd="12dp" />
@@ -86,7 +86,7 @@
         android:layout_height="48dp"
         android:layout_marginTop="14dp"
         android:background="@drawable/edittext_style"
-        android:hint="Số điện thoại"
+        android:hint="@string/edit_profile_phone_hint"
         android:inputType="phone"
         android:paddingStart="12dp"
         android:paddingEnd="12dp" />
@@ -98,7 +98,7 @@
         android:layout_marginTop="24dp"
         android:background="@drawable/button_brand_style"
         android:backgroundTint="@null"
-        android:text="Lưu hồ sơ"
+        android:text="@string/edit_profile_save"
         android:textAllCaps="false"
         android:textColor="@color/white"
         android:textStyle="bold" />

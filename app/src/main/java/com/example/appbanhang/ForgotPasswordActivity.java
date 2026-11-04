@@ -12,7 +12,7 @@ import androidx.core.view.WindowInsetsCompat;
 import com.example.appbanhang.managers.AuthManager;
 import com.example.appbanhang.models.User;
 
-public class ForgotPasswordActivity extends AppCompatActivity {
+public class ForgotPasswordActivity extends BaseActivity {
     private EditText etEmail;
     private AuthManager authManager;
 

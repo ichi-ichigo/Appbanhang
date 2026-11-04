@@ -36,7 +36,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Set;
 
-public class SearchActivity extends AppCompatActivity {
+public class SearchActivity extends BaseActivity {
     private static final int PRODUCTS_PER_PAGE = 8;
 
     private EditText etSearch;

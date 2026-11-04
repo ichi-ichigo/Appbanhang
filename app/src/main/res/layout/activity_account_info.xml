@@ -32,7 +32,7 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:gravity="center"
-            android:text="Thông tin"
+            android:text="@string/screen_info"
             android:textColor="@color/text_primary"
             android:textSize="18sp"
             android:textStyle="bold" />

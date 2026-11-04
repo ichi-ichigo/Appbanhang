@@ -16,7 +16,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
-public class AccountInfoActivity extends AppCompatActivity {
+public class AccountInfoActivity extends BaseActivity {
     private TextView content;
 
     @Override
@@ -74,8 +74,9 @@ public class AccountInfoActivity extends AppCompatActivity {
                     if (!safeText(voucher.getDescription(), "").isEmpty()) {
                         builder.append(safeText(voucher.getDescription(), "")).append("\n");
                     }
-                    if (!safeText(voucher.getEndDate(), "").isEmpty()) {
-                        builder.append("Han dung: ").append(voucher.getEndDate()).append("\n");
+                    if (voucher.getEndDate() != null) {
+                        java.text.SimpleDateFormat sdf = new java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US);
+                        builder.append("- Hạn sử dụng: ").append(sdf.format(voucher.getEndDate())).append("\n");
                     }
                     builder.append("\n");
                 }

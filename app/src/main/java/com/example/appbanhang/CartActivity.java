@@ -31,7 +31,7 @@ import java.util.Date;
 import java.util.List;
 import java.util.Locale;
 
-public class CartActivity extends AppCompatActivity {
+public class CartActivity extends BaseActivity {
 
     private RecyclerView recyclerCart;
     private CartAdapter cartAdapter;
@@ -322,8 +322,8 @@ public class CartActivity extends AppCompatActivity {
     // Kiem tra ngay voucher.
     private String validateVoucherDate(Voucher voucher) {
         Date today = stripTime(new Date());
-        Date startDate = parseVoucherDate(voucher.getStartDate());
-        Date endDate = parseVoucherDate(voucher.getEndDate());
+        Date startDate = voucher.getStartDate() != null ? stripTime(voucher.getStartDate()) : null;
+        Date endDate = voucher.getEndDate() != null ? stripTime(voucher.getEndDate()) : null;
 
         if (startDate != null && today.before(startDate)) {
             return "Voucher chưa đến ngày áp dụng";

@@ -14,6 +14,7 @@
         android:orientation="vertical">
 
         <LinearLayout
+            android:id="@+id/layout_top_bar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
@@ -37,7 +38,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Chào mừng trở lại"
+                    android:text="@string/home_welcome_back"
                     android:textSize="12sp"
                     android:textColor="@color/text_secondary"
                     android:layout_marginTop="2dp" />
@@ -87,187 +88,11 @@
 
         </LinearLayout>
 
-        <androidx.core.widget.NestedScrollView
+        <FrameLayout
+            android:id="@+id/fragment_container"
             android:layout_width="match_parent"
             android:layout_height="0dp"
-            android:layout_weight="1"
-            android:fillViewport="true"
-            android:clipToPadding="false"
-            android:overScrollMode="ifContentScrolls">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="12dp">
-
-                <RelativeLayout
-                    android:id="@+id/banner_container"
-                    android:layout_width="match_parent"
-                    android:layout_height="160dp"
-                    android:background="@color/app_bg"
-                    android:layout_marginBottom="16dp"
-                    android:visibility="gone">
-
-                    <androidx.viewpager2.widget.ViewPager2
-                        android:id="@+id/banner_view_pager"
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent" />
-
-                    <LinearLayout
-                        android:id="@+id/dots_indicator"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_alignBottom="@id/banner_view_pager"
-                        android:layout_centerHorizontal="true"
-                        android:layout_marginBottom="12dp"
-                        android:gravity="center"
-                        android:orientation="horizontal" />
-
-                </RelativeLayout>
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Thương hiệu"
-                    android:textSize="16sp"
-                    android:textStyle="bold"
-                    android:textColor="@color/text_primary"
-                    android:layout_marginBottom="12dp" />
-
-                <HorizontalScrollView
-                    android:layout_width="match_parent"
-                    android:layout_height="50dp"
-                    android:layout_marginBottom="16dp">
-
-                    <LinearLayout
-                        android:layout_width="wrap_content"
-                        android:layout_height="match_parent"
-                        android:orientation="horizontal"
-                        android:gravity="center_vertical">
-
-                        <Button
-                            android:layout_width="80dp"
-                            android:layout_height="40dp"
-                            android:text="Nike"
-                            android:textSize="12sp"
-                            android:textColor="@color/text_primary"
-                            android:textAllCaps="false"
-                            android:background="@drawable/bg_chip"
-                            android:backgroundTint="@null"
-                            app:backgroundTint="@null"
-                            android:layout_marginEnd="8dp" />
-
-                        <Button
-                            android:layout_width="80dp"
-                            android:layout_height="40dp"
-                            android:text="Adidas"
-                            android:textSize="12sp"
-                            android:textColor="@color/text_primary"
-                            android:textAllCaps="false"
-                            android:background="@drawable/bg_chip"
-                            android:backgroundTint="@null"
-                            app:backgroundTint="@null"
-                            android:layout_marginEnd="8dp" />
-
-                        <Button
-                            android:layout_width="80dp"
-                            android:layout_height="40dp"
-                            android:text="Puma"
-                            android:textSize="12sp"
-                            android:textColor="@color/text_primary"
-                            android:textAllCaps="false"
-                            android:background="@drawable/bg_chip"
-                            android:backgroundTint="@null"
-                            app:backgroundTint="@null"
-                            android:layout_marginEnd="8dp" />
-
-                        <Button
-                            android:layout_width="90dp"
-                            android:layout_height="40dp"
-                            android:text="Converse"
-                            android:textSize="12sp"
-                            android:textColor="@color/text_primary"
-                            android:textAllCaps="false"
-                            android:background="@drawable/bg_chip"
-                            android:backgroundTint="@null"
-                            app:backgroundTint="@null" />
-
-                    </LinearLayout>
-
-                </HorizontalScrollView>
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Sản phẩm nổi bật"
-                    android:textSize="16sp"
-                    android:textStyle="bold"
-                    android:textColor="@color/text_primary"
-                    android:layout_marginBottom="12dp" />
-
-                <androidx.recyclerview.widget.RecyclerView
-                    android:id="@+id/recycler_products"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:nestedScrollingEnabled="false"
-                    android:scrollbars="none"
-                    android:layout_marginBottom="16dp" />
-
-                <LinearLayout
-                    android:id="@+id/home_pagination"
-                    android:layout_width="match_parent"
-                    android:layout_height="44dp"
-                    android:layout_marginBottom="16dp"
-                    android:gravity="center"
-                    android:orientation="horizontal">
-
-                    <Button
-                        android:id="@+id/btn_home_prev_page"
-                        android:layout_width="92dp"
-                        android:layout_height="36dp"
-                        android:background="@drawable/bg_chip"
-                        android:backgroundTint="@null"
-                        android:minWidth="0dp"
-                        android:paddingStart="10dp"
-                        android:paddingEnd="10dp"
-                        android:text="Truoc"
-                        android:textAllCaps="false"
-                        android:textColor="@color/text_primary"
-                        android:textSize="13sp"
-                        app:backgroundTint="@null" />
-
-                    <TextView
-                        android:id="@+id/txt_home_page_info"
-                        android:layout_width="0dp"
-                        android:layout_height="match_parent"
-                        android:layout_weight="1"
-                        android:gravity="center"
-                        android:text="Trang 1/1"
-                        android:textColor="@color/text_secondary"
-                        android:textSize="13sp"
-                        android:textStyle="bold" />
-
-                    <Button
-                        android:id="@+id/btn_home_next_page"
-                        android:layout_width="92dp"
-                        android:layout_height="36dp"
-                        android:background="@drawable/bg_chip"
-                        android:backgroundTint="@null"
-                        android:minWidth="0dp"
-                        android:paddingStart="10dp"
-                        android:paddingEnd="10dp"
-                        android:text="Sau"
-                        android:textAllCaps="false"
-                        android:textColor="@color/text_primary"
-                        android:textSize="13sp"
-                        app:backgroundTint="@null" />
-
-                </LinearLayout>
-
-            </LinearLayout>
-
-        </androidx.core.widget.NestedScrollView>
+            android:layout_weight="1" />
 
         <LinearLayout
             android:layout_width="match_parent"

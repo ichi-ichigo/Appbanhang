@@ -26,7 +26,7 @@
             android:id="@+id/txt_order_status"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Đang xử lý"
+            android:text="@string/item_order_processing"
             android:textColor="@color/primary"
             android:textSize="13sp"
             android:textStyle="bold" />
@@ -38,7 +38,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="6dp"
-        android:text="Ngày đặt"
+        android:text="@string/item_order_date"
         android:textColor="@color/text_secondary"
         android:textSize="13sp" />
 
@@ -47,7 +47,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
-        android:text="Thanh toán"
+        android:text="@string/item_order_payment"
         android:textColor="@color/text_secondary"
         android:textSize="13sp" />
 
@@ -67,7 +67,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
-        android:text="Dat hang - Xac nhan - Dang giao - Da giao"
+        android:text="@string/item_order_progress"
         android:textColor="@color/primary"
         android:textSize="12sp"
         android:textStyle="bold" />
@@ -86,7 +86,7 @@
             android:id="@+id/txt_order_address"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Dia chi giao hang"
+            android:text="@string/item_order_address"
             android:textColor="@color/text_primary"
             android:textSize="13sp" />
 
@@ -95,7 +95,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
-            android:text="Tam tinh / phi ship / giam gia"
+            android:text="@string/item_order_summary"
             android:textColor="@color/text_secondary"
             android:textSize="13sp" />
 
@@ -104,7 +104,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:text="San pham trong don"
+            android:text="@string/item_order_products"
             android:textColor="@color/text_primary"
             android:textSize="13sp" />
 

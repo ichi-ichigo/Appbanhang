@@ -1,0 +1,137 @@
+<resources>
+    <string name="app_name">Smarteshop</string>
+
+    <string name="user_avatar">User Avatar</string>
+    <string name="shoe_image">Shoe Image</string>
+    <string name="product_image">Product Image</string>
+    <string name="product_thumbnail">Product Thumbnail</string>
+    <string name="shopping_cart">Shopping Cart</string>
+
+    <string name="nav_home">Home</string>
+    <string name="nav_search">Search</string>
+    <string name="nav_cart">Cart</string>
+    <string name="nav_wishlist">Wishlist</string>
+    <string name="nav_account">Account</string>
+    <string name="favorite">Favorite</string>
+    <string name="back">Back</string>
+    <string name="rating">Rating</string>
+
+    <string name="login_title">Login</string>
+    <string name="login_email">Email</string>
+    <string name="login_email_hint">Enter your email</string>
+    <string name="login_password">Password</string>
+    <string name="login_password_hint">Enter password</string>
+    <string name="login_remember_me">Remember me</string>
+    <string name="login_forgot_password">Forgot password?</string>
+    <string name="login_button">Login</string>
+    <string name="login_or">OR</string>
+    <string name="login_google">Login with Google</string>
+    <string name="login_facebook">Login with Facebook</string>
+    <string name="login_no_account">No account yet?</string>
+    <string name="login_sign_up">Sign Up</string>
+
+    <string name="register_title">Register Account</string>
+    <string name="register_full_name">Full Name</string>
+    <string name="register_full_name_hint">Enter full name</string>
+    <string name="register_email">Email</string>
+    <string name="register_email_hint">Enter email</string>
+    <string name="register_phone">Phone Number</string>
+    <string name="register_phone_hint">Enter phone number</string>
+    <string name="register_password">Password</string>
+    <string name="register_password_hint">Enter password</string>
+    <string name="register_confirm_password">Confirm Password</string>
+    <string name="register_confirm_password_hint">Confirm password</string>
+    <string name="register_terms">I agree with</string>
+    <string name="register_terms_link">Terms and Services</string>
+    <string name="register_button">Register</string>
+    <string name="register_have_account">Already have an account?</string>
+    <string name="register_login">Login</string>
+    <string name="register_back">Back</string>
+
+    <!-- Settings / Language -->
+    <string name="settings_language">Language</string>
+    <string name="settings_version">App version: 1.0</string>
+    <string name="settings_sync_info">Product, cart, order, and voucher data is synced with Firebase.</string>
+
+    <!-- Account Info screens -->
+    <string name="screen_voucher">Voucher Codes</string>
+    <string name="screen_address">Shipping Address</string>
+    <string name="screen_faq">FAQ</string>
+    <string name="screen_support">Customer Service</string>
+    <string name="screen_settings">Settings</string>
+    <string name="screen_terms">Terms of Service</string>
+    <string name="screen_info">Information</string>
+
+    <string name="content_address">Shipping address will be entered at checkout. You can update your address each time you place an order.</string>
+    <string name="content_faq">1. How to place an order?\nSelect a product, add to cart, and proceed to checkout.\n\n2. Will my cart disappear when I close the app?\nNo, your cart is saved under your account on Firebase.\n\n3. Where is the order status updated?\nOrder status is read from Firebase and changes according to admin actions.</string>
+    <string name="content_support">Hotline: 1900 0000\nEmail: support@smarteshop.local\nSupport hours: 8:00 AM – 9:00 PM daily.</string>
+    <string name="content_terms">By creating a Smarteshop account, you agree to provide accurate information, keep your password secure, and use the app only for legitimate shopping purposes.\n\nOrders will be processed based on the shipping information you enter at checkout. Voucher codes may change over time.</string>
+    <string name="content_default">Smarteshop Information</string>
+
+    <!-- Voucher -->
+    <string name="loading_vouchers">Loading voucher codes from Firebase…</string>
+    <string name="no_vouchers">No available voucher codes.</string>
+    <string name="active_vouchers">Active voucher codes:</string>
+    <string name="voucher_expiry">Expires:</string>
+    <string name="voucher_load_error">Unable to load voucher codes.</string>
+    <string name="discount">Discount</string>
+    <string name="min_order">min. order</string>
+    <string name="max_discount">max.</string>
+
+    <!-- Account -->
+    <string name="account_title">Account</string>
+    <string name="account_default_name">User</string>
+    <string name="account_edit_profile">Edit profile</string>
+    <string name="account_orders">Orders</string>
+    <string name="account_delivered">Delivered</string>
+    <string name="account_processing">Processing</string>
+    <string name="account_my_orders">My Orders</string>
+    <string name="account_admin">🛡️ Admin Dashboard</string>
+    <string name="account_voucher">Voucher Codes</string>
+    <string name="account_shipping">Shipping Address</string>
+    <string name="account_faq">FAQ</string>
+    <string name="account_customer_service">Customer Service</string>
+    <string name="account_settings">Settings</string>
+    <string name="account_logout">Logout</string>
+    <string name="account_please_login">Please log in</string>
+    <string name="account_not_logged_in">Not logged in</string>
+    <string name="account_login_to_view">Log in to view information</string>
+
+    <!-- OrderHistoryActivity strings -->
+    <string name="order_history_load_error">Failed to load orders from Firebase: %1$s</string>
+    <string name="order_subtotal">Subtotal</string>
+    <string name="order_shipping_fee">Shipping Fee</string>
+    <string name="order_discount">Discount</string>
+    <string name="order_promo_code">Promo Code</string>
+    <string name="order_none">None</string>
+    <string name="order_not_available">Not available</string>
+    <string name="order_items_header">Products in order:</string>
+    <string name="order_no_detail_data">No detailed data available</string>
+    <string name="order_timeline_cancelled">Ordered -&gt; Cancelled</string>
+    <string name="order_timeline_delivered">Ordered -&gt; Confirmed -&gt; Shipping -&gt; Delivered</string>
+    <string name="order_timeline_shipped">Ordered -&gt; Confirmed -&gt; Shipping</string>
+    <string name="order_timeline_confirmed">Ordered -&gt; Confirmed</string>
+    <string name="order_timeline_pending">Ordered -&gt; Awaiting Confirmation</string>
+    <string name="search_hint">🔍 Search shoes, brands…</string>
+    <string name="search_matching_products">Matching products: %1$d</string>
+    <string name="search_filter_all">All</string>
+    <string name="search_page_format">Page %1$d/%2$d</string>
+    <string name="search_loading_products">Loading products…</string>
+    <string name="search_no_products">No products found</string>
+    <string name="sort_default">Default</string>
+    <string name="sort_low_high">Price: Low to High</string>
+    <string name="sort_high_low">Price: High to Low</string>
+    <string name="home_prev">Prev</string>
+    <string name="home_next">Next</string>
+    <string name="home_page_info">Page %1$d/%2$d</string>
+    <string name="wishlist_added">Added to wishlist</string>
+    <string name="wishlist_removed">Removed from wishlist</string>
+    <string name="search_load_error">Failed to load products: %1$s</string>
+    <string name="widget_products_count">products</string>
+    <string name="widget_product_singular">product</string>
+    <string name="cart_empty_message">Your cart is empty</string>
+    <string name="widget_no_orders">No orders</string>
+    <string name="widget_no_vouchers">No active vouchers</string>
+    <string name="widget_vouchers_format">%1$d vouchers available</string>
+    <string name="widget_open_app">Open App</string>
+</resources>

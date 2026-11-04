@@ -1,0 +1,101 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    // ==================== HELPER FUNCTIONS ====================
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function role() {
+      return isSignedIn() && request.auth.token.keys().hasAll(['role'])
+        ? request.auth.token.role
+        : 'customer';
+    }
+
+    function isAdmin() {
+      return role() in ['admin', 'super_admin'];
+    }
+
+    function canManageInventory() {
+      return role() in ['inventory_manager', 'admin', 'super_admin'];
+    }
+
+    function canManageMarketing() {
+      return role() in ['marketing', 'admin', 'super_admin'];
+    }
+
+    // Kiểm tra file upload có phải ảnh không.
+    function isImage() {
+      return request.resource.contentType.matches('image/.*');
+    }
+
+    // Kiểm tra file upload có phải ảnh hoặc video không.
+    function isImageOrVideo() {
+      return request.resource.contentType.matches('image/.*')
+          || request.resource.contentType.matches('video/.*');
+    }
+
+    // ==================== PRODUCT MEDIA ====================
+    // inventory_manager/admin upload ảnh sản phẩm.
+    // Public đọc để hiển thị trong app.
+    // Giới hạn 20MB, chỉ ảnh.
+    match /products/{allPaths=**} {
+      allow read: if true;
+      allow write: if canManageInventory()
+                   && isImage()
+                   && request.resource.size <= 20 * 1024 * 1024;
+    }
+
+    // ==================== BANNER MEDIA ====================
+    // marketing/admin upload banner.
+    // Public đọc.
+    // Giới hạn 10MB, chỉ ảnh.
+    match /banners/{allPaths=**} {
+      allow read: if true;
+      allow write: if canManageMarketing()
+                   && isImage()
+                   && request.resource.size <= 10 * 1024 * 1024;
+    }
+
+    // ==================== USER AVATARS ====================
+    // Chỉ owner upload avatar của chính mình.
+    // Public đọc.
+    // Giới hạn 5MB, chỉ ảnh.
+    match /avatars/{uid}/{fileName} {
+      allow read: if true;
+      allow write: if isSignedIn()
+                   && request.auth.uid == uid
+                   && isImage()
+                   && request.resource.size <= 5 * 1024 * 1024;
+    }
+
+    // ==================== REVIEW MEDIA ====================
+    // Customer đã đăng nhập upload ảnh/video review của mình.
+    // Public đọc (sau khi moderator duyệt).
+    // Giới hạn 50MB, ảnh hoặc video.
+    match /reviews/{uid}/{reviewId}/{fileName} {
+      allow read: if true;
+      allow write: if isSignedIn()
+                   && request.auth.uid == uid
+                   && isImageOrVideo()
+                   && request.resource.size <= 50 * 1024 * 1024;
+      allow delete: if isSignedIn() && request.auth.uid == uid;
+    }
+
+    // ==================== IMPORT/EXPORT REPORTS ====================
+    // Chỉ admin tải báo cáo; admin upload file import.
+    // Giới hạn 50MB.
+    match /reports/{allPaths=**} {
+      allow read: if isAdmin();
+      allow write: if isAdmin()
+                   && request.resource.size <= 50 * 1024 * 1024;
+    }
+
+    // Từ chối mặc định tất cả path khác.
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

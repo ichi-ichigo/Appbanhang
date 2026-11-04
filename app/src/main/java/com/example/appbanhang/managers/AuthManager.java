@@ -158,4 +158,12 @@ public class AuthManager {
 
     public void loginWithProvider(String provider) {
     }
+
+    public void updateCurrentUser(AuthCallback callback) {
+        if (currentUser == null) { callback.onError("Not logged in"); return; }
+        FirebaseHelper.getFirestore().collection("users").document(FirebaseHelper.getAuth().getUid()).set(currentUser, com.google.firebase.firestore.SetOptions.merge())
+                .addOnSuccessListener(aVoid -> callback.onSuccess(currentUser))
+                .addOnFailureListener(e -> callback.onError(e.getMessage()));
+    }
+
 }

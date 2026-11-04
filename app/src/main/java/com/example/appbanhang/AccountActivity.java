@@ -11,6 +11,8 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.app.AlertDialog;
+import com.example.appbanhang.utils.LocaleHelper;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -18,6 +20,8 @@ import androidx.core.view.WindowInsetsCompat;
 import com.example.appbanhang.database.DatabaseHelper;
 import com.example.appbanhang.firebase.FirebaseHelper;
 import com.example.appbanhang.managers.AuthManager;
+import com.example.appbanhang.managers.AdminAccessManager;
+import android.view.View;
 import com.example.appbanhang.managers.ImageManager;
 import com.example.appbanhang.models.User;
 import com.google.firebase.auth.FirebaseUser;
@@ -26,7 +30,7 @@ import com.google.firebase.firestore.DocumentSnapshot;
 import java.text.Normalizer;
 import java.util.Locale;
 
-public class AccountActivity extends AppCompatActivity {
+public class AccountActivity extends BaseActivity {
 
     private ImageView btnEditProfile;
     private Button btnLogout;
@@ -37,6 +41,7 @@ public class AccountActivity extends AppCompatActivity {
     private LinearLayout menuFaq;
     private LinearLayout menuCustomerService;
     private LinearLayout menuSettings;
+    private LinearLayout menuAdmin;
     private TextView tvAccountName;
     private TextView tvAccountEmail;
     private TextView tvOrdersCount;
@@ -59,6 +64,7 @@ public class AccountActivity extends AppCompatActivity {
         initializeViews();
         initializeManagers();
         displayUserInfo();
+        checkAdminAccess();
         setupListeners();
     }
 
@@ -67,6 +73,7 @@ public class AccountActivity extends AppCompatActivity {
         super.onResume();
         if (authManager != null && authManager.isLoggedIn()) {
             displayUserInfo();
+        checkAdminAccess();
         }
     }
 
@@ -81,6 +88,7 @@ public class AccountActivity extends AppCompatActivity {
         menuFaq = findViewById(R.id.menu_faq);
         menuCustomerService = findViewById(R.id.menu_customer_service);
         menuSettings = findViewById(R.id.menu_settings);
+        menuAdmin = findViewById(R.id.menu_admin);
         tvAccountName = findViewById(R.id.txt_account_name);
         tvAccountEmail = findViewById(R.id.txt_account_email);
         tvOrdersCount = findViewById(R.id.txt_orders_count);
@@ -128,10 +136,11 @@ public class AccountActivity extends AppCompatActivity {
         menuMyOrders.setOnClickListener(v ->
                 startActivity(new Intent(AccountActivity.this, OrderHistoryActivity.class)));
         menuVoucher.setOnClickListener(v -> openInfoScreen("voucher"));
-        menuShippingAddress.setOnClickListener(v -> openInfoScreen("address"));
+        menuShippingAddress.setOnClickListener(v -> startActivity(new Intent(AccountActivity.this, AddressListActivity.class)));
         menuFaq.setOnClickListener(v -> openInfoScreen("faq"));
         menuCustomerService.setOnClickListener(v -> openInfoScreen("support"));
-        menuSettings.setOnClickListener(v -> openInfoScreen("settings"));
+        menuSettings.setOnClickListener(v -> showLanguageDialog());
+        menuAdmin.setOnClickListener(v -> startActivity(new Intent(AccountActivity.this, AdminDashboardActivity.class)));
         btnLogout.setOnClickListener(v -> handleLogout());
     }
 
@@ -227,4 +236,36 @@ public class AccountActivity extends AppCompatActivity {
         startActivity(intent);
         finish();
     }
+
+    private void checkAdminAccess() {
+        AdminAccessManager.checkAdminAccess(isAdmin -> {
+            if (isAdmin && menuAdmin != null) {
+                menuAdmin.setVisibility(View.VISIBLE);
+            }
+        });
+    }
+
+
+    private void showLanguageDialog() {
+        String[] languages = {"Tiếng Việt", "English"};
+        String currentLang = LocaleHelper.getLanguage(this);
+        int checkedItem = "en".equals(currentLang) ? 1 : 0;
+
+        new AlertDialog.Builder(this)
+                .setTitle("Cài đặt ngôn ngữ")
+                .setSingleChoiceItems(languages, checkedItem, (dialog, which) -> {
+                    String selectedLang = which == 0 ? "vi" : "en";
+                    if (!selectedLang.equals(currentLang)) {
+                        LocaleHelper.setLocale(AccountActivity.this, selectedLang);
+                        Intent intent = new Intent(AccountActivity.this, MainActivity.class);
+                        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                        startActivity(intent);
+                        finish();
+                    }
+                    dialog.dismiss();
+                })
+                .create()
+                .show();
+    }
+
 }

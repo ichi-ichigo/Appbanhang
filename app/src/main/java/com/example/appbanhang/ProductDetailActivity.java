@@ -36,7 +36,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
-public class ProductDetailActivity extends AppCompatActivity {
+public class ProductDetailActivity extends BaseActivity {
 
     private ImageView imgProductMain;
     private TextView tvProductName, tvProductCategory, tvProductPrice, tvProductDescription, tvProductRating;

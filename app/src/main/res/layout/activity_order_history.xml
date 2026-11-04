@@ -31,7 +31,7 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:gravity="center"
-            android:text="Đơn hàng của tôi"
+            android:text="@string/order_history_title"
             android:textColor="@color/text_primary"
             android:textSize="18sp"
             android:textStyle="bold" />
@@ -61,7 +61,7 @@
         android:layout_width="match_parent"
         android:layout_height="120dp"
         android:gravity="center"
-        android:text="Dang tai don hang..."
+        android:text="@string/order_history_loading"
         android:textColor="@color/text_secondary"
         android:visibility="gone" />
 
@@ -70,7 +70,7 @@
         android:layout_width="match_parent"
         android:layout_height="120dp"
         android:gravity="center"
-        android:text="Bạn chưa có đơn hàng nào"
+        android:text="@string/order_history_empty"
         android:textColor="@color/text_secondary"
         android:visibility="gone" />
 

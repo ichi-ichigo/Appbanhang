@@ -12,7 +12,7 @@ import com.example.appbanhang.managers.AuthManager;
 import com.example.appbanhang.managers.CartManager;
 import com.example.appbanhang.managers.WishlistManager;
 
-public class SplashActivity extends AppCompatActivity {
+public class SplashActivity extends BaseActivity {
     public static final String PREFS_NAME = "smarteshop_prefs";
     public static final String KEY_REMEMBERED_EMAIL = "remembered_email";
 

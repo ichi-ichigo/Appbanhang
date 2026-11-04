@@ -3,8 +3,11 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
 
     <application
+        android:name=".SmarteshopApp"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
@@ -13,7 +16,12 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.Appbanhang">
-        
+
+
+        <meta-data
+            android:name="com.google.android.geo.API_KEY"
+            android:value="AIzaSyATESyuuDy0IMV2CVMP4zVRZw9UpJSKRrw" />
+
         <!-- Splash Activity (Entry Point) -->
         <activity
             android:name=".SplashActivity"
@@ -23,7 +31,7 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        
+
         <!-- Login & Register -->
         <activity
             android:name=".LoginActivity"
@@ -32,20 +40,58 @@
         <activity
             android:name=".ForgotPasswordActivity"
             android:exported="true" />
-        
+
         <activity
             android:name=".RegisterActivity"
             android:exported="true" />
-        
+
         <!-- Main -->
         <activity
             android:name=".MainActivity"
             android:exported="true" />
 
+        <!-- ==================== ADMIN AREA ==================== -->
+        <activity
+            android:name=".AdminDashboardActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".AdminOrderListActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".AdminOrderDetailActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".AdminProductListActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".AdminProductDetailActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".AdminVoucherListActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".AdminVoucherDetailActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".AdminAuditLogListActivity"
+            android:exported="false" />
+
+        <!-- ==================== CUSTOMER AREA ==================== -->
+        <activity
+            android:name=".MyOrderDetailActivity"
+            android:exported="false" />
+
         <activity
             android:name=".SearchActivity"
             android:exported="true" />
-        
+
         <!-- Product Details -->
         <activity
             android:name=".ProductDetailActivity"
@@ -54,22 +100,22 @@
         <activity
             android:name=".AddToCartActivity"
             android:exported="true" />
-        
+
         <!-- Cart -->
         <activity
             android:name=".CartActivity"
             android:exported="true" />
-        
+
         <!-- Billing Address -->
         <activity
             android:name=".BillingAddressActivity"
             android:exported="true" />
-        
+
         <!-- Payment -->
         <activity
             android:name=".PaymentActivity"
             android:exported="true" />
-        
+
         <!-- Order Success -->
         <activity
             android:name=".OrderSuccessActivity"
@@ -78,12 +124,12 @@
         <activity
             android:name=".OrderHistoryActivity"
             android:exported="true" />
-        
+
         <!-- Wishlist -->
         <activity
             android:name=".WishlistActivity"
             android:exported="true" />
-        
+
         <!-- Account -->
         <activity
             android:name=".AccountActivity"
@@ -96,7 +142,26 @@
         <activity
             android:name=".AccountInfoActivity"
             android:exported="true" />
-        
+
+        <!-- ==================== HOME SCREEN WIDGET ==================== -->
+        <receiver
+            android:name=".CartWidget"
+            android:exported="true"
+            android:label="SmartEShop Widget">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/cart_widget_info" />
+        </receiver>
+
+        <!-- Address & Map -->
+        <activity android:name=".AddressListActivity" android:exported="false" />
+        <activity android:name=".EditAddressActivity" android:exported="false" />
+        <activity android:name=".MapPickerActivity" android:exported="false" />
+
+        <activity android:name=".AdminUserListActivity" android:exported="false" />
     </application>
 
 </manifest>

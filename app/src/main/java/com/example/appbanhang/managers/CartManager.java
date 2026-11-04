@@ -1,5 +1,7 @@
 package com.example.appbanhang.managers;
 
+import com.example.appbanhang.CartWidget;
+import com.example.appbanhang.SmarteshopApp;
 import com.example.appbanhang.database.DatabaseHelper;
 import com.example.appbanhang.firebase.FirebaseHelper;
 import com.example.appbanhang.models.CartItem;
@@ -204,6 +206,7 @@ public class CartManager {
         subtotal = 0;
         discount = 0;
         appliedPromoCode = "";
+        updateWidgetCart();
     }
 
     public List<CartItem> getCartItems() {
@@ -265,6 +268,17 @@ public class CartManager {
         subtotal = 0;
         for (CartItem item : cartItems) {
             subtotal += item.getTotalPrice();
+        }
+        updateWidgetCart();
+    }
+
+    private void updateWidgetCart() {
+        try {
+            SmarteshopApp app = SmarteshopApp.getInstance();
+            if (app != null) {
+                CartWidget.saveCartCount(app, getTotalItemsQuantity());
+            }
+        } catch (Exception ignored) {
         }
     }
 

@@ -10,7 +10,7 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-public class OrderSuccessActivity extends AppCompatActivity {
+public class OrderSuccessActivity extends BaseActivity {
 
     private Button btnContinueShopping;
 

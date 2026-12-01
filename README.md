@@ -24,8 +24,18 @@ Android → Node bridge → Java PC/SC → JCIDE Standard 3.0.5 → MemberCardAp
 
 Thư mục SmartCard là source chính được Gradle sử dụng trực tiếp. Applet không chứa giao diện; giao diện chạy trên Android. Thẻ có PIN 6 chữ số, hồ sơ AES/HMAC, chữ ký RSA-2048, ví, điểm thành viên và khóa/mở thẻ.
 
+## Tải dự án
+
+```powershell
+git clone https://github.com/ichi-ichigo/Appbanhang.git
+cd Appbanhang
+```
+
+Nhánh mặc định `main` đã có `SmartCard/javacard`; không cần chuyển sang nhánh khác. Trong thư mục này có source applet, solution JCIDE, worker PC/SC và bridge.
+
 ## Chuẩn bị
 
+- Máy tính Windows 10/11 cho launcher PowerShell và simulator JAVACOS/JCIDE.
 - Android Studio/Android SDK và JDK 21 cho build Gradle.
 - JavaCardKit/JCIDE, Java Card SDK 3.0.5 và JDK 8 để converter tạo CAP. Script mặc định tìm SDK tại `C:\JavaCardKit\SDK`.
 - Node.js 24 trở lên.
@@ -43,10 +53,10 @@ npm --prefix SmartCard/javacard/bridge ci
 
 APK sinh tại `app/build/outputs/apk/debug/app-debug.apk`. Cài bằng Android Studio hoặc `adb install -r`.
 
-Sau đó cắm điện thoại, mở khóa, cho phép gỡ lỗi USB và nhấp đúp [RUN_SIMULATOR.bat](RUN_SIMULATOR.bat). Script build host/CAP, chuẩn bị GlobalPlatformPro, mở JCIDE và ghép nối USB. Giữ JCIDE và máy tính chạy, mở app → **Tài khoản → Thẻ thành viên**. Khi cần cài đặt tùy chỉnh, xem tham số ở [start-javacard-bridge.ps1](SmartCard/scripts/start-javacard-bridge.ps1).
+Sau đó cắm điện thoại, mở khóa, cho phép gỡ lỗi USB và nhấp đúp [RUN_SIMULATOR.bat](RUN_SIMULATOR.bat). Script build host/CAP, chuẩn bị GlobalPlatformPro, mở JCIDE và ghép nối USB. Giữ JCIDE và máy tính chạy, mở app → **Tài khoản → Thẻ thành viên**. Đăng ký/đăng nhập tài khoản; nếu chưa có thẻ, chọn **Phát hành thẻ** và tạo PIN ngay trên điện thoại. Khi cần cài đặt tùy chỉnh, xem tham số ở [start-javacard-bridge.ps1](SmartCard/scripts/start-javacard-bridge.ps1).
 
 Bridge dùng Firebase Auth/Firestore của project trong cấu hình; các Cloud Functions Smart Card cũ không phải runtime thẻ JCIDE hiện tại. Có thể xem và đặt breakpoint trực tiếp ở source applet trong JCIDE. Nếu debugger đang dừng APDU, nhấn F5 để tiếp tục.
 
-Hồ sơ native hiện tối đa 1.024 byte UTF-8. Dữ liệu thẻ và khóa được tạo riêng trong `SmartCard/javacard/state/`; Git không chứa thẻ của người dùng. Không xóa thư mục trạng thái khi muốn giữ thẻ qua lần khởi động.
+Hồ sơ native hiện tối đa 1.024 byte UTF-8. Dữ liệu thẻ và khóa được tạo riêng trong `SmartCard/javacard/state/`; Git không chứa thẻ của người dùng. Clone mới không khôi phục khóa/thẻ đã có chỉ từ Firestore. Người demo mới nên dùng tài khoản mới để phát hành thẻ; muốn dùng lại thẻ hiện có trên máy khác thì chuyển riêng toàn bộ thư mục trạng thái và giữ bí mật, không đưa lên Git. Không xóa thư mục trạng thái khi muốn giữ thẻ qua lần khởi động.
 
 Bản source này giữ các file cần để build/chạy. Test, fixture, báo cáo lỗi, log, dữ liệu cá nhân, công cụ chẩn đoán, dependency đã tải và sản phẩm build được giữ ngoài nhánh này. Các dependency được khôi phục bằng Gradle/npm; GP.jar được script tải từ release chính thức và kiểm SHA-256.

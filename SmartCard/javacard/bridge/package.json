@@ -1,0 +1,15 @@
+{
+  "name": "smarteshop-javacard-bridge",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Loopback Android bridge to the genuine MemberCard Java Card Applet",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node server.cjs"
+  },
+  "dependencies": {
+    "firebase-admin": "^14.5.1"
+  }
+}

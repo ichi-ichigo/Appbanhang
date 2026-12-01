@@ -17,7 +17,6 @@ android {
         versionCode = 1
         versionName = "1.0"
 
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     buildTypes {
@@ -33,9 +32,16 @@ android {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
+    sourceSets {
+        getByName("main") {
+            java.srcDir(rootProject.file("SmartCard/android-source/src/main/java"))
+            res.srcDir(rootProject.file("SmartCard/android-source/src/main/res"))
+        }
+    }
 }
 
 dependencies {
+    implementation("com.google.code.gson:gson:2.11.0")
     implementation(libs.activity.ktx)
     implementation(libs.appcompat)
     implementation(libs.constraintlayout)
@@ -64,11 +70,11 @@ dependencies {
     
     // Animations
     implementation(libs.lottie)
+
+    // Generate and scan standard QR codes entirely on-device.
+    implementation("com.google.zxing:core:3.5.3")
+    implementation("com.journeyapps:zxing-android-embedded:4.3.0")
     
-    // Testing
-    testImplementation(libs.junit)
-    androidTestImplementation(libs.espresso.core)
-    androidTestImplementation(libs.ext.junit)
 }
 
 tasks.withType<JavaCompile> {

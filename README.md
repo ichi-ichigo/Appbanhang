@@ -1,137 +1,52 @@
-# Ứng Dụng Bán Giày - Smarteshop
+# Smarteshop — Smart Card Java Card
 
-## 📱 Giới Thiệu
-Đây là một ứng dụng di động Android bán giày thể thao với giao diện đẹp, chức năng đầy đủ và trải nghiệm mua sắm mượt mà.
+Mã nguồn ứng dụng Android và chức năng thẻ thành viên chạy bằng applet trên simulator JCIDE.
 
-## ✨ Tính Năng Chính
-
-### 1. **Trang Chủ (Home)**
-- Hiển thị sản phẩm nổi bật
-- Danh mục thương hiệu
-- Banner quảng cáo
-- Lưới sản phẩm 2 cột
-
-### 2. **Chi Tiết Sản Phẩm**
-- Ảnh sản phẩm lớn + thumbnail
-- Thông tin giá & mô tả
-- Lựa chọn kích cỡ
-- Chức năng yêu thích
-
-### 3. **Giỏ Hàng**
-- Danh sách sản phẩm
-- Chỉnh sửa số lượng
-- Tính tổng tiền tự động
-- Mã promo
-
-### 4. **Thanh Toán**
-- Nhập địa chỉ giao hàng
-- Chọn phương thức thanh toán (Online Banking, Thẻ, PayPal)
-- Xác nhận đơn hàng
-
-### 5. **Danh Sách Yêu Thích**
-- Lưu sản phẩm yêu thích
-- Mua nhanh từ wishlist
-
-### 6. **Tài Khoản Người Dùng**
-- Thông tin cá nhân
-- Lịch sử đơn hàng
-- Địa chỉ giao hàng
-- Hỗ trợ khách hàng
-
-## 🛠️ Công Nghệ Sử Dụng
-
-- **Ngôn ngữ**: Java/Kotlin
-- **Layout**: XML
-- **Framework**: Android Native
-- **API**: RESTful
-- **Database**: Firebase/SQLite (tuỳ chọn)
-
-## 📁 Cấu Trúc Thư Mục
-
-```
-app/src/main/
-├── java/com/example/appbanhang/
-│   ├── MainActivity.java          # Màn hình chính
-│   └── ...
-├── res/
-│   ├── layout/
-│   │   ├── activity_main.xml              # Trang chủ
-│   │   ├── activity_splash.xml            # Splash screen
-│   │   ├── activity_product_detail.xml    # Chi tiết sản phẩm
-│   │   ├── activity_add_to_cart.xml       # Thêm vào giỏ
-│   │   ├── activity_cart.xml              # Giỏ hàng
-│   │   ├── activity_wishlist.xml          # Danh sách yêu thích
-│   │   ├── activity_billing_address.xml   # Địa chỉ thanh toán
-│   │   ├── activity_payment.xml           # Phương thức thanh toán
-│   │   ├── activity_order_success.xml     # Đơn hàng thành công
-│   │   ├── activity_account.xml           # Tài khoản người dùng
-│   │   ├── item_product.xml               # Item sản phẩm
-│   │   ├── item_cart.xml                  # Item giỏ hàng
-│   │   └── item_wishlist.xml              # Item yêu thích
-│   ├── drawable/
-│   │   ├── button_brand_style.xml         # Style nút thương hiệu
-│   │   ├── button_size_style.xml          # Style nút kích cỡ
-│   │   ├── button_favorite_style.xml      # Style nút yêu thích
-│   │   ├── button_delete_style.xml        # Style nút xóa
-│   │   ├── button_buy_style.xml           # Style nút mua
-│   │   └── edittext_style.xml             # Style input
-│   └── values/
-│       └── strings.xml                    # String resources
+```text
+Android → Node bridge → Java PC/SC → JCIDE Standard 3.0.5 → MemberCardApplet
+                 ↕
+       Firebase Authentication / Firestore
 ```
 
-## 🎨 Màu Sắc & Design
+## Source chính
 
-| Tên Màu | Mã Màu | Sử Dụng |
-|---------|--------|--------|
-| Cyan/Teal | #00BCD4 | Màu chính (banner, nút) |
-| Purple | #8E24AA | Màu phụ |
-| Trắng | #FFFFFF | Nền & thẻ |
-| Đen | #1A1A1A | Nút chính, text |
-| Xám | #999999 | Text phụ |
-| Đỏ | #FF6B6B | Giá, cảnh báo |
+| Đường dẫn | Chức năng |
+|---|---|
+| [SmartCard/android-source/src/main](SmartCard/android-source/src/main) | Giao diện thẻ, QR, PIN, hồ sơ, ví và kết nối bridge trong app Android. |
+| [SmartCard/javacard/applet/src/com/smarteshop/card](SmartCard/javacard/applet/src/com/smarteshop/card) | 8 lớp applet: APDU, PIN, AES/HMAC, RSA, ví, quản trị và checkpoint. |
+| [MemberCard.jcsln](SmartCard/javacard/applet/MemberCard.jcsln) | Solution để mở source applet bằng JCIDE. |
+| [RuntimeWorker.java](SmartCard/javacard/src/main/java/com/smarteshop/bridge/RuntimeWorker.java) | Worker Java kết nối PC/SC tới virtual reader của JCIDE. |
+| [SmartCard/javacard/bridge](SmartCard/javacard/bridge) | API, xử lý nghiệp vụ, checkpoint mã hóa và đồng bộ Firestore. |
+| [SmartCard/scripts](SmartCard/scripts) | Chuẩn bị công cụ, build CAP, bật simulator/bridge, ghép nối và dừng bridge. |
+| [SmartCard/firestore.rules](SmartCard/firestore.rules) | Quy tắc dữ liệu thẻ, giao dịch và quyền truy cập. |
+| [app/src/main](app/src/main) | Phần ứng dụng bán hàng dùng chung với chức năng thẻ. |
+| [functions](functions), [web-admin](web-admin) | Backend và giao diện quản trị của ứng dụng bán hàng. |
 
-## 🚀 Cách Bắt Đầu
+Thư mục SmartCard là source chính được Gradle sử dụng trực tiếp. Applet không chứa giao diện; giao diện chạy trên Android. Thẻ có PIN 6 chữ số, hồ sơ AES/HMAC, chữ ký RSA-2048, ví, điểm thành viên và khóa/mở thẻ.
 
-### 1. Clone/Tải Dự Án
-```bash
-git clone <repository>
-cd Appbanhang
+## Chuẩn bị
+
+- Android Studio/Android SDK và JDK 21 cho build Gradle.
+- JavaCardKit/JCIDE, Java Card SDK 3.0.5 và JDK 8 để converter tạo CAP. Script mặc định tìm SDK tại `C:\JavaCardKit\SDK`.
+- Node.js 24 trở lên.
+- Virtual PC/SC driver của JAVACOS. Trong JCIDE bật **Tool → IDE Options → Run/Debug → Configuration → Enable PCSC Interface**, chọn **Standard 3.0.5**.
+- Điện thoại cho phép gỡ lỗi USB. Không cần NFC vì app kết nối simulator qua bridge.
+
+## Build và chạy
+
+Mở thư mục gốc bằng Android Studio. Tại PowerShell trong thư mục gốc:
+
+```powershell
+npm --prefix SmartCard/javacard/bridge ci
+.\gradlew.bat :app:assembleDebug
 ```
 
-### 2. Mở Trong Android Studio
-- File → Open → Chọn thư mục Appbanhang
+APK sinh tại `app/build/outputs/apk/debug/app-debug.apk`. Cài bằng Android Studio hoặc `adb install -r`.
 
-### 3. Build & Run
-- Click **Run** hoặc **Shift + F10**
-- Chọn emulator hoặc thiết bị kết nối
+Sau đó cắm điện thoại, mở khóa, cho phép gỡ lỗi USB và nhấp đúp [RUN_SIMULATOR.bat](RUN_SIMULATOR.bat). Script build host/CAP, chuẩn bị GlobalPlatformPro, mở JCIDE và ghép nối USB. Giữ JCIDE và máy tính chạy, mở app → **Tài khoản → Thẻ thành viên**. Khi cần cài đặt tùy chỉnh, xem tham số ở [start-javacard-bridge.ps1](SmartCard/scripts/start-javacard-bridge.ps1).
 
-## 📝 Ghi Chú Phát Triển
+Bridge dùng Firebase Auth/Firestore của project trong cấu hình; các Cloud Functions Smart Card cũ không phải runtime thẻ JCIDE hiện tại. Có thể xem và đặt breakpoint trực tiếp ở source applet trong JCIDE. Nếu debugger đang dừng APDU, nhấn F5 để tiếp tục.
 
-### Layout Principles
-- Responsive design cho tất cả kích cỡ màn hình
-- ScrollView cho nội dung dài
-- RecyclerView cho danh sách
-- Bottom navigation cho điều hướng chính
+Hồ sơ native hiện tối đa 1.024 byte UTF-8. Dữ liệu thẻ và khóa được tạo riêng trong `SmartCard/javacard/state/`; Git không chứa thẻ của người dùng. Không xóa thư mục trạng thái khi muốn giữ thẻ qua lần khởi động.
 
-### Naming Conventions
-- Activity: `activity_*.xml`
-- Item layouts: `item_*.xml`
-- Drawable styles: `*_style.xml`
-- Tất cả text dùng Vietnamese (Tiếng Việt)
-
-### Tiếp Theo
-1. Tạo Activity Java classes
-2. Kết nối RecyclerView Adapters
-3. Tích hợp API/Database
-4. Tạo Data Models
-5. Thêm Logic & Navigation
-
-## 📞 Liên Hệ & Hỗ Trợ
-
-Xem file **PLAN.md** để xem chi tiết kế hoạch phát triển và trạng thái dự án.
-
----
-**Ngôn Ngữ**: Tiếng Việt  
-**Platform**: Android  
-**API Level**: 24+  
-**Target Version**: Android 12+
+Bản source này giữ các file cần để build/chạy. Test, fixture, báo cáo lỗi, log, dữ liệu cá nhân, công cụ chẩn đoán, dependency đã tải và sản phẩm build được giữ ngoài nhánh này. Các dependency được khôi phục bằng Gradle/npm; GP.jar được script tải từ release chính thức và kiểm SHA-256.

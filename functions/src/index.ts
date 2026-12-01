@@ -3,6 +3,13 @@ import {getAuth} from "firebase-admin/auth";
 import {FieldValue, getFirestore, Timestamp} from "firebase-admin/firestore";
 import {HttpsError, onCall} from "firebase-functions/v2/https";
 import {onSchedule} from "firebase-functions/v2/scheduler";
+import {
+  createPublicKey,
+  pbkdf2Sync,
+  randomBytes,
+  timingSafeEqual,
+  verify as verifyRsaSignature,
+} from "node:crypto";
 
 initializeApp();
 
@@ -760,6 +767,400 @@ export const setStaffRole = onCall({region: REGION}, async (request) => {
   ]);
 
   return {uid, role};
+});
+
+// ==================== VIRTUAL SMART CARD ====================
+
+const CARD_STATUS_ACTIVE = "ACTIVE";
+const CARD_STATUS_BLOCKED = "BLOCKED";
+const CARD_PIN_LENGTH = 6;
+const CARD_PIN_MAX_ATTEMPTS = 3;
+const CARD_PIN_KDF_ITERATIONS = 210000;
+const CARD_AES_KDF_ITERATIONS = 210000;
+const LEGACY_CARD_KDF_ITERATIONS = 10000;
+const CARD_PIN_HASH_BYTES = 32;
+const CARD_PIN_SALT_BYTES = 16;
+const CARD_TRANSACTION_TYPES = new Set(["TOP_UP", "PAYMENT"]);
+const CARD_MAX_TRANSACTION_AMOUNT = 1_000_000_000;
+const CARD_SIGNATURE_MAX_AGE_MS = 5 * 60 * 1000;
+
+function canManageVirtualCards(role: string): boolean {
+  return role === ADMIN || role === SUPER_ADMIN;
+}
+
+function requireString(value: unknown, fieldName: string, maxLength = 4096): string {
+  if (typeof value !== "string") {
+    throw new HttpsError("invalid-argument", `${fieldName} không hợp lệ.`);
+  }
+  const normalized = value.trim();
+  if (!normalized || normalized.length > maxLength) {
+    throw new HttpsError("invalid-argument", `${fieldName} không hợp lệ.`);
+  }
+  return normalized;
+}
+
+function requireCardPin(value: unknown, fieldName = "PIN"): string {
+  const pin = requireString(value, fieldName, CARD_PIN_LENGTH);
+  if (!new RegExp(`^\\d{${CARD_PIN_LENGTH}}$`).test(pin)) {
+    throw new HttpsError("invalid-argument", `${fieldName} phải gồm đúng ${CARD_PIN_LENGTH} chữ số.`);
+  }
+  return pin;
+}
+
+function requireWholePositiveAmount(value: unknown): number {
+  if (typeof value !== "number" || !Number.isSafeInteger(value) || value <= 0 || value > CARD_MAX_TRANSACTION_AMOUNT) {
+    throw new HttpsError("invalid-argument", "Số tiền giao dịch không hợp lệ.");
+  }
+  return value;
+}
+
+function createCardPinVerifier(pin: string): {pinHash: string; pinSalt: string; pinKdfIterations: number} {
+  const salt = randomBytes(CARD_PIN_SALT_BYTES);
+  const hash = pbkdf2Sync(pin, salt, CARD_PIN_KDF_ITERATIONS, CARD_PIN_HASH_BYTES, "sha256");
+  return {
+    pinHash: hash.toString("base64"),
+    pinSalt: salt.toString("base64"),
+    pinKdfIterations: CARD_PIN_KDF_ITERATIONS,
+  };
+}
+
+function isCardPinValid(pin: string, card: Record<string, unknown>): boolean {
+  const hash = typeof card.pinHash === "string" ? card.pinHash : "";
+  const salt = typeof card.pinSalt === "string" ? card.pinSalt : "";
+  const iterations = typeof card.pinKdfIterations === "number"
+    ? card.pinKdfIterations
+    : LEGACY_CARD_KDF_ITERATIONS;
+  if (!hash || !salt) return false;
+  if (!Number.isSafeInteger(iterations) || iterations < LEGACY_CARD_KDF_ITERATIONS || iterations > 1_000_000) return false;
+
+  try {
+    const expected = Buffer.from(hash, "base64");
+    const derived = pbkdf2Sync(pin, Buffer.from(salt, "base64"), iterations, CARD_PIN_HASH_BYTES, "sha256");
+    return expected.length === derived.length && timingSafeEqual(expected, derived);
+  } catch {
+    return false;
+  }
+}
+
+function cardPinFailureUpdate(card: Record<string, unknown>): {
+  update: Record<string, unknown>;
+  remainingAttempts: number;
+  blocked: boolean;
+} {
+  const previousAttempts = typeof card.failedAttempts === "number" ? card.failedAttempts : 0;
+  const maxAttempts = typeof card.maxAttempts === "number" ? card.maxAttempts : CARD_PIN_MAX_ATTEMPTS;
+  const failedAttempts = previousAttempts + 1;
+  const blocked = failedAttempts >= maxAttempts;
+  return {
+    update: {
+      failedAttempts,
+      updatedAt: FieldValue.serverTimestamp(),
+      ...(blocked ? {status: CARD_STATUS_BLOCKED, lockedAt: FieldValue.serverTimestamp()} : {}),
+    },
+    remainingAttempts: Math.max(0, maxAttempts - failedAttempts),
+    blocked,
+  };
+}
+
+function cardTransactionCanonicalData(
+  transactionId: string,
+  cardId: string,
+  type: string,
+  amount: number,
+  timestamp: number,
+  orderId: string,
+): string {
+  return `${transactionId}|${cardId}|${type}|${amount}|${timestamp}|${orderId}`;
+}
+
+function verifyCardTransactionSignature(
+  publicKeyBase64: unknown,
+  signatureBase64: string,
+  canonicalData: string,
+): boolean {
+  if (typeof publicKeyBase64 !== "string" || !publicKeyBase64) return false;
+  try {
+    const publicKey = createPublicKey({
+      key: Buffer.from(publicKeyBase64, "base64"),
+      format: "der",
+      type: "spki",
+    });
+    return verifyRsaSignature(
+      "RSA-SHA256",
+      Buffer.from(canonicalData, "utf8"),
+      publicKey,
+      Buffer.from(signatureBase64, "base64"),
+    );
+  } catch {
+    return false;
+  }
+}
+
+function memberTierForPoints(points: number): string {
+  if (points >= 1000) return "PLATINUM";
+  if (points >= 500) return "GOLD";
+  if (points >= 200) return "SILVER";
+  return "STANDARD";
+}
+
+/** Creates a card server-side; direct Firestore writes for cards are denied. */
+export const issueVirtualCard = onCall({region: REGION}, async (request) => {
+  requireSignedIn(request.auth?.token);
+  const data = requireObject(request.data);
+  const uid = request.auth!.uid;
+  const cardId = requireString(data.cardId, "Mã thẻ", 64);
+  const holderName = requireString(data.holderName, "Tên chủ thẻ", 120);
+  const pin = requireCardPin(data.pin);
+  const rsaPublicKey = requireString(data.rsaPublicKey, "Khóa công khai", 8192);
+  const encryptedProfile = requireString(data.encryptedProfile, "Hồ sơ mã hóa", 32768);
+  const aesNonce = requireString(data.aesNonce, "AES nonce", 256);
+  const aesSalt = requireString(data.aesSalt, "AES salt", 256);
+  const aesKdfIterations = data.aesKdfIterations;
+
+  if (aesKdfIterations !== CARD_AES_KDF_ITERATIONS) {
+    throw new HttpsError("invalid-argument", "Tham số KDF AES không hợp lệ.");
+  }
+
+  if (!/^CARD-[A-F0-9]{24}$/.test(cardId)) {
+    throw new HttpsError("invalid-argument", "Mã thẻ không đúng định dạng.");
+  }
+  try {
+    createPublicKey({key: Buffer.from(rsaPublicKey, "base64"), format: "der", type: "spki"});
+  } catch {
+    throw new HttpsError("invalid-argument", "Khóa công khai RSA không hợp lệ.");
+  }
+
+  const cardRef = db.collection("virtual_cards").doc(cardId);
+  await db.runTransaction(async (transaction) => {
+    const existing = await transaction.get(cardRef);
+    if (existing.exists) {
+      throw new HttpsError("already-exists", "Mã thẻ đã tồn tại, vui lòng thử lại.");
+    }
+    const verifier = createCardPinVerifier(pin);
+    transaction.create(cardRef, {
+      cardId,
+      customerId: uid,
+      customerName: holderName,
+      status: CARD_STATUS_ACTIVE,
+      memberTier: "STANDARD",
+      balance: 0,
+      rewardPoints: 0,
+      ...verifier,
+      failedAttempts: 0,
+      maxAttempts: CARD_PIN_MAX_ATTEMPTS,
+      lockedAt: 0,
+      rsaPublicKey,
+      encryptedProfile,
+      aesNonce,
+      aesSalt,
+      aesKdfIterations,
+      issuedAt: FieldValue.serverTimestamp(),
+      updatedAt: FieldValue.serverTimestamp(),
+    });
+  });
+  return {cardId};
+});
+
+/** Validates a PIN and persists failed-attempt state in the same server-side transaction. */
+export const verifyVirtualCardPin = onCall({region: REGION}, async (request) => {
+  requireSignedIn(request.auth?.token);
+  const data = requireObject(request.data);
+  const uid = request.auth!.uid;
+  const cardId = requireString(data.cardId, "Mã thẻ", 64);
+  const pin = requireCardPin(data.pin);
+  const cardRef = db.collection("virtual_cards").doc(cardId);
+
+  return db.runTransaction(async (transaction) => {
+    const snapshot = await transaction.get(cardRef);
+    if (!snapshot.exists) throw new HttpsError("not-found", "Không tìm thấy thẻ.");
+    const card = snapshot.data()!;
+    if (card.customerId !== uid) throw new HttpsError("permission-denied", "Bạn không sở hữu thẻ này.");
+    if (card.status === CARD_STATUS_BLOCKED) return {valid: false, blocked: true, remainingAttempts: 0};
+    if (card.status !== CARD_STATUS_ACTIVE) return {valid: false, blocked: false, remainingAttempts: 0};
+
+    if (!isCardPinValid(pin, card)) {
+      const failure = cardPinFailureUpdate(card);
+      transaction.update(cardRef, failure.update);
+      return {valid: false, blocked: failure.blocked, remainingAttempts: failure.remainingAttempts};
+    }
+
+    transaction.update(cardRef, {failedAttempts: 0, updatedAt: FieldValue.serverTimestamp()});
+    return {valid: true, blocked: false, remainingAttempts: CARD_PIN_MAX_ATTEMPTS};
+  });
+});
+
+/** Changes verifier and AES payload together only after the current PIN is valid. */
+export const changeVirtualCardPin = onCall({region: REGION}, async (request) => {
+  requireSignedIn(request.auth?.token);
+  const data = requireObject(request.data);
+  const uid = request.auth!.uid;
+  const cardId = requireString(data.cardId, "Mã thẻ", 64);
+  const oldPin = requireCardPin(data.oldPin, "PIN hiện tại");
+  const newPin = requireCardPin(data.newPin, "PIN mới");
+  if (oldPin === newPin) throw new HttpsError("invalid-argument", "PIN mới phải khác PIN hiện tại.");
+
+  const encryptedProfile = requireString(data.encryptedProfile, "Hồ sơ mã hóa", 32768);
+  const aesNonce = requireString(data.aesNonce, "AES nonce", 256);
+  const aesSalt = requireString(data.aesSalt, "AES salt", 256);
+  const aesKdfIterations = data.aesKdfIterations;
+  if (aesKdfIterations !== CARD_AES_KDF_ITERATIONS) {
+    throw new HttpsError("invalid-argument", "Tham số KDF AES không hợp lệ.");
+  }
+  const cardRef = db.collection("virtual_cards").doc(cardId);
+
+  return db.runTransaction(async (transaction) => {
+    const snapshot = await transaction.get(cardRef);
+    if (!snapshot.exists) throw new HttpsError("not-found", "Không tìm thấy thẻ.");
+    const card = snapshot.data()!;
+    if (card.customerId !== uid) throw new HttpsError("permission-denied", "Bạn không sở hữu thẻ này.");
+    if (card.status === CARD_STATUS_BLOCKED) return {changed: false, blocked: true, remainingAttempts: 0};
+    if (card.status !== CARD_STATUS_ACTIVE) return {changed: false, blocked: false, remainingAttempts: 0};
+
+    if (!isCardPinValid(oldPin, card)) {
+      const failure = cardPinFailureUpdate(card);
+      transaction.update(cardRef, failure.update);
+      return {changed: false, blocked: failure.blocked, remainingAttempts: failure.remainingAttempts};
+    }
+
+    transaction.update(cardRef, {
+      ...createCardPinVerifier(newPin),
+      encryptedProfile,
+      aesNonce,
+      aesSalt,
+      aesKdfIterations,
+      failedAttempts: 0,
+      updatedAt: FieldValue.serverTimestamp(),
+    });
+    return {changed: true, blocked: false, remainingAttempts: CARD_PIN_MAX_ATTEMPTS};
+  });
+});
+
+/** Applies a signed top-up or payment after server-side PIN verification and balance checks. */
+export const processVirtualCardTransaction = onCall({region: REGION}, async (request) => {
+  requireSignedIn(request.auth?.token);
+  const data = requireObject(request.data);
+  const uid = request.auth!.uid;
+  const cardId = requireString(data.cardId, "Mã thẻ", 64);
+  const pin = requireCardPin(data.pin);
+  const transactionId = requireString(data.transactionId, "Mã giao dịch", 64);
+  const type = requireString(data.type, "Loại giao dịch", 32);
+  const amount = requireWholePositiveAmount(data.amount);
+  const orderId = typeof data.orderId === "string" ? data.orderId.trim() : "";
+  const timestamp = data.timestamp;
+  const signature = requireString(data.signature, "Chữ ký RSA", 8192);
+
+  if (!/^TX-[A-F0-9]{24}$/.test(transactionId) || !CARD_TRANSACTION_TYPES.has(type)) {
+    throw new HttpsError("invalid-argument", "Mã hoặc loại giao dịch không hợp lệ.");
+  }
+  if (type === "PAYMENT" && !orderId) {
+    throw new HttpsError("invalid-argument", "Thanh toán phải có mã đơn hàng.");
+  }
+  if (typeof timestamp !== "number" || !Number.isSafeInteger(timestamp)
+      || Math.abs(Date.now() - timestamp) > CARD_SIGNATURE_MAX_AGE_MS) {
+    throw new HttpsError("invalid-argument", "Chữ ký giao dịch đã hết hạn hoặc thời gian không hợp lệ.");
+  }
+
+  const canonicalData = cardTransactionCanonicalData(transactionId, cardId, type, amount, timestamp, orderId);
+  const cardRef = db.collection("virtual_cards").doc(cardId);
+  const transactionRef = db.collection("card_transactions").doc(transactionId);
+
+  return db.runTransaction(async (transaction) => {
+    const [cardSnapshot, existingTransaction] = await Promise.all([
+      transaction.get(cardRef),
+      transaction.get(transactionRef),
+    ]);
+    if (!cardSnapshot.exists) throw new HttpsError("not-found", "Không tìm thấy thẻ.");
+    const card = cardSnapshot.data()!;
+    if (card.customerId !== uid) throw new HttpsError("permission-denied", "Bạn không sở hữu thẻ này.");
+
+    if (existingTransaction.exists) {
+      const previous = existingTransaction.data()!;
+      const sameRequest = previous.cardId === cardId
+        && previous.customerId === uid
+        && previous.type === type
+        && previous.amount === amount
+        && (previous.orderId ?? "") === orderId;
+      if (!sameRequest) throw new HttpsError("already-exists", "Mã giao dịch đã được dùng cho yêu cầu khác.");
+      return {transactionId, alreadyProcessed: true};
+    }
+
+    if (card.status === CARD_STATUS_BLOCKED) throw new HttpsError("failed-precondition", "Thẻ đã bị khóa.");
+    if (card.status !== CARD_STATUS_ACTIVE) throw new HttpsError("failed-precondition", "Thẻ không ở trạng thái hoạt động.");
+    if (!isCardPinValid(pin, card)) {
+      const failure = cardPinFailureUpdate(card);
+      transaction.update(cardRef, failure.update);
+      return {transactionId: "", alreadyProcessed: false, pinValid: false, blocked: failure.blocked, remainingAttempts: failure.remainingAttempts};
+    }
+    if (!verifyCardTransactionSignature(card.rsaPublicKey, signature, canonicalData)) {
+      throw new HttpsError("permission-denied", "Chữ ký RSA giao dịch không hợp lệ.");
+    }
+
+    const balanceBefore = typeof card.balance === "number" ? card.balance : 0;
+    if (!Number.isSafeInteger(balanceBefore) || balanceBefore < 0) {
+      throw new HttpsError("failed-precondition", "Số dư thẻ không hợp lệ.");
+    }
+    if (type === "PAYMENT" && balanceBefore < amount) {
+      throw new HttpsError("failed-precondition", "Số dư không đủ.");
+    }
+
+    const balanceAfter = type === "TOP_UP" ? balanceBefore + amount : balanceBefore - amount;
+    if (!Number.isSafeInteger(balanceAfter) || balanceAfter < 0) {
+      throw new HttpsError("invalid-argument", "Số dư sau giao dịch không hợp lệ.");
+    }
+    const rewardPoints = typeof card.rewardPoints === "number" ? card.rewardPoints : 0;
+    const updatedPoints = type === "PAYMENT" ? rewardPoints + Math.floor(amount / 10000) : rewardPoints;
+    transaction.update(cardRef, {
+      balance: balanceAfter,
+      rewardPoints: updatedPoints,
+      memberTier: memberTierForPoints(updatedPoints),
+      failedAttempts: 0,
+      updatedAt: FieldValue.serverTimestamp(),
+    });
+    transaction.create(transactionRef, {
+      transactionId,
+      cardId,
+      customerId: uid,
+      type,
+      amount,
+      balanceBefore,
+      balanceAfter,
+      orderId,
+      status: "SUCCESS",
+      signature,
+      signatureTimestamp: timestamp,
+      timestamp,
+      createdAt: FieldValue.serverTimestamp(),
+    });
+    return {transactionId, alreadyProcessed: false, pinValid: true};
+  });
+});
+
+/** Admin-only manual block/unblock. Clients never write card status directly. */
+export const setVirtualCardStatus = onCall({region: REGION}, async (request) => {
+  const role = requireSignedIn(request.auth?.token);
+  if (!canManageVirtualCards(role)) {
+    throw new HttpsError("permission-denied", "Bạn không có quyền quản lý thẻ.");
+  }
+  const data = requireObject(request.data);
+  const cardId = requireString(data.cardId, "Mã thẻ", 64);
+  const status = requireString(data.status, "Trạng thái", 16);
+  if (status !== CARD_STATUS_ACTIVE && status !== CARD_STATUS_BLOCKED) {
+    throw new HttpsError("invalid-argument", "Trạng thái thẻ không hợp lệ.");
+  }
+
+  const cardRef = db.collection("virtual_cards").doc(cardId);
+  const update: Record<string, unknown> = {
+    status,
+    updatedAt: FieldValue.serverTimestamp(),
+  };
+  if (status === CARD_STATUS_ACTIVE) {
+    update.failedAttempts = 0;
+    update.lockedAt = 0;
+  } else {
+    update.lockedAt = FieldValue.serverTimestamp();
+  }
+  await cardRef.update(update);
+  return {cardId, status};
 });
 
 /**

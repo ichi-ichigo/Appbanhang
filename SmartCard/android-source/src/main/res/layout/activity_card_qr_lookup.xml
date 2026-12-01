@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@color/app_bg">
+
+    <androidx.appcompat.widget.Toolbar
+        android:layout_width="match_parent" android:layout_height="?attr/actionBarSize"
+        android:background="@color/surface" android:elevation="2dp">
+        <ImageButton android:id="@+id/btnQrLookupBack"
+            android:layout_width="48dp" android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_arrow_back" android:tint="@color/text_primary"
+            android:contentDescription="@string/back" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="@string/smartcard_qr_lookup_title" android:textSize="18sp"
+            android:textColor="@color/text_primary" android:textStyle="bold" />
+    </androidx.appcompat.widget.Toolbar>
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+        android:fillViewport="true">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="20dp">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="@string/smartcard_qr_lookup_intro" android:textSize="15sp"
+                android:textColor="@color/text_secondary" />
+            <Button android:id="@+id/btnScanMemberQr"
+                android:layout_width="match_parent" android:layout_height="56dp"
+                android:layout_marginTop="16dp" android:text="@string/smartcard_qr_scan"
+                android:backgroundTint="@color/primary" android:textColor="@color/white" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="24dp" android:labelFor="@id/edtQrLookupCardId"
+                android:text="@string/smartcard_qr_manual_label" android:textColor="@color/text_primary" />
+            <EditText android:id="@+id/edtQrLookupCardId"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:minHeight="56dp" android:layout_marginTop="8dp"
+                android:hint="@string/smartcard_qr_card_id_hint" android:inputType="textCapCharacters"
+                android:imeOptions="actionSearch" android:singleLine="true" android:maxLength="128"
+                android:textSize="14sp" android:background="@drawable/edit_text_style" android:padding="12dp"
+                android:importantForAutofill="no" />
+            <Button android:id="@+id/btnLookupMemberCard"
+                android:layout_width="match_parent" android:layout_height="52dp"
+                android:layout_marginTop="8dp" android:text="@string/smartcard_qr_lookup"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton" />
+            <ProgressBar android:id="@+id/progressQrLookup"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_gravity="center" android:layout_marginTop="16dp" android:visibility="gone" />
+            <TextView android:id="@+id/tvQrLookupMessage"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="16dp" android:textSize="15sp"
+                android:accessibilityLiveRegion="polite" android:visibility="gone" />
+            <LinearLayout android:id="@+id/layoutQrLookupResult"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="20dp" android:padding="20dp" android:orientation="vertical"
+                android:background="@drawable/edit_text_style" android:backgroundTint="@color/surface"
+                android:visibility="gone">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="@string/smartcard_qr_found" android:textSize="18sp"
+                    android:textStyle="bold" android:textColor="@color/text_primary" />
+                <TextView android:id="@+id/tvQrLookupCardId"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp" android:textSize="14sp" android:textIsSelectable="true"
+                    android:textColor="@color/text_primary" />
+                <TextView android:id="@+id/tvQrLookupHolder"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp" android:textColor="@color/text_primary" />
+                <TextView android:id="@+id/tvQrLookupStatus"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp" android:textStyle="bold" />
+                <TextView android:id="@+id/tvQrLookupTier"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp" android:textColor="@color/text_secondary" />
+            </LinearLayout>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="24dp" android:text="@string/smartcard_qr_identity_only"
+                android:textColor="@color/text_secondary" android:textSize="13sp" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

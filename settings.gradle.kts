@@ -24,3 +24,5 @@ dependencyResolutionManagement {
 
 rootProject.name = "Appbanhang"
 include(":app")
+include(":javacard")
+project(":javacard").projectDir = file("SmartCard/javacard")

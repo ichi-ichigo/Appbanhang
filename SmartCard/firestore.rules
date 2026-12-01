@@ -1,0 +1,436 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isCardAdmin() {
+      return signedIn()
+        && (request.auth.token.get('email', '') == "admin@gmail.com"
+          || request.auth.token.get('role', '') in ['admin', 'super_admin']);
+    }
+
+    // Classroom software-card simulator on Spark. PIN/RSA are checked in Android,
+    // not by these rules. Rules enforce ownership and atomic simulated accounting.
+    function validCard(d) {
+      return d.keys().hasAll(['cardId', 'customerId', 'customerName', 'status',
+          'memberTier', 'balance', 'rewardPoints', 'pinHash', 'pinSalt',
+          'pinKdfIterations', 'failedAttempts', 'maxAttempts', 'lockedAt',
+          'rsaPublicKey', 'encryptedProfile', 'aesNonce', 'aesSalt',
+          'aesKdfIterations', 'issuedAt', 'updatedAt', 'simulationMode', 'lastTransactionId'])
+        && d.keys().hasOnly(['cardId', 'customerId', 'customerName', 'status',
+          'memberTier', 'balance', 'rewardPoints', 'pinHash', 'pinSalt',
+          'pinKdfIterations', 'failedAttempts', 'maxAttempts', 'lockedAt',
+          'rsaPublicKey', 'encryptedProfile', 'aesNonce', 'aesSalt',
+          'aesKdfIterations', 'issuedAt', 'updatedAt', 'simulationMode', 'lastTransactionId'])
+        && d.simulationMode == true
+        && d.cardId is string && d.cardId.matches('CARD-[A-F0-9]{24}')
+        && d.customerId is string
+        && d.customerName is string && d.customerName.size() > 0 && d.customerName.size() <= 120
+        && d.status in ['ACTIVE', 'BLOCKED', 'REVOKED']
+        && d.balance is int && d.balance >= 0 && d.balance <= 9000000000000
+        && d.rewardPoints is int && d.rewardPoints >= 0 && d.rewardPoints <= 2147483647
+        && d.memberTier in ['STANDARD', 'SILVER', 'GOLD', 'PLATINUM']
+        && d.pinHash is string && d.pinHash.size() == 44
+        && d.pinSalt is string && d.pinSalt.size() == 24
+        && d.pinKdfIterations == 210000 && d.aesKdfIterations == 210000
+        && d.failedAttempts is int && d.failedAttempts >= 0 && d.failedAttempts <= 3
+        && d.maxAttempts == 3 && d.lockedAt is int && d.lockedAt >= 0
+        && d.rsaPublicKey is string && d.rsaPublicKey.size() >= 300 && d.rsaPublicKey.size() <= 1024
+        && d.encryptedProfile is string && d.encryptedProfile.size() >= 24 && d.encryptedProfile.size() <= 32768
+        && d.aesNonce is string && d.aesNonce.size() == 16
+        && d.aesSalt is string && d.aesSalt.size() == 24
+        && d.issuedAt is int && d.issuedAt > 0 && d.updatedAt is int && d.updatedAt >= d.issuedAt
+        && d.lastTransactionId is string;
+    }
+
+    function cardTier(points) {
+      return points >= 1000 ? 'PLATINUM' : points >= 500 ? 'GOLD' : points >= 200 ? 'SILVER' : 'STANDARD';
+    }
+
+    function validLedger(t, id) {
+      return t.keys().hasAll(['transactionId', 'cardId', 'customerId', 'type', 'amount',
+          'balanceBefore', 'balanceAfter', 'orderId', 'status', 'signature', 'note', 'timestamp'])
+        && t.keys().hasOnly(['transactionId', 'cardId', 'customerId', 'type', 'amount',
+          'balanceBefore', 'balanceAfter', 'orderId', 'status', 'signature', 'note', 'timestamp'])
+        && t.transactionId == id && id.matches('TX-[A-F0-9]{24}')
+        && t.type in ['TOP_UP', 'PAYMENT'] && t.status == 'SUCCESS'
+        && t.customerId == request.auth.uid
+        && t.amount is int && t.amount > 0 && t.amount <= 1000000000
+        && t.balanceBefore is int && t.balanceAfter is int && t.balanceAfter >= 0
+        && t.orderId is string && t.orderId.size() <= 200
+        && (t.type == 'TOP_UP' ? t.orderId == '' : t.orderId.size() > 0)
+        && t.signature is string && t.signature.size() >= 128 && t.signature.size() <= 1024
+        && t.note is string && t.note.size() <= 300
+        && t.timestamp is int && t.timestamp >= request.time.toMillis() - 300000
+        && t.timestamp <= request.time.toMillis() + 300000
+        && (t.type == 'TOP_UP' || matchingCardOrder(t));
+    }
+
+    function matchingCardOrder(t) {
+      let path = /databases/$(database)/documents/orders/$(t.orderId);
+      let order = getAfter(path).data;
+      return !exists(path)
+        && order.orderDocId == t.orderId && order.userUid == t.customerId
+        && order.paymentMethodCode == 'SMART_CARD' && order.paymentStatus == 'PAID'
+        && order.smartCardId == t.cardId && order.cardTransactionId == t.transactionId
+        && order.totalAmount == t.amount
+        && order.items is list && order.items.size() > 0
+        && order.smartCardCheckoutFingerprint is string && order.smartCardCheckoutFingerprint.size() == 64;
+    }
+
+    function linkedWallet(old, next, t, id) {
+      return validLedger(t, id)
+        && old.status == 'ACTIVE' && next.status == 'ACTIVE'
+        && t.cardId == old.cardId && t.customerId == old.customerId
+        && next.lastTransactionId == id
+        && t.balanceBefore == old.balance && t.balanceAfter == next.balance
+        && next.balance == (t.type == 'TOP_UP' ? old.balance + t.amount : old.balance - t.amount)
+        && next.rewardPoints == old.rewardPoints + (t.type == 'PAYMENT' ? int(t.amount / 100000) : 0)
+        && next.memberTier == cardTier(next.rewardPoints)
+        && next.failedAttempts == 0 && next.updatedAt == t.timestamp;
+    }
+
+    function pinAttempt(old, next) {
+      return old.status == 'ACTIVE'
+        && next.diff(old).affectedKeys().hasOnly(['failedAttempts', 'status', 'lockedAt', 'updatedAt'])
+        && (next.failedAttempts == 0 || next.failedAttempts == old.failedAttempts + 1)
+        && (next.failedAttempts == 3
+          ? next.status == 'BLOCKED' && next.lockedAt > 0
+          : next.status == 'ACTIVE' && next.lockedAt == old.lockedAt);
+    }
+
+    function pinChange(old, next) {
+      return old.status == 'ACTIVE' && next.status == 'ACTIVE' && next.failedAttempts == 0
+        && next.diff(old).affectedKeys().hasOnly(['pinHash', 'pinSalt', 'pinKdfIterations',
+          'encryptedProfile', 'aesNonce', 'aesSalt', 'aesKdfIterations', 'failedAttempts', 'updatedAt', 'customerName'])
+        && next.customerName == 'Thành viên'
+        && next.pinHash != old.pinHash && next.pinSalt != old.pinSalt
+        && next.aesSalt != old.aesSalt && next.aesNonce != old.aesNonce
+        && next.encryptedProfile != old.encryptedProfile;
+    }
+
+    function profileUpdate(old, next) {
+      return old.status == 'ACTIVE' && next.status == 'ACTIVE' && next.failedAttempts == 0
+        && next.diff(old).affectedKeys().hasOnly(['encryptedProfile', 'aesNonce', 'aesSalt',
+          'aesKdfIterations', 'customerName', 'failedAttempts', 'updatedAt'])
+        && next.customerName == 'Thành viên'
+        && next.aesNonce != old.aesNonce && next.encryptedProfile != old.encryptedProfile;
+    }
+
+    function walletUpdate(old, next) {
+      let id = next.lastTransactionId;
+      let path = /databases/$(database)/documents/card_transactions/$(id);
+      return id != '' && id != old.lastTransactionId && !exists(path)
+        && next.diff(old).affectedKeys().hasOnly(['balance', 'rewardPoints', 'memberTier',
+          'lastTransactionId', 'failedAttempts', 'updatedAt'])
+        && linkedWallet(old, next, getAfter(path).data, id);
+    }
+
+    function adminStatusUpdate(old, next) {
+      return isCardAdmin() && old.status != 'REVOKED'
+        && next.diff(old).affectedKeys().hasOnly(['status', 'failedAttempts', 'lockedAt', 'updatedAt'])
+        && next.failedAttempts == 0
+        && (next.status == 'ACTIVE' ? next.lockedAt == 0 : next.lockedAt > 0);
+    }
+
+    // Java Card v1: on-card state is authoritative; these are owner-scoped mirrors.
+    function javaOwner(d) { return signedIn() && d.customerId == request.auth.uid; }
+    function javaCardValid(d, id) {
+      return d.keys().hasOnly(['cardId','customerId','customerName','cardEngine','runtimeEngine','protocolVersion','status','balance','rewardPoints','memberTier','failedAttempts','maxAttempts','pinRevision','cardSequence','profileVersion','rsaPublicKey','keyFingerprint','encryptedProfile','aesSalt','aesNonce','profileMac','profileAlgorithm','pinKdf','issuedAt','updatedAt','lockedAt','lastTransactionId','lastOperationId','predecessorCardId'])
+        && d.cardId == id && id.matches('CARD-[A-F0-9]{24}') && d.customerId is string
+        && d.customerName == 'Thành viên' && d.cardEngine == 'JAVACARD' && d.protocolVersion == 1
+        && d.runtimeEngine in ['JCARDSIM','JCIDE_PCSC'] && d.status in ['ACTIVE','BLOCKED']
+        && d.balance is int && d.balance >= 0 && d.balance <= 9000000000000
+        && d.rewardPoints is int && d.rewardPoints >= 0 && d.rewardPoints <= 2147483647
+        && d.memberTier == cardTier(d.rewardPoints)
+        && d.failedAttempts is int && d.failedAttempts >= 0 && d.failedAttempts <= 3 && d.maxAttempts == 3
+        && d.pinRevision is int && d.pinRevision >= 1 && d.cardSequence is int && d.cardSequence >= 1
+        && d.profileVersion is int && d.profileVersion >= 1
+        && d.rsaPublicKey is string && d.rsaPublicKey.size() >= 300 && d.rsaPublicKey.size() <= 1024
+        && d.keyFingerprint.matches('[a-f0-9]{64}') && d.encryptedProfile is string
+        && d.encryptedProfile.size() >= 24 && d.encryptedProfile.size() <= 32768
+        && d.aesSalt.size() == 24 && d.aesNonce.size() == 24 && d.profileMac.size() == 44
+        && d.profileAlgorithm == 'AES-256-CBC-HMAC-SHA256' && d.pinKdf == 'SHA256-4096-CARD-SECRET'
+        && d.issuedAt is int && d.issuedAt > 0 && d.updatedAt is int && d.updatedAt >= d.issuedAt
+        && d.lockedAt is int && d.lockedAt >= 0 && d.lastTransactionId is string
+        && d.lastOperationId.matches('[a-f0-9]{24}') && d.predecessorCardId is string;
+    }
+    function javaMigrationCarry(d) {
+      let path = /databases/$(database)/documents/java_card_migrations/$(request.auth.uid);
+      let migration = get(path).data;
+      let legacy = get(/databases/$(database)/documents/virtual_cards/$(d.predecessorCardId)).data;
+      return migration.state == 'PREPARED' && migration.legacyCardId == d.predecessorCardId
+        && migration.operationId == d.lastOperationId && migration.balance == d.balance
+        && migration.rewardPoints == d.rewardPoints && legacy.customerId == request.auth.uid
+        && legacy.balance == d.balance && legacy.rewardPoints == d.rewardPoints
+        && getAfter(path).data.state == 'COMPLETED' && getAfter(path).data.newCardId == d.cardId;
+    }
+    function javaStable(old, next) {
+      return next.cardId == old.cardId && next.customerId == old.customerId
+        && next.runtimeEngine == old.runtimeEngine
+        && next.rsaPublicKey == old.rsaPublicKey && next.keyFingerprint == old.keyFingerprint
+        && next.issuedAt == old.issuedAt && next.predecessorCardId == old.predecessorCardId
+        && next.cardSequence > old.cardSequence && next.pinRevision >= old.pinRevision
+        && next.profileVersion >= old.profileVersion;
+    }
+    function javaLedgerValid(t, id) {
+      return t.keys().hasOnly(['transactionId','cardId','customerId','type','amount','balanceBefore','balanceAfter','orderId','status','signature','signedPayload','signatureFormat','cardSequence','note','timestamp'])
+        && t.transactionId == id && id.matches('TX-[A-F0-9]{24}') && javaOwner(t)
+        && t.type in ['TOP_UP','PAYMENT'] && t.status == 'SUCCESS'
+        && t.amount is int && t.amount > 0 && t.amount <= 1000000000
+        && t.balanceBefore is int && t.balanceAfter is int && t.balanceAfter >= 0 && t.balanceAfter <= 9000000000000
+        && t.signature is string && t.signature.size() == 344 && t.signedPayload is string && t.signedPayload.size() >= 136 && t.signedPayload.size() <= 300
+        && t.signatureFormat == 'JAVACARD_RECEIPT_V1' && t.cardSequence is int && t.timestamp is int
+        && (t.type == 'TOP_UP' ? t.orderId == '' && t.balanceAfter == t.balanceBefore + t.amount
+          : t.orderId.matches('[A-Za-z0-9_-]{1,120}') && t.balanceAfter == t.balanceBefore - t.amount);
+    }
+    function javaWallet(old, next) {
+      let ledgerPath = /databases/$(database)/documents/javacard_transactions/$(next.lastTransactionId);
+      let t = getAfter(ledgerPath).data;
+      let intentPath = /databases/$(database)/documents/javacard_operations/$(next.lastOperationId);
+      let intent = getAfter(intentPath).data;
+      return javaOwner(next) && !exists(ledgerPath) && javaLedgerValid(t, next.lastTransactionId)
+        && t.cardId == next.cardId && t.balanceBefore == old.balance && t.balanceAfter == next.balance
+        && t.customerId == next.customerId && t.cardSequence == next.cardSequence
+        && next.rewardPoints == old.rewardPoints + (t.type == 'PAYMENT' ? int(t.amount / 100000) : 0)
+        && next.status == old.status && next.pinRevision == old.pinRevision && next.profileVersion == old.profileVersion
+        && next.diff(old).affectedKeys().hasOnly(['balance','rewardPoints','memberTier','failedAttempts','cardSequence','updatedAt','lastTransactionId','lastOperationId'])
+        && get(intentPath).data.state == 'PREPARED' && intent.state == 'COMPLETED'
+        && intent.customerId == next.customerId && intent.cardId == next.cardId
+        && intent.amount == t.amount && intent.orderId == t.orderId && intent.transactionId == t.transactionId
+        && (t.type == 'TOP_UP' ? intent.kind == 'topUp' : intent.kind == 'pay'
+          && getAfter(/databases/$(database)/documents/orders/$(t.orderId)).data.cardTransactionId == t.transactionId);
+    }
+    match /javacard_owners/{uid} {
+      allow get: if signedIn() && (request.auth.uid == uid || isCardAdmin());
+      allow list: if isCardAdmin();
+      allow create: if signedIn() && uid == request.auth.uid && request.resource.data.keys().hasOnly(['customerId','cardId'])
+        && request.resource.data.customerId == uid && getAfter(/databases/$(database)/documents/javacard_cards/$(request.resource.data.cardId)).data.customerId == uid;
+      allow update, delete: if false;
+    }
+    match /javacard_cards/{cardId} {
+      allow get: if signedIn() && (!exists(/databases/$(database)/documents/javacard_cards/$(cardId)) || javaOwner(resource.data) || isCardAdmin());
+      allow list: if signedIn() && (javaOwner(resource.data) || isCardAdmin());
+      allow create: if javaOwner(request.resource.data) && javaCardValid(request.resource.data, cardId)
+        && !exists(/databases/$(database)/documents/javacard_owners/$(request.auth.uid))
+        && getAfter(/databases/$(database)/documents/javacard_owners/$(request.auth.uid)).data.cardId == cardId
+        && (request.resource.data.predecessorCardId == '' ? request.resource.data.balance == 0 && request.resource.data.rewardPoints == 0 : javaMigrationCarry(request.resource.data));
+      allow update: if signedIn() && javaCardValid(request.resource.data, cardId) && javaStable(resource.data, request.resource.data)
+        && (javaWallet(resource.data, request.resource.data)
+          || (javaOwner(resource.data) && request.resource.data.balance == resource.data.balance
+            && request.resource.data.rewardPoints == resource.data.rewardPoints && request.resource.data.lastTransactionId == resource.data.lastTransactionId
+            && (request.resource.data.status == resource.data.status || request.resource.data.status == 'BLOCKED' && request.resource.data.failedAttempts == 3))
+          || (isCardAdmin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','failedAttempts','lockedAt','updatedAt','cardSequence','lastOperationId']) && request.resource.data.failedAttempts == 0));
+      // Native runtime migration changes metadata only, not the on-card sequence.
+      allow update: if (javaOwner(resource.data) || isCardAdmin())
+        && javaCardValid(request.resource.data, cardId)
+        && resource.data.runtimeEngine == 'JCARDSIM' && request.resource.data.runtimeEngine == 'JCIDE_PCSC'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['runtimeEngine','updatedAt'])
+        && request.resource.data.updatedAt >= resource.data.updatedAt;
+      allow delete: if false;
+    }
+    match /javacard_transactions/{id} {
+      allow get: if signedIn() && (!exists(/databases/$(database)/documents/javacard_transactions/$(id)) || javaOwner(resource.data) || isCardAdmin());
+      allow list: if signedIn() && (javaOwner(resource.data) || isCardAdmin());
+      allow create: if javaLedgerValid(request.resource.data,id)
+        && javaWallet(get(/databases/$(database)/documents/javacard_cards/$(request.resource.data.cardId)).data,
+          getAfter(/databases/$(database)/documents/javacard_cards/$(request.resource.data.cardId)).data);
+      allow update, delete: if false;
+    }
+    match /javacard_operations/{id} {
+      allow get: if signedIn() && (!exists(/databases/$(database)/documents/javacard_operations/$(id)) || javaOwner(resource.data) || isCardAdmin());
+      allow list: if false;
+      allow create: if javaOwner(request.resource.data) && id.matches('[a-f0-9]{24}')
+        && request.resource.data.keys().hasOnly(['customerId','cardId','kind','fingerprint','state','amount','orderId','createdAt'])
+        && request.resource.data.state == 'PREPARED' && request.resource.data.kind in ['topUp','pay']
+        && request.resource.data.fingerprint.matches('[a-f0-9]{64}') && request.resource.data.amount is int
+        && request.resource.data.amount > 0 && request.resource.data.amount <= 1000000000
+        && get(/databases/$(database)/documents/javacard_cards/$(request.resource.data.cardId)).data.customerId == request.auth.uid;
+      allow update: if javaOwner(resource.data) && resource.data.state == 'PREPARED'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['state','transactionId','cardSequence'])
+        && (request.resource.data.state == 'REJECTED' || request.resource.data.state == 'COMPLETED'
+          && getAfter(/databases/$(database)/documents/javacard_transactions/$(request.resource.data.transactionId)).data.cardId == resource.data.cardId
+          && getAfter(/databases/$(database)/documents/javacard_cards/$(resource.data.cardId)).data.lastOperationId == id);
+      allow delete: if false;
+    }
+    match /javacard_checkouts/{orderId} {
+      allow get: if signedIn() && (!exists(/databases/$(database)/documents/javacard_checkouts/$(orderId)) || javaOwner(resource.data) || isCardAdmin());
+      allow list: if false;
+      allow create, update: if javaOwner(request.resource.data)
+        && request.resource.data.keys().hasOnly(['customerId','cardId','operationId','state','amount','fingerprint','createdAt','promoCode'])
+        && (!exists(/databases/$(database)/documents/javacard_checkouts/$(orderId)) || javaOwner(resource.data) && resource.data.state != 'COMPLETED')
+        && getAfter(/databases/$(database)/documents/javacard_operations/$(request.resource.data.operationId)).data.cardId == request.resource.data.cardId
+        && getAfter(/databases/$(database)/documents/javacard_operations/$(request.resource.data.operationId)).data.orderId == orderId
+        && getAfter(/databases/$(database)/documents/javacard_operations/$(request.resource.data.operationId)).data.state == request.resource.data.state;
+      allow delete: if false;
+    }
+    match /java_card_migrations/{uid} {
+      allow get: if signedIn() && (uid == request.auth.uid || isCardAdmin());
+      allow list: if false;
+      allow create: if signedIn() && uid == request.auth.uid && request.resource.data.customerId == uid
+        && request.resource.data.keys().hasOnly(['customerId','legacyCardId','operationId','state','balance','rewardPoints','createdAt'])
+        && request.resource.data.state == 'PREPARED' && request.resource.data.operationId.matches('[a-f0-9]{24}')
+        && !exists(/databases/$(database)/documents/javacard_owners/$(uid))
+        && get(/databases/$(database)/documents/virtual_cards/$(request.resource.data.legacyCardId)).data.customerId == uid
+        && get(/databases/$(database)/documents/virtual_cards/$(request.resource.data.legacyCardId)).data.status == 'ACTIVE'
+        && get(/databases/$(database)/documents/virtual_cards/$(request.resource.data.legacyCardId)).data.balance == request.resource.data.balance
+        && get(/databases/$(database)/documents/virtual_cards/$(request.resource.data.legacyCardId)).data.rewardPoints == request.resource.data.rewardPoints;
+      allow update: if signedIn() && uid == request.auth.uid && resource.data.state == 'PREPARED'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['state','newCardId','completedAt'])
+        && request.resource.data.state == 'COMPLETED'
+        && getAfter(/databases/$(database)/documents/javacard_owners/$(uid)).data.cardId == request.resource.data.newCardId;
+      allow delete: if false;
+    }
+    function legacyNotMigrating(uid) {
+      return !exists(/databases/$(database)/documents/java_card_migrations/$(uid));
+    }
+    match /java_card_migration_attempts/{id} {
+      allow get: if signedIn() && (!exists(/databases/$(database)/documents/java_card_migration_attempts/$(id)) || javaOwner(resource.data) || isCardAdmin());
+      allow list: if false;
+      allow create: if javaOwner(request.resource.data)
+        && request.resource.data.keys().hasOnly(['customerId','legacyCardId','operationId','failedAttempts','status','state','createdAt'])
+        && request.resource.data.operationId == id && id.matches('[a-f0-9]{24}') && request.resource.data.state == 'REJECTED'
+        && get(/databases/$(database)/documents/virtual_cards/$(request.resource.data.legacyCardId)).data.customerId == request.auth.uid
+        && get(/databases/$(database)/documents/virtual_cards/$(request.resource.data.legacyCardId)).data.failedAttempts + 1 == request.resource.data.failedAttempts
+        && getAfter(/databases/$(database)/documents/virtual_cards/$(request.resource.data.legacyCardId)).data.failedAttempts == request.resource.data.failedAttempts
+        && getAfter(/databases/$(database)/documents/virtual_cards/$(request.resource.data.legacyCardId)).data.status == request.resource.data.status;
+      allow update, delete: if false;
+    }
+    function legacyMigrationPinAttempt(old, next) {
+      return javaOwner(old) && old.status == 'ACTIVE'
+        && next.diff(old).affectedKeys().hasOnly(['failedAttempts','status','lockedAt','updatedAt'])
+        && next.failedAttempts == old.failedAttempts + 1 && next.failedAttempts <= 3
+        && next.status == (next.failedAttempts == 3 ? 'BLOCKED' : 'ACTIVE')
+        && next.updatedAt is int && next.updatedAt >= old.updatedAt
+        && (next.failedAttempts == 3 ? next.lockedAt > 0 : next.lockedAt == old.lockedAt);
+    }
+
+    match /virtual_card_owners/{uid} {
+      allow get: if signedIn() && (request.auth.uid == uid || isCardAdmin());
+      allow list: if isCardAdmin();
+      allow create: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['customerId', 'cardId'])
+        && request.resource.data.customerId == uid
+        && getAfter(/databases/$(database)/documents/virtual_cards/$(request.resource.data.cardId)).data.customerId == uid;
+      allow update, delete: if false;
+    }
+
+    match /virtual_cards/{cardId} {
+      allow get: if signedIn() && (!exists(/databases/$(database)/documents/virtual_cards/$(cardId))
+        || resource.data.customerId == request.auth.uid || isCardAdmin());
+      allow list: if isCardAdmin()
+        || (signedIn() && request.query.limit <= 1
+          && resource.data.customerId == request.auth.uid);
+      allow create: if signedIn() && validCard(request.resource.data)
+        && request.resource.data.cardId == cardId && request.resource.data.customerId == request.auth.uid
+        && request.resource.data.customerName == 'Thành viên'
+        && request.resource.data.status == 'ACTIVE' && request.resource.data.balance == 0
+        && request.resource.data.rewardPoints == 0 && request.resource.data.memberTier == 'STANDARD'
+        && request.resource.data.failedAttempts == 0 && request.resource.data.lockedAt == 0
+        && request.resource.data.lastTransactionId == ''
+        && getAfter(/databases/$(database)/documents/virtual_card_owners/$(request.auth.uid)).data.cardId == cardId;
+      allow update: if signedIn() && legacyNotMigrating(resource.data.customerId) && validCard(request.resource.data)
+        && request.resource.data.cardId == resource.data.cardId
+        && request.resource.data.customerId == resource.data.customerId
+        && request.resource.data.rsaPublicKey == resource.data.rsaPublicKey
+        && request.resource.data.issuedAt == resource.data.issuedAt
+        && ((resource.data.customerId == request.auth.uid
+            && (pinAttempt(resource.data, request.resource.data)
+              || pinChange(resource.data, request.resource.data)
+              || profileUpdate(resource.data, request.resource.data)
+              || walletUpdate(resource.data, request.resource.data)))
+          || adminStatusUpdate(resource.data, request.resource.data));
+      allow update: if signedIn() && legacyNotMigrating(resource.data.customerId)
+        && (legacyMigrationPinAttempt(resource.data,request.resource.data)
+          || (request.resource.data.status in ['ACTIVE','BLOCKED'] && adminStatusUpdate(resource.data,request.resource.data)));
+      allow delete: if false;
+    }
+
+    match /card_transactions/{transactionId} {
+      allow get: if signedIn() && (!exists(/databases/$(database)/documents/card_transactions/$(transactionId))
+        || resource.data.customerId == request.auth.uid || isCardAdmin());
+      allow list: if signedIn()
+        && (resource.data.customerId == request.auth.uid || isCardAdmin());
+      allow create: if signedIn() && validLedger(request.resource.data, transactionId)
+        && get(/databases/$(database)/documents/virtual_cards/$(request.resource.data.cardId)).data.simulationMode == true
+        && linkedWallet(
+          get(/databases/$(database)/documents/virtual_cards/$(request.resource.data.cardId)).data,
+          getAfter(/databases/$(database)/documents/virtual_cards/$(request.resource.data.cardId)).data,
+          request.resource.data, transactionId);
+      allow update, delete: if false;
+    }
+
+    // 1. GIO HANG (cart) - BAO MAT CAO:
+    // Chi user dang dang nhap moi duoc xem va sua gio hang cua chinh ho.
+    match /cart/{userId}/items/{document=**} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // 2. NGUOI DUNG (users) - BAO MAT VUA:
+    // App: Chi user tu sua thong tin cua minh.
+    // Admin: Mo quyen read de trang Admin thong ke danh sach khach hang.
+    match /users/{userId} {
+      allow read: if true;
+      allow write: if request.auth != null && request.auth.uid == userId;
+      allow update, delete: if true;
+    }
+
+    // 3. DON HANG (orders):
+    // App: Bat buoc dang nhap moi duoc dat hang.
+    // Admin: Tam mo read/update/delete de web Admin duyet don.
+    match /orders/{document=**} {
+      allow create: if signedIn()
+        && (!(request.resource.data.get('paymentMethodCode', '') in ['SMART_CARD','JAVA_CARD'])
+          || (request.resource.data.get('paymentMethodCode', '') == 'SMART_CARD' && request.resource.data.userUid == request.auth.uid
+            && request.path == /databases/$(database)/documents/orders/$(request.resource.data.orderDocId)
+            && !exists(/databases/$(database)/documents/card_transactions/$(request.resource.data.cardTransactionId))
+            && getAfter(/databases/$(database)/documents/card_transactions/$(request.resource.data.cardTransactionId)).data.orderId == request.resource.data.orderDocId
+            && getAfter(/databases/$(database)/documents/card_transactions/$(request.resource.data.cardTransactionId)).data.amount == request.resource.data.totalAmount)
+          || (request.resource.data.get('paymentMethodCode', '') == 'JAVA_CARD' && request.resource.data.userUid == request.auth.uid
+            && request.path == /databases/$(database)/documents/orders/$(request.resource.data.orderDocId)
+            && !exists(/databases/$(database)/documents/javacard_transactions/$(request.resource.data.cardTransactionId))
+            && getAfter(/databases/$(database)/documents/javacard_transactions/$(request.resource.data.cardTransactionId)).data.orderId == request.resource.data.orderDocId
+            && getAfter(/databases/$(database)/documents/javacard_transactions/$(request.resource.data.cardTransactionId)).data.customerId == request.auth.uid
+            && getAfter(/databases/$(database)/documents/javacard_transactions/$(request.resource.data.cardTransactionId)).data.cardId == request.resource.data.smartCardId
+            && getAfter(/databases/$(database)/documents/javacard_transactions/$(request.resource.data.cardTransactionId)).data.amount == request.resource.data.totalAmount));
+      allow read: if true;
+      allow update: if (!(resource.data.get('paymentMethodCode', '') in ['SMART_CARD','JAVA_CARD'])
+          && !(request.resource.data.get('paymentMethodCode', '') in ['SMART_CARD','JAVA_CARD']))
+        || (signedIn()
+          && (isCardAdmin() || request.auth.token.get('role', '') == 'staff')
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(
+            ['orderStatus', 'status', 'updatedAt', 'confirmedAt', 'shippedAt', 'deliveredAt', 'trackingCode', 'note']));
+      allow delete: if !(resource.data.get('paymentMethodCode', '') in ['SMART_CARD','JAVA_CARD']);
+    }
+
+    // Fallback neu collection bi tao nham ten "oders".
+    match /oders/{document=**} {
+      allow create: if request.auth != null;
+      allow read, update, delete: if true;
+    }
+
+    // 4. SAN PHAM (products):
+    // App: Ai cung xem duoc san pham.
+    // Admin: Mo write de them/sua/xoa san pham tu trang web.
+    match /products/{document=**} {
+      allow read, write: if true;
+    }
+
+    // 5. VOUCHER (vouchers):
+    // Admin: Mo read/write de tao/sua/xoa voucher tu web-admin.
+    // Collection se tu xuat hien khi web-admin ghi document dau tien.
+    match /vouchers/{document=**} {
+      allow read, write: if true;
+    }
+
+    // 6. QUANG CAO (banners):
+    // Bat ky ai cung xem duoc anh bia quang cao tren trang chu App.
+    match /banners/{document=**} {
+      allow read: if true;
+      allow write: if true;
+    }
+  }
+}

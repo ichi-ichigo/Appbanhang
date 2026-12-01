@@ -191,6 +191,35 @@
                 <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/line" />
 
                 <LinearLayout
+                    android:id="@+id/menu_virtual_card"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:paddingHorizontal="16dp"
+                    android:background="?attr/selectableItemBackground">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="💳 Thẻ thành viên ảo (Smart Card)"
+                        android:textSize="14sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/primary" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text=">"
+                        android:textSize="18sp"
+                        android:textColor="@color/text_secondary" />
+
+                </LinearLayout>
+
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/line" />
+
+                <LinearLayout
                     android:id="@+id/menu_admin"
                     android:layout_width="match_parent"
                     android:layout_height="48dp"

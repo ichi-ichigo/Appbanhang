@@ -91,6 +91,12 @@ public class AdminDashboardActivity extends BaseActivity {
                     startActivity(new Intent(AdminDashboardActivity.this, AdminAuditLogListActivity.class)));
         }
 
+                Button btnGoCards = findViewById(R.id.btn_admin_go_cards);
+        if (btnGoCards != null) {
+            btnGoCards.setOnClickListener(view ->
+                    startActivity(new Intent(AdminDashboardActivity.this, com.example.appbanhang.smartcard.ui.AdminVirtualCardListActivity.class)));
+        }
+
         verifyAccessAndLoad();
     }
 

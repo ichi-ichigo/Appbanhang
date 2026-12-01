@@ -5,8 +5,13 @@ import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.storage.FirebaseStorage;
 
 import com.google.firebase.functions.FirebaseFunctions;
+
 public class FirebaseHelper {
-    public static FirebaseFunctions getFunctions() { return FirebaseFunctions.getInstance(); }
+    private static final String FUNCTIONS_REGION = "asia-southeast1";
+
+    public static FirebaseFunctions getFunctions() {
+        return FirebaseFunctions.getInstance(FUNCTIONS_REGION);
+    }
     private static FirebaseAuth mAuth;
     private static FirebaseFirestore mFirestore;
     private static FirebaseStorage mStorage;

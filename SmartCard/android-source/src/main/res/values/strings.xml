@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="smartcard_load_error_title">Chưa tải được thông tin thẻ</string>
+    <string name="smartcard_retry">Thử lại</string>
+    <string name="card_profile_title">Hồ sơ thẻ bảo mật</string>
+    <string name="card_profile_intro">Nhập PIN để xem hoặc chỉnh sửa. Họ tên, ngày sinh, quê quán, liên hệ và ảnh được lưu trong hồ sơ mã hóa AES.</string>
+    <string name="card_profile_photo">Ảnh trong hồ sơ thẻ mã hóa</string>
+    <string name="card_profile_choose_photo">Chọn ảnh hồ sơ</string>
+    <string name="card_profile_remove_photo">Xóa ảnh</string>
+    <string name="card_profile_name">Họ tên *</string>
+    <string name="card_profile_birth">Ngày sinh (yyyy-MM-dd)</string>
+    <string name="card_profile_town">Quê quán</string>
+    <string name="card_profile_phone">Số điện thoại</string>
+    <string name="card_profile_email">Email</string>
+    <string name="card_profile_address">Địa chỉ</string>
+    <string name="card_profile_save">Xác thực PIN và lưu hồ sơ</string>
+    <string name="smartcard_qr_lookup_title">Tra cứu thẻ bằng QR</string>
+    <string name="smartcard_qr_lookup_intro">Quét QR trên thẻ thành viên để xem thông tin thẻ mà tài khoản của bạn được phép truy cập.</string>
+    <string name="smartcard_qr_scan">Quét QR thẻ thành viên</string>
+    <string name="smartcard_qr_scan_prompt">Đưa mã QR của thẻ thành viên vào khung hình</string>
+    <string name="smartcard_qr_manual_label">Hoặc nhập mã thẻ</string>
+    <string name="smartcard_qr_card_id_hint">CARD-…</string>
+    <string name="smartcard_qr_lookup">Tra cứu thẻ</string>
+    <string name="smartcard_qr_found">Đã tìm thấy thẻ</string>
+    <string name="smartcard_qr_holder">Chủ thẻ: %1$s</string>
+    <string name="smartcard_qr_status">Trạng thái: %1$s</string>
+    <string name="smartcard_qr_tier">Hạng thành viên: %1$s</string>
+    <string name="smartcard_qr_active">Đang hoạt động</string>
+    <string name="smartcard_qr_blocked">Đã bị khóa</string>
+    <string name="smartcard_qr_revoked">Đã thu hồi hoặc không còn hoạt động</string>
+    <string name="smartcard_qr_unknown">Chưa cập nhật</string>
+    <string name="smartcard_qr_invalid">Mã này không phải QR thẻ thành viên của ứng dụng.</string>
+    <string name="smartcard_qr_not_found">Không tìm thấy thẻ với mã này.</string>
+    <string name="smartcard_qr_cancelled">Đã hủy quét. Bạn có thể quét lại hoặc nhập mã thẻ.</string>
+    <string name="smartcard_qr_camera_denied">Cần quyền camera để quét QR. Bạn vẫn có thể nhập mã thẻ để tra cứu.</string>
+    <string name="smartcard_qr_identity_only">QR chỉ dùng để nhận diện thẻ, không chứa PIN hay khóa bí mật. Nạp tiền và thanh toán vẫn cần xác thực PIN trên thiết bị của chủ thẻ.</string>
+    <string name="smartcard_qr_generation_error">Chưa tạo được QR. Bạn vẫn có thể dùng mã thẻ được hiển thị bên dưới.</string>
+    <string name="card_rsa_challenge">Xác thực thẻ bằng RSA</string>
+</resources>

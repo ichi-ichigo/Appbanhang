@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -248,6 +248,18 @@
                 android:layout_marginTop="12dp"
                 android:backgroundTint="#607D8B"
                 android:text="@string/admin_audit_logs"
+                android:textAllCaps="false"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <!-- Nut quan ly the thanh vien Smart Card -->
+            <Button
+                android:id="@+id/btn_admin_go_cards"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="12dp"
+                android:backgroundTint="#0D9488"
+                android:text="Quản lý Thẻ thành viên (Smart Cards)"
                 android:textAllCaps="false"
                 android:textSize="15sp"
                 android:textStyle="bold" />

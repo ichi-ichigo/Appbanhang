@@ -16,7 +16,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.example.appbanhang.firebase.FirebaseHelper;
 import com.example.appbanhang.models.User;
 import com.google.firebase.firestore.DocumentSnapshot;
-import com.google.firebase.functions.FirebaseFunctions;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -128,7 +127,7 @@ public class AdminUserListActivity extends BaseActivity {
                             data.put("role", "admin");
                             
                             Toast.makeText(AdminUserListActivity.this, "Processing...", Toast.LENGTH_SHORT).show();
-                            FirebaseFunctions.getInstance().getHttpsCallable("setStaffRole")
+                            FirebaseHelper.getFunctions().getHttpsCallable("setStaffRole")
                                     .call(data)
                                     .addOnSuccessListener(result -> {
                                         Toast.makeText(AdminUserListActivity.this, getString(R.string.admin_user_grant_success), Toast.LENGTH_SHORT).show();

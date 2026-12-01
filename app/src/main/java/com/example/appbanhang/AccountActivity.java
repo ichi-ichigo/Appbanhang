@@ -24,6 +24,7 @@ import com.example.appbanhang.managers.AdminAccessManager;
 import android.view.View;
 import com.example.appbanhang.managers.ImageManager;
 import com.example.appbanhang.models.User;
+import com.example.appbanhang.smartcard.ui.VirtualCardActivity;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.DocumentSnapshot;
 
@@ -36,6 +37,7 @@ public class AccountActivity extends BaseActivity {
     private Button btnLogout;
     private ImageButton btnBack;
     private LinearLayout menuMyOrders;
+    private LinearLayout menuVirtualCard;
     private LinearLayout menuVoucher;
     private LinearLayout menuShippingAddress;
     private LinearLayout menuFaq;
@@ -83,6 +85,7 @@ public class AccountActivity extends BaseActivity {
         btnLogout = findViewById(R.id.btn_logout);
         btnBack = findViewById(R.id.btn_back);
         menuMyOrders = findViewById(R.id.menu_my_orders);
+        menuVirtualCard = findViewById(R.id.menu_virtual_card);
         menuVoucher = findViewById(R.id.menu_voucher);
         menuShippingAddress = findViewById(R.id.menu_shipping_address);
         menuFaq = findViewById(R.id.menu_faq);
@@ -133,6 +136,7 @@ public class AccountActivity extends BaseActivity {
         btnEditProfile.setOnClickListener(v ->
                 startActivity(new Intent(AccountActivity.this, EditProfileActivity.class)));
 
+        if (menuVirtualCard != null) menuVirtualCard.setOnClickListener(v -> startActivity(new Intent(AccountActivity.this, VirtualCardActivity.class)));
         menuMyOrders.setOnClickListener(v ->
                 startActivity(new Intent(AccountActivity.this, OrderHistoryActivity.class)));
         menuVoucher.setOnClickListener(v -> openInfoScreen("voucher"));

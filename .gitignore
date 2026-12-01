@@ -27,7 +27,55 @@ img.png
 
 # Dependencies
 **/node_modules/
+/functions/lib/
+/firebase-debug*.log
+/firestore-debug.log
+/ui-debug.log
 
 # Editor & Scratch
 .vscode/
 antigravity-skills/
+
+# Local Java Card runtime, journals, issuer keys and build artifacts.
+/SmartCard/javacard/build/
+/SmartCard/javacard/applet/bin/
+/SmartCard/javacard/applet/build/
+/SmartCard/javacard/state/
+/SmartCard/javacard/bridge/.env
+/SmartCard/javacard/applet/.jcide/
+/SmartCard/javacard/applet/.jcideslndata/*/bookmark.xml
+/SmartCard/javacard/applet/.jcideslndata/*/breakpoint.xml
+/SmartCard/javacard/applet/.jcideslndata/*/stateInfo.xml
+
+# Source-only GitHub distribution.
+/.agents/
+/.idea/
+**/src/test/
+**/src/androidTest/
+**/src/debug/
+/SmartCard/tests/
+/SmartCard/javacard/bridge/test/
+/SmartCard/docs/
+/SmartCard/SOURCE_MANIFEST.json
+/SmartCard/MO_SMART_CARD.code-workspace
+**/.jcideslndata/
+**/.classpath
+**/.project
+**/DEBUG_APPLET.bat
+**/CHAY_DEMO_APDU.bat
+**/test-*.ps1
+**/verify-*.ps1
+**/verify-*.cjs
+**/debug-applet.ps1
+**/run-apdu-demo.ps1
+**/GenerateCardQr.java
+**/native-apdu-demo.cjs
+**/applet/apdu/
+**/*.log
+**/*.sqlite*
+**/*.key
+**/*.card
+**/*.known
+**/*.pending
+**/connection.json
+**/.env

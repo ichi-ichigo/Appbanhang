@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@color/app_bg">
+    <androidx.appcompat.widget.Toolbar android:layout_width="match_parent" android:layout_height="?attr/actionBarSize" android:background="@color/surface">
+        <ImageButton android:id="@+id/btnProfileBack" android:layout_width="48dp" android:layout_height="48dp"
+            android:src="@drawable/ic_arrow_back" android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/back" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="@string/card_profile_title" android:textSize="18sp" android:textStyle="bold" android:textColor="@color/text_primary" />
+    </androidx.appcompat.widget.Toolbar>
+    <ProgressBar android:id="@+id/progressCardProfile" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_gravity="center" android:visibility="gone" />
+    <androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:fillViewport="true">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="20dp" android:orientation="vertical">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/card_profile_intro" android:textColor="@color/text_secondary" />
+            <ImageView android:id="@+id/ivCardProfilePhoto" android:layout_width="96dp" android:layout_height="96dp" android:layout_gravity="center"
+                android:layout_marginTop="16dp" android:scaleType="centerCrop" android:contentDescription="@string/card_profile_photo" />
+            <Button android:id="@+id/btnChooseCardProfilePhoto" android:layout_width="match_parent" android:layout_height="48dp" android:text="@string/card_profile_choose_photo" />
+            <Button android:id="@+id/btnRemoveCardProfilePhoto" style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="match_parent" android:layout_height="48dp" android:text="@string/card_profile_remove_photo" />
+            <EditText android:id="@+id/edtCardProfileName" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="56dp"
+                android:hint="@string/card_profile_name" android:inputType="textPersonName" android:maxLength="120" android:importantForAutofill="no" />
+            <EditText android:id="@+id/edtCardProfileBirth" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="56dp"
+                android:hint="@string/card_profile_birth" android:inputType="date" android:maxLength="10" android:importantForAutofill="no" />
+            <EditText android:id="@+id/edtCardProfileTown" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="56dp"
+                android:hint="@string/card_profile_town" android:inputType="textCapWords" android:maxLength="120" android:importantForAutofill="no" />
+            <EditText android:id="@+id/edtCardProfilePhone" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="56dp"
+                android:hint="@string/card_profile_phone" android:inputType="phone" android:maxLength="20" android:importantForAutofill="no" />
+            <EditText android:id="@+id/edtCardProfileEmail" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="56dp"
+                android:hint="@string/card_profile_email" android:inputType="textEmailAddress" android:maxLength="160" android:importantForAutofill="no" />
+            <EditText android:id="@+id/edtCardProfileAddress" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="72dp"
+                android:hint="@string/card_profile_address" android:inputType="textPostalAddress|textMultiLine" android:maxLength="500" android:importantForAutofill="no" />
+            <Button android:id="@+id/btnSaveCardProfile" android:layout_width="match_parent" android:layout_height="56dp"
+                android:layout_marginTop="16dp" android:text="@string/card_profile_save" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

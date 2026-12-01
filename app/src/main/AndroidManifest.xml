@@ -3,11 +3,14 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
 
     <application
         android:name=".SmarteshopApp"
+        android:networkSecurityConfig="@xml/smartcard_network_security_config"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
@@ -162,6 +165,15 @@
         <activity android:name=".MapPickerActivity" android:exported="false" />
 
         <activity android:name=".AdminUserListActivity" android:exported="false" />
+        <!-- Virtual Smart Card -->
+        <activity android:name=".smartcard.ui.VirtualCardActivity" android:exported="false" />
+        <activity android:name=".smartcard.ui.JavaCardConnectionActivity" android:exported="false" />
+        <activity android:name=".smartcard.ui.CardProfileActivity" android:exported="false" />
+        <activity android:name=".smartcard.ui.CardQrLookupActivity" android:exported="false" />
+        <activity android:name=".smartcard.ui.CardQrCaptureActivity"
+            android:screenOrientation="portrait" android:exported="false"
+            android:theme="@style/zxing_CaptureTheme" />
+        <activity android:name=".smartcard.ui.AdminVirtualCardListActivity" android:exported="false" />
     </application>
 
 </manifest>

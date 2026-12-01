@@ -25,6 +25,7 @@ import com.example.appbanhang.EditProfileActivity;
 import com.example.appbanhang.LoginActivity;
 import com.example.appbanhang.MainActivity;
 import com.example.appbanhang.OrderHistoryActivity;
+import com.example.appbanhang.smartcard.ui.VirtualCardActivity;
 import com.example.appbanhang.R;
 import com.example.appbanhang.SplashActivity;
 import com.example.appbanhang.database.DatabaseHelper;
@@ -45,6 +46,7 @@ public class AccountFragment extends Fragment {
     private ImageView btnEditProfile;
     private Button btnLogout;
     private LinearLayout menuMyOrders;
+    private LinearLayout menuVirtualCard;
     private LinearLayout menuVoucher;
     private LinearLayout menuShippingAddress;
     private LinearLayout menuFaq;
@@ -78,6 +80,7 @@ public class AccountFragment extends Fragment {
         btnEditProfile = view.findViewById(R.id.btn_edit_profile);
         btnLogout = view.findViewById(R.id.btn_logout);
         menuMyOrders = view.findViewById(R.id.menu_my_orders);
+        menuVirtualCard = view.findViewById(R.id.menu_virtual_card);
         menuVoucher = view.findViewById(R.id.menu_voucher);
         menuShippingAddress = view.findViewById(R.id.menu_shipping_address);
         menuFaq = view.findViewById(R.id.menu_faq);
@@ -132,6 +135,10 @@ public class AccountFragment extends Fragment {
         if (btnEditProfile != null) {
             btnEditProfile.setOnClickListener(v ->
                     startActivity(new Intent(getContext(), EditProfileActivity.class)));
+        }
+
+        if (menuVirtualCard != null) {
+            menuVirtualCard.setOnClickListener(v -> startActivity(new Intent(getContext(), VirtualCardActivity.class)));
         }
 
         if (menuMyOrders != null) {

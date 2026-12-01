@@ -2,6 +2,8 @@
 
 Mã nguồn ứng dụng Android và chức năng thẻ thành viên chạy bằng applet trên simulator JCIDE.
 
+Phân công chức năng, source, demo và phản biện cho nhóm: [Phân công nhóm 4 người](SmartCard/PHAN_CONG_NHOM_4_NGUOI.md).
+
 ```text
 Android → Node bridge → Java PC/SC → JCIDE Standard 3.0.5 → MemberCardApplet
                  ↕

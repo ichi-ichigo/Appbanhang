@@ -12,6 +12,7 @@ if(-not(Test-Path -LiteralPath $ideFile)){throw 'Khong tim thay JCIDE. Cai JavaC
 if(-not $JdkHome){throw 'Can JDK 17+ de kiem tra ket noi PC/SC.'}
 $java=Join-Path $JdkHome 'bin\java.exe'
 $classPath=(Join-Path $smartCardRoot 'javacard\build\classes\java\main')+';'+(Join-Path $smartCardRoot 'javacard\build\runtime\*')
+& (Join-Path $PSScriptRoot 'initialize-jcide-project.ps1') -ProjectFile $projectFile
 function Get-NativeReady {
     try {
         $raw='{"action":"health"}' | & $java '-cp' $classPath 'com.smarteshop.bridge.RuntimeWorker' '--engine=pcsc' "--reader=$Reader" 2>$null
@@ -28,6 +29,7 @@ public class NativeJcideStarter {
  [DllImport("user32.dll")]static extern bool EnumChildWindows(IntPtr h,Visitor v,IntPtr x);
  [DllImport("user32.dll")]static extern uint GetWindowThreadProcessId(IntPtr h,out uint p);
  [DllImport("user32.dll",CharSet=CharSet.Unicode)]static extern int GetWindowText(IntPtr h,StringBuilder s,int n);
+ [DllImport("user32.dll",CharSet=CharSet.Unicode,EntryPoint="SendMessageTimeoutW")]static extern IntPtr ReadControlText(IntPtr h,uint m,UIntPtr w,StringBuilder s,uint flags,uint timeout,out UIntPtr result);
  [DllImport("user32.dll",CharSet=CharSet.Unicode)]static extern int GetClassName(IntPtr h,StringBuilder s,int n);
  [DllImport("user32.dll")]static extern bool IsWindowEnabled(IntPtr h);
  [DllImport("user32.dll")]static extern IntPtr GetParent(IntPtr h);
@@ -35,9 +37,13 @@ public class NativeJcideStarter {
  [DllImport("user32.dll",CharSet=CharSet.Unicode,EntryPoint="SendMessageW")]static extern IntPtr SendString(IntPtr h,uint m,IntPtr w,string s);
  [DllImport("user32.dll")]static extern IntPtr SendMessage(IntPtr h,uint m,IntPtr w,IntPtr l);
  [DllImport("user32.dll")]public static extern bool PostMessage(IntPtr h,uint m,IntPtr w,IntPtr l);
- public static IntPtr Model(){IntPtr found=IntPtr.Zero;EnumWindows((h,x)=>{var t=new StringBuilder(256);GetWindowText(h,t,256);if(t.ToString()=="solution:MemberCard")EnumChildWindows(h,(c,y)=>{var cls=new StringBuilder(128);GetClassName(c,cls,128);var name=new StringBuilder(256);GetWindowText(c,name,256);if(cls.ToString()=="ComboBox"&&name.ToString().StartsWith("JCVM:"))found=c;return true;},IntPtr.Zero);return true;},IntPtr.Zero);return found;}
- public static string Text(IntPtr h){var s=new StringBuilder(256);GetWindowText(h,s,256);return s.ToString();}
- public static bool ChooseStandard(){var h=Model();if(h==IntPtr.Zero||!IsWindowEnabled(h))return false;var i=SendString(h,0x158,new IntPtr(-1),"JCVM:Standard 3.0.5");if(i.ToInt64()<0)return false;SendMessage(h,0x14e,i,IntPtr.Zero);PostMessage(GetParent(h),0x111,new IntPtr((GetDlgCtrlID(h)&0xffff)|0x10000),h);return true;}
+ // Match the model list even when a fresh project has no saved selection.
+ static int StandardIndex(IntPtr h){return unchecked((int)SendString(h,0x158,new IntPtr(-1),"JCVM:Standard 3.0.5").ToInt64());}
+ public static IntPtr Model(){IntPtr found=IntPtr.Zero;EnumWindows((h,x)=>{var t=new StringBuilder(256);GetWindowText(h,t,256);if(t.ToString()=="solution:MemberCard")EnumChildWindows(h,(c,y)=>{var cls=new StringBuilder(128);GetClassName(c,cls,128);if(cls.ToString()=="ComboBox"&&StandardIndex(c)>=0)found=c;return true;},IntPtr.Zero);return true;},IntPtr.Zero);return found;}
+ // GetWindowText does not retrieve another process's control text.
+ public static string Text(IntPtr h){var s=new StringBuilder(256);UIntPtr result;return ReadControlText(h,0x0d,new UIntPtr((uint)s.Capacity),s,2,300,out result)!=IntPtr.Zero?s.ToString():"";}
+ public static bool CanDebug(IntPtr main){return main!=IntPtr.Zero&&IsWindowEnabled(main);}
+ public static bool ChooseStandard(){var h=Model();if(h==IntPtr.Zero||!IsWindowEnabled(h))return false;var i=StandardIndex(h);if(i<0)return false;SendMessage(h,0x14e,new IntPtr(i),IntPtr.Zero);PostMessage(GetParent(h),0x111,new IntPtr((GetDlgCtrlID(h)&0xffff)|0x10000),h);return true;}
 }
 '@
 $model=[NativeJcideStarter]::Model()
@@ -55,11 +61,16 @@ if(-not $ide){
 }
 $started=Get-Date
 $debugRequested=$false
+$dialogHintShown=$false
 while(((Get-Date)-$started).TotalSeconds-lt$TimeoutSeconds){
     if(Get-NativeReady){Write-Output 'JCIDE Standard 3.0.5 / PCSC da san sang.';return}
     $ide.Refresh()
     if($ide.HasExited){$ide=@(Get-Process JCIDE -ErrorAction SilentlyContinue | Where-Object {$_.MainWindowHandle-ne0-and$_.MainWindowTitle-match'MemberCard'}) | Select-Object -First 1;if(-not $ide){throw 'JCIDE da dong truoc khi simulator san sang.'}}
-    if(-not $debugRequested-and$ide.MainWindowHandle-ne0-and[NativeJcideStarter]::ChooseStandard()){
+    if(-not $debugRequested-and$ide.MainWindowHandle-ne0-and-not[NativeJcideStarter]::CanDebug($ide.MainWindowHandle)-and-not$dialogHintShown){
+        Write-Output 'JCIDE dang cho hop thoai. Neu hoi xem tutorials, chon Cancel; launcher se tu gui F8 sau do.'
+        $dialogHintShown=$true
+    }
+    if(-not $debugRequested-and[NativeJcideStarter]::CanDebug($ide.MainWindowHandle)-and[NativeJcideStarter]::ChooseStandard()){
         Start-Sleep -Milliseconds 300
         [void][NativeJcideStarter]::PostMessage($ide.MainWindowHandle,0x111,[IntPtr]34972,[IntPtr]::Zero)
         $debugRequested=$true

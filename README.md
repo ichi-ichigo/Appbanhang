@@ -57,6 +57,8 @@ APK sinh tại `app/build/outputs/apk/debug/app-debug.apk`. Cài bằng Android 
 
 Sau đó cắm điện thoại, mở khóa, cho phép gỡ lỗi USB và nhấp đúp [RUN_SIMULATOR.bat](RUN_SIMULATOR.bat). Script build host/CAP, chuẩn bị GlobalPlatformPro, mở JCIDE và ghép nối USB. Giữ JCIDE và máy tính chạy, mở app → **Tài khoản → Thẻ thành viên**. Đăng ký/đăng nhập tài khoản; nếu chưa có thẻ, chọn **Phát hành thẻ** và tạo PIN ngay trên điện thoại. Khi cần cài đặt tùy chỉnh, xem tham số ở [start-javacard-bridge.ps1](SmartCard/scripts/start-javacard-bridge.ps1).
 
+Ở lần chạy đầu, launcher tự tạo cấu hình chạy package từ `.jcproj`/`.jcsln` bằng [initialize-jcide-project.ps1](SmartCard/scripts/initialize-jcide-project.ps1). Nếu JCIDE hỏi có xem tutorials không, chọn **Cancel**; launcher sẽ chờ hộp thoại đóng rồi chọn model Standard và gửi F8.
+
 Bridge dùng Firebase Auth/Firestore của project trong cấu hình; các Cloud Functions Smart Card cũ không phải runtime thẻ JCIDE hiện tại. Có thể xem và đặt breakpoint trực tiếp ở source applet trong JCIDE. Nếu debugger đang dừng APDU, nhấn F5 để tiếp tục.
 
 Hồ sơ native hiện tối đa 1.024 byte UTF-8. Dữ liệu thẻ và khóa được tạo riêng trong `SmartCard/javacard/state/`; Git không chứa thẻ của người dùng. Clone mới không khôi phục khóa/thẻ đã có chỉ từ Firestore. Người demo mới nên dùng tài khoản mới để phát hành thẻ; muốn dùng lại thẻ hiện có trên máy khác thì chuyển riêng toàn bộ thư mục trạng thái và giữ bí mật, không đưa lên Git. Không xóa thư mục trạng thái khi muốn giữ thẻ qua lần khởi động.

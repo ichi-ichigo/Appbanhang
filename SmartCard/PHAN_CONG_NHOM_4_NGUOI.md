@@ -61,6 +61,7 @@ Các file chạy/build cần mở thêm khi cô hỏi:
 | [RUN_SIMULATOR.bat](https://github.com/ichi-ichigo/Appbanhang/blob/main/SmartCard/RUN_SIMULATOR.bat) | Điểm bật simulator/bridge và ghép nối điện thoại hằng ngày. |
 | [start-javacard-bridge.ps1](https://github.com/ichi-ichigo/Appbanhang/blob/main/SmartCard/scripts/start-javacard-bridge.ps1) | Chuẩn bị host, bật JCIDE, khởi động bridge và cấu hình USB. |
 | [start-jcide-simulator.ps1](https://github.com/ichi-ichigo/Appbanhang/blob/main/SmartCard/scripts/start-jcide-simulator.ps1) | Mở project, chọn Standard 3.0.5 và chờ virtual reader sẵn sàng. |
+| [initialize-jcide-project.ps1](https://github.com/ichi-ichigo/Appbanhang/blob/main/SmartCard/scripts/initialize-jcide-project.ps1) | Tạo cấu hình chạy package/applet từ project khi clone mới; giữ cấu hình có package đã được người dùng thiết lập. |
 | [build-javacard-cap.ps1](https://github.com/ichi-ichigo/Appbanhang/blob/main/SmartCard/scripts/build-javacard-cap.ps1) | Biên dịch Java Card và converter tạo CAP. |
 | [install-native-tools.ps1](https://github.com/ichi-ichigo/Appbanhang/blob/main/SmartCard/scripts/install-native-tools.ps1), [set-javacard-connection.ps1](https://github.com/ichi-ichigo/Appbanhang/blob/main/SmartCard/scripts/set-javacard-connection.ps1) | Chuẩn bị GlobalPlatformPro và cấu hình kết nối riêng cho app trên điện thoại. |
 

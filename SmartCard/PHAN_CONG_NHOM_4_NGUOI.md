@@ -2,7 +2,9 @@
 
 Cập nhật: **02/12/2026**. Phạm vi là chức năng Smart Card trong app Android, sử dụng applet Java Card chạy trên **JCIDE native Standard 3.0.5**.
 
-Thay “Thành viên 1–4” bằng họ tên và mã sinh viên của nhóm. Bảng dưới phân công người phụ trách giải thích source, chuẩn bị phần báo cáo và thực hiện demo.
+Phân công riêng theo yêu cầu mốc đầu: [Báo cáo lần 1 — nhóm A/B/C/D](https://github.com/ichi-ichigo/Appbanhang/blob/main/SmartCard/PHAN_CONG_BAO_CAO_LAN_1.md). Giữ cùng A/B/C/D, cùng chức năng và các file phụ trách qua các lần báo cáo.
+
+Thay “Thành viên A–D” bằng họ tên và mã sinh viên của nhóm. Bảng dưới phân công người phụ trách giải thích source, chuẩn bị phần báo cáo và thực hiện demo.
 
 **Mở source trực tiếp trên GitHub, nhánh `main`:**
 
@@ -19,14 +21,14 @@ Bridge là mã nguồn thuộc dự án và đã có trên Git ở `SmartCard/ja
 
 | Thành viên | Phần phụ trách | Chức năng trình bày |
 |---|---|---|
-| **1 — ………………** | **Applet, APDU và kết nối simulator** | Kiến trúc; vòng đời applet; nhận/gửi APDU; build CAP; kết nối Android với JCIDE; lưu và khôi phục thẻ. |
-| **2 — ………………** | **PIN, hồ sơ và mật mã** | Phát hành/cá nhân hóa thẻ; xác thực và đổi PIN; mã hóa hồ sơ AES/HMAC; sinh khóa, ký và kiểm tra RSA. |
-| **3 — ………………** | **Ví, điểm và giao dịch** | Nạp tiền; thanh toán; tích điểm/xếp hạng; biên nhận; chống xử lý trùng; đồng bộ và đối soát giao dịch. |
-| **4 — ………………** | **Giao diện thành viên, quản trị và QR** | Hiển thị thẻ; danh sách/lọc/tìm thẻ; khóa/mở thẻ; chi tiết thẻ; tạo/quét QR; quyền truy cập dữ liệu. |
+| **A — ………………** | **Applet, APDU và kết nối simulator** | Kiến trúc; vòng đời applet; nhận/gửi APDU; build CAP; kết nối Android với JCIDE; lưu và khôi phục thẻ. |
+| **B — ………………** | **PIN, hồ sơ và mật mã** | Phát hành/cá nhân hóa thẻ; xác thực và đổi PIN; mã hóa hồ sơ AES/HMAC; sinh khóa, ký và kiểm tra RSA. |
+| **C — ………………** | **Ví, điểm và giao dịch** | Nạp tiền; thanh toán; tích điểm/xếp hạng; biên nhận; chống xử lý trùng; đồng bộ và đối soát giao dịch. |
+| **D — ………………** | **Giao diện thành viên, quản trị và QR** | Hiển thị thẻ; danh sách/lọc/tìm thẻ; khóa/mở thẻ; chi tiết thẻ; tạo/quét QR; quyền truy cập dữ liệu. |
 
 Mỗi người có một phần trực tiếp liên quan applet, đồng thời giải thích các file Android/bridge phục vụ chức năng mình phụ trách. Đây là **một hệ thống và một applet**, các phần gọi lẫn nhau.
 
-## 2. Thành viên 1 — Applet, APDU và kết nối simulator
+## 2. Thành viên A — Applet, APDU và kết nối simulator
 
 ### Chức năng cần nắm
 
@@ -76,7 +78,7 @@ Các file chạy/build cần mở thêm khi cô hỏi:
 | Đóng simulator thì thẻ còn không? | Runtime lưu checkpoint mã hóa trên PC và dùng nó để khôi phục; cần giữ cả archive và khóa trong thư mục trạng thái. |
 | Xem lỗi và debug ở đâu? | Build/converter xem Output; đặt breakpoint ở source Java trong JCIDE, F10 đi từng bước và F5 chạy tiếp. |
 
-## 3. Thành viên 2 — PIN, hồ sơ và mật mã
+## 3. Thành viên B — PIN, hồ sơ và mật mã
 
 ### Chức năng cần nắm
 
@@ -95,7 +97,7 @@ INS cần tra trong `CardApdu.java`: khởi tạo `10`, kiểm PIN `20`, đổi 
 |---|---|
 | [CardPin.java](https://github.com/ichi-ichigo/Appbanhang/blob/main/SmartCard/javacard/applet/src/com/smarteshop/card/CardPin.java) | `initialize()`, `derive()`, `verify()`, `changePin()`; kiểm định dạng PIN, sinh khóa RSA khi khởi tạo và cập nhật trạng thái PIN. |
 | [CardProfile.java](https://github.com/ichi-ichigo/Appbanhang/blob/main/SmartCard/javacard/applet/src/com/smarteshop/card/CardProfile.java) | `beginProfile()`, `appendProfile()`, `commitProfile()`, `encryptInactive()`, `decryptProfile()`; nhận hồ sơ theo đoạn, mã hóa/xác thực và đọc lại hồ sơ. |
-| [CardData.java](https://github.com/ichi-ichigo/Appbanhang/blob/main/SmartCard/javacard/applet/src/com/smarteshop/card/CardData.java) | Hash/MAC và các hàm xử lý byte dùng chung. Phần cộng/trừ/so sánh tiền phối hợp với thành viên 3. |
+| [CardData.java](https://github.com/ichi-ichigo/Appbanhang/blob/main/SmartCard/javacard/applet/src/com/smarteshop/card/CardData.java) | Hash/MAC và các hàm xử lý byte dùng chung. Phần cộng/trừ/so sánh tiền phối hợp với thành viên C. |
 | [CardProfileActivity.java](https://github.com/ichi-ichigo/Appbanhang/blob/main/SmartCard/android-source/src/main/java/com/example/appbanhang/smartcard/ui/CardProfileActivity.java) | Màn hình nhập, sửa và đọc hồ sơ thông qua applet. |
 | [CardProfile.java — Android](https://github.com/ichi-ichigo/Appbanhang/blob/main/SmartCard/android-source/src/main/java/com/example/appbanhang/smartcard/model/CardProfile.java) | Model và kiểm tra dữ liệu hồ sơ; khác với `CardProfile.java` trong applet. |
 | [PinInputDialog.java](https://github.com/ichi-ichigo/Appbanhang/blob/main/SmartCard/android-source/src/main/java/com/example/appbanhang/smartcard/ui/PinInputDialog.java), [PinVerificationResult.java](https://github.com/ichi-ichigo/Appbanhang/blob/main/SmartCard/android-source/src/main/java/com/example/appbanhang/smartcard/model/PinVerificationResult.java) | Thu nhận PIN ở giao diện và biểu diễn kết quả; việc kiểm PIN thực sự nằm ở applet. |
@@ -106,7 +108,7 @@ INS cần tra trong `CardApdu.java`: khởi tạo `10`, kiểm PIN `20`, đổi 
 
 ### Demo và câu hỏi phản biện
 
-**Demo:** dùng thẻ demo, nhập PIN sai một lần rồi nhập đúng; lưu/đọc hồ sơ; đổi PIN rồi chứng minh PIN cũ bị từ chối và PIN mới đọc được hồ sơ. Để thẻ hoạt động trước khi chuyển sang phần thanh toán của thành viên 3.
+**Demo:** dùng thẻ demo, nhập PIN sai một lần rồi nhập đúng; lưu/đọc hồ sơ; đổi PIN rồi chứng minh PIN cũ bị từ chối và PIN mới đọc được hồ sơ. Để thẻ hoạt động trước khi chuyển sang phần thanh toán của thành viên C.
 
 | Cô có thể hỏi | Ý chính cần trả lời |
 |---|---|
@@ -116,7 +118,7 @@ INS cần tra trong `CardApdu.java`: khởi tạo `10`, kiểm PIN `20`, đổi 
 | Khóa RSA sinh ở đâu? | `KeyPair` được cấp phát ở constructor; `CardPin.initialize()` gọi `genKeyPair()` để sinh cặp khóa trong applet. |
 | Hồ sơ lớn nhất bao nhiêu? | Native đang dùng hỗ trợ tối đa 1.024 byte UTF-8, gồm toàn bộ JSON hồ sơ. |
 
-## 4. Thành viên 3 — Ví, điểm và giao dịch
+## 4. Thành viên C — Ví, điểm và giao dịch
 
 ### Chức năng cần nắm
 
@@ -134,7 +136,7 @@ INS cần tra: nạp `30`, thanh toán `40`, đọc số dư sau xác thực `50
 | File | Chức năng và phần cần trình bày |
 |---|---|
 | [CardWallet.java](https://github.com/ichi-ichigo/Appbanhang/blob/main/SmartCard/javacard/applet/src/com/smarteshop/card/CardWallet.java) | `wallet()`, `prepareReceipt()`, `publishReceipt()`, `replayed()`; nạp/trừ tiền, điểm, sequence, receipt và kiểm yêu cầu trùng. |
-| [service.cjs](https://github.com/ichi-ichigo/Appbanhang/blob/main/SmartCard/javacard/bridge/service.cjs) | Điều phối nghiệp vụ; tập trung `prepareWallet()`, `finalize()`, `reconcilePending()`, `resolveUnfinished()` và đồng bộ giao dịch/đơn hàng. Các nhánh PIN/quản trị phối hợp với thành viên 2/4. |
+| [service.cjs](https://github.com/ichi-ichigo/Appbanhang/blob/main/SmartCard/javacard/bridge/service.cjs) | Điều phối nghiệp vụ; tập trung `prepareWallet()`, `finalize()`, `reconcilePending()`, `resolveUnfinished()` và đồng bộ giao dịch/đơn hàng. Các nhánh PIN/quản trị phối hợp với thành viên B/4. |
 | [journal.cjs](https://github.com/ichi-ichigo/Appbanhang/blob/main/SmartCard/javacard/bridge/journal.cjs) | Nhật ký SQLite, operation ID, trạng thái thao tác và dữ liệu cần để đối soát/khôi phục. |
 | [firestore.cjs](https://github.com/ichi-ichigo/Appbanhang/blob/main/SmartCard/javacard/bridge/firestore.cjs) | Giao tiếp Firestore, đọc/ghi và transaction; không thay applet thực hiện thuật toán ví. |
 | [CardCheckout.java](https://github.com/ichi-ichigo/Appbanhang/blob/main/SmartCard/android-source/src/main/java/com/example/appbanhang/smartcard/service/CardCheckout.java) | Chuẩn bị và kiểm tra dữ liệu đơn hàng khi thanh toán bằng thẻ. |
@@ -157,7 +159,7 @@ Quy tắc điểm trong code: **mỗi giao dịch PAYMENT cộng `floor(số ti�
 | Vì sao phải ACK biên nhận? | Xác nhận phía issuer đã đối soát biên nhận; applet mới cho phép thao tác thay đổi tiếp theo khi hết trạng thái pending. |
 | Dữ liệu được lưu ở đâu? | Applet giữ trạng thái thẻ; Firestore giữ bản đồng bộ/đơn/lịch sử; journal và checkpoint trên PC phục vụ phục hồi. |
 
-## 5. Thành viên 4 — Thành viên, quản trị, QR và quyền dữ liệu
+## 5. Thành viên D — Thành viên, quản trị, QR và quyền dữ liệu
 
 ### Chức năng cần nắm
 
@@ -178,10 +180,10 @@ INS cần tra: lấy nonce quản trị `82`, thực thi lệnh `84`; action 1 l
 | [VirtualCardManager.java](https://github.com/ichi-ichigo/Appbanhang/blob/main/SmartCard/android-source/src/main/java/com/example/appbanhang/smartcard/service/VirtualCardManager.java), [AppletCardManager.java](https://github.com/ichi-ichigo/Appbanhang/blob/main/SmartCard/android-source/src/main/java/com/example/appbanhang/smartcard/service/AppletCardManager.java) | API chức năng phía Android; đọc thẻ, phát hành, gọi bridge, cập nhật model và chuyển kết quả tới UI. |
 | [AdminVirtualCardListActivity.java](https://github.com/ichi-ichigo/Appbanhang/blob/main/SmartCard/android-source/src/main/java/com/example/appbanhang/smartcard/ui/AdminVirtualCardListActivity.java), [AdminVirtualCardAdapter.java](https://github.com/ichi-ichigo/Appbanhang/blob/main/SmartCard/android-source/src/main/java/com/example/appbanhang/smartcard/ui/AdminVirtualCardAdapter.java) | Danh sách quản trị, tìm kiếm/lọc và thao tác trạng thái thẻ. |
 | [AdminCardDetails.java](https://github.com/ichi-ichigo/Appbanhang/blob/main/SmartCard/android-source/src/main/java/com/example/appbanhang/smartcard/ui/AdminCardDetails.java) | Định dạng thông tin quản trị trong cửa sổ chi tiết thẻ. |
-| [CardAdmin.java](https://github.com/ichi-ichigo/Appbanhang/blob/main/SmartCard/javacard/applet/src/com/smarteshop/card/CardAdmin.java) | Kiểm nonce/HMAC/sequence; `action=1` khóa, `action=2` mở khóa, `action=3` ACK receipt. Nhánh ACK phối hợp thành viên 3. |
+| [CardAdmin.java](https://github.com/ichi-ichigo/Appbanhang/blob/main/SmartCard/javacard/applet/src/com/smarteshop/card/CardAdmin.java) | Kiểm nonce/HMAC/sequence; `action=1` khóa, `action=2` mở khóa, `action=3` ACK receipt. Nhánh ACK phối hợp thành viên C. |
 | [CardQrCode.java](https://github.com/ichi-ichigo/Appbanhang/blob/main/SmartCard/android-source/src/main/java/com/example/appbanhang/smartcard/util/CardQrCode.java), [QrCodeHelper.java](https://github.com/ichi-ichigo/Appbanhang/blob/main/SmartCard/android-source/src/main/java/com/example/appbanhang/smartcard/util/QrCodeHelper.java) | Kiểm định dạng mã thẻ, tạo payload/ảnh QR và hỗ trợ xử lý QR. |
 | [CardQrLookupActivity.java](https://github.com/ichi-ichigo/Appbanhang/blob/main/SmartCard/android-source/src/main/java/com/example/appbanhang/smartcard/ui/CardQrLookupActivity.java), [CardQrCaptureActivity.java](https://github.com/ichi-ichigo/Appbanhang/blob/main/SmartCard/android-source/src/main/java/com/example/appbanhang/smartcard/ui/CardQrCaptureActivity.java) | Nhận/quét QR bằng camera, đọc mã và tra cứu thẻ theo quyền tài khoản. |
-| [firestore.rules](https://github.com/ichi-ichigo/Appbanhang/blob/main/SmartCard/firestore.rules) | Quyền đọc/ghi thẻ, chủ sở hữu và quản trị; các ràng buộc tài chính phối hợp thành viên 3. |
+| [firestore.rules](https://github.com/ichi-ichigo/Appbanhang/blob/main/SmartCard/firestore.rules) | Quyền đọc/ghi thẻ, chủ sở hữu và quản trị; các ràng buộc tài chính phối hợp thành viên C. |
 | [activity_virtual_card.xml](https://github.com/ichi-ichigo/Appbanhang/blob/main/SmartCard/android-source/src/main/res/layout/activity_virtual_card.xml), [activity_admin_virtual_card_list.xml](https://github.com/ichi-ichigo/Appbanhang/blob/main/SmartCard/android-source/src/main/res/layout/activity_admin_virtual_card_list.xml), [activity_card_qr_lookup.xml](https://github.com/ichi-ichigo/Appbanhang/blob/main/SmartCard/android-source/src/main/res/layout/activity_card_qr_lookup.xml) | Các layout chính của thẻ thành viên, danh sách quản trị và tra cứu QR. |
 
 **Đọc phối hợp:** [service.cjs](https://github.com/ichi-ichigo/Appbanhang/blob/main/SmartCard/javacard/bridge/service.cjs), kiểm tra chủ sở hữu/quản trị và nhánh `setStatus`; [card-runtime.cjs](https://github.com/ichi-ichigo/Appbanhang/blob/main/SmartCard/javacard/bridge/card-runtime.cjs), hàm `admin()` tạo/gửi lệnh có HMAC. Collection chính gồm `javacard_cards`, `javacard_owners`, `javacard_transactions`, `javacard_operations`, `javacard_checkouts`.
@@ -201,14 +203,14 @@ INS cần tra: lấy nonce quản trị `82`, thực thi lệnh `84`; action 1 l
 
 | File | Phân chia khi trình bày |
 |---|---|
-| `MemberCardApplet.java` | TV1: vòng đời/bộ nhớ/trạng thái; TV2: đối tượng và vùng nhớ liên quan mật mã. |
-| `CardApdu.java` | TV1: nhận/phân phối APDU; TV2: PIN/hồ sơ/RSA; TV3: ví/receipt; TV4: nonce/lệnh quản trị. |
-| `CardData.java` | TV2: hash/MAC; TV3: biểu diễn và phép tính tiền bằng mảng byte. |
-| `card-runtime.cjs` | TV1: `exchange/select/info`; TV2: PIN/hồ sơ/challenge; TV3: wallet/receipt/recover; TV4: admin. |
-| `service.cjs` | TV3 đầu mối đồng bộ/đối soát; TV2 giải thích nhánh bảo mật; TV4 giải thích quyền và `setStatus`. |
-| `AppletCardManager.java` | TV4 đầu mối Android; TV2 trình bày các lời gọi PIN/hồ sơ; TV3 trình bày lời gọi thanh toán và kiểm biên nhận. |
-| `CardAdmin.java` | TV4: khóa/mở; TV3: ACK biên nhận. |
-| `firestore.rules` | TV4: quyền sở hữu/quản trị; TV3: ràng buộc thẻ, giao dịch và đơn hàng. |
+| `MemberCardApplet.java` | A: vòng đời/bộ nhớ/trạng thái; B: đối tượng và vùng nhớ liên quan mật mã. |
+| `CardApdu.java` | A: nhận/phân phối APDU; B: PIN/hồ sơ/RSA; C: ví/receipt; D: nonce/lệnh quản trị. |
+| `CardData.java` | B: hash/MAC; C: biểu diễn và phép tính tiền bằng mảng byte. |
+| `card-runtime.cjs` | A: `exchange/select/info`; B: PIN/hồ sơ/challenge; C: wallet/receipt/recover; D: admin. |
+| `service.cjs` | C đầu mối đồng bộ/đối soát; B giải thích nhánh bảo mật; D giải thích quyền và `setStatus`. |
+| `AppletCardManager.java` | D đầu mối Android; B trình bày các lời gọi PIN/hồ sơ; C trình bày lời gọi thanh toán và kiểm biên nhận. |
+| `CardAdmin.java` | D: khóa/mở; C: ACK biên nhận. |
+| `firestore.rules` | D: quyền sở hữu/quản trị; C: ràng buộc thẻ, giao dịch và đơn hàng. |
 
 Các bảng trên phân theo **chức năng cần hiểu và giải thích**. Khi chuẩn bị, mỗi người nên chỉ được đường gọi từ nút trên app tới hàm applet của phần mình, không chỉ nhớ tên file.
 
@@ -218,10 +220,10 @@ Gợi ý: mỗi người trình bày khoảng **4 phút**, sau đó dành khoả
 
 | Thứ tự | Người | Nội dung bàn giao |
 |---|---|---|
-| 1 | TV1 | Giới thiệu đề tài, sơ đồ kết nối; bật simulator, giải thích applet/APDU và đưa app về màn hình thẻ. |
-| 2 | TV2 | Cá nhân hóa thẻ demo, PIN, hồ sơ AES/HMAC và RSA; kết thúc với thẻ hoạt động/PIN đúng. |
-| 3 | TV3 | Nạp tiền, thanh toán, điểm và lịch sử; giải thích receipt/ACK, retry và đồng bộ. |
-| 4 | TV4 | QR, danh sách quản trị, lọc/chi tiết và khóa/mở thẻ; giải thích quyền truy cập. |
+| 1 | A | Giới thiệu đề tài, sơ đồ kết nối; bật simulator, giải thích applet/APDU và đưa app về màn hình thẻ. |
+| 2 | B | Cá nhân hóa thẻ demo, PIN, hồ sơ AES/HMAC và RSA; kết thúc với thẻ hoạt động/PIN đúng. |
+| 3 | C | Nạp tiền, thanh toán, điểm và lịch sử; giải thích receipt/ACK, retry và đồng bộ. |
+| 4 | D | QR, danh sách quản trị, lọc/chi tiết và khóa/mở thẻ; giải thích quyền truy cập. |
 
 Chuẩn bị trước tài khoản thành viên và tài khoản quản trị đã có quyền, thẻ demo, đơn hàng mẫu và QR có thể đưa cho camera quét. Thống nhất một máy tính chạy JCIDE/bridge cùng một điện thoại làm thiết bị demo chính.
 

@@ -4,6 +4,8 @@ Mã nguồn ứng dụng Android và chức năng thẻ thành viên chạy bằ
 
 Phân công chức năng, source, demo và phản biện cho nhóm: [Phân công nhóm 4 người](SmartCard/PHAN_CONG_NHOM_4_NGUOI.md).
 
+Theo mốc yêu cầu môn học: [Phân công báo cáo lần 1 — A/B/C/D](SmartCard/PHAN_CONG_BAO_CAO_LAN_1.md). Nhãn A/B/C/D và phần phụ trách giữ thống nhất với bản toàn dự án.
+
 ```text
 Android → Node bridge → Java PC/SC → JCIDE Standard 3.0.5 → MemberCardApplet
                  ↕
